@@ -9,6 +9,7 @@ import { createLab, createInteractivePlate, createThreeLab } from '../../compone
 import { createHarappan3d } from './harappan-3d.js';
 import { createDetectiveKit } from './detective-kit.js';
 import { createHarappanTour, HARAPPAN_STOPS } from './harappan-tour.js';
+import { createT04Cutaway } from './cutaway-t04.js';
 import { loadGeoAll } from '../../engines/viz.js';
 import * as M from './models.js';
 import { settlementLab, harappanCity, civAtlas } from './t04-specs.js';
@@ -170,6 +171,7 @@ export function mount(root) {
   lab4.el.querySelector('.goal-pill').after(cityLayout);
   lab4.draw();
   const lab5 = createLab(civAtlas, 'T04');
+  const cutTab = createT04Cutaway(S, persist);
 
   loadGeoAll().then(() => { if (alive) lab5.draw(); });
 
@@ -180,6 +182,7 @@ export function mount(root) {
   const onTab = (id) => {
     S.tab = id; persist();
     if (id === 'city') lab4.enable(); else lab4.disable();
+    if (id === 'cutaway') cutTab.enable(); else cutTab.disable();
   };
   const tb = tabs({
     active: S.tab || 'time',
@@ -189,16 +192,18 @@ export function mount(root) {
       { id: 'evid', key: 'T04.tab.evid', el: ev.el },
       { id: 'settle', key: 'T04.tab.settle', el: lab3.el },
       { id: 'city', key: 'T04.tab.city', el: lab4.el },
+      { id: 'cutaway', key: 'T04.tab.cutaway', el: cutTab.el },
       { id: 'atlas', key: 'T04.tab.atlas', el: lab5.el },
     ],
   });
   root.append(tb.root, h('section', { class: 'subsec' }, h('h3', { 'data-k': 'exit.h' }, t('exit.h')), exitBox, h('h3', { 'data-k': 'reflect.h' }, t('reflect.h')), bi(REFLECT, { tag: 'p', cls: 'note' }), ta, h('p', { class: 'note', 'data-k': 'reflect.local' }, t('reflect.local'))));
   i18n.apply(root);
   if (S.tab === 'city') lab4.enable();
+  if (S.tab === 'cutaway') cutTab.enable();
 
   return {
-    relabel() { tl.relabel(); ev.relabel(); lab3.relabel(); lab4.relabel(); tour.relabel(); lab5.relabel(); mcqs.forEach((q) => q.relabel()); relabelBi(root); i18n.apply(root); ta.placeholder = t('reflect.ph'); },
-    destroy() { alive = false; stopTour(); tour.destroy(); ev.destroy(); lab3.destroy(); lab4.destroy(); lab5.destroy(); },
+    relabel() { tl.relabel(); ev.relabel(); lab3.relabel(); lab4.relabel(); tour.relabel(); lab5.relabel(); cutTab.relabel(); mcqs.forEach((q) => q.relabel()); relabelBi(root); i18n.apply(root); ta.placeholder = t('reflect.ph'); },
+    destroy() { alive = false; stopTour(); tour.destroy(); cutTab.destroy(); ev.destroy(); lab3.destroy(); lab4.destroy(); lab5.destroy(); },
     debug: () => ({ S, settle: lab3.debug(), city: lab4.debug(), atlas: lab5.debug() }),
   };
 }
