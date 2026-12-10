@@ -19,8 +19,13 @@ function egyptSvg() {
   s += G('crops', R(66, EG - 2.4, 46, 2.4, 'url(#cutWheat)', ''));
   const surv = [], rec = [], props = [], inner = [];
   // pyramid body (now ~139 m high) and its lost top (reconstructed to ~147 m)
-  surv.push(P([[185, EG], [293.7, 11.5], [306.3, 11.5], [415, EG]], '#e4d3a0'));
-  for (let y = 144; y > 14; y -= 6) { const xl = XL(y), xr = 600 - xl; surv.push(`<path d="M${xl.toFixed(1)} ${y}H${xr.toFixed(1)}" stroke="#a89560" stroke-width=".5" opacity=".6"/>`); }
+  surv.push(P([[185, EG], [293.7, 11.5], [306.3, 11.5], [415, EG]], 'url(#cutStone)'));
+  // light from the upper left: darker toward the right-hand face, plus smooth Tura-limestone casing surviving low on both faces
+  surv.push(`<defs><linearGradient id="cutPyr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6d8" stop-opacity=".35"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a2a14" stop-opacity=".42"/></linearGradient></defs>`, P([[185, EG], [293.7, 11.5], [306.3, 11.5], [415, EG]], 'url(#cutPyr)', 'stroke="none"'),
+    P([[185, EG], [188.2, 141.5], [411.8, 141.5], [415, EG]], '#f3e9c8', 'fill-opacity=".55"'), L('M185 150L293.7 11.5L306.3 11.5L415 150', INK, 'stroke-width="1.6"'));
+  // the two small queens' pyramids beside it, and a rock-cut boat pit
+  surv.push(P([[424, EG], [446, 134], [468, EG]], 'url(#cutStone)'), P([[424, EG], [446, 134], [468, EG]], 'url(#cutPyr)', 'stroke="none"'));
+  for (let y = 144; y > 14; y -= 24) { const xl = XL(y), xr = 600 - xl; surv.push(`<path d="M${xl.toFixed(1)} ${y}H${xr.toFixed(1)}" stroke="#a89560" stroke-width=".5" opacity=".6"/>`); }
   rec.push(P([[293.7, 11.5], [300, 3.4], [306.3, 11.5]], '#efe4bd', RECON));
   // internal passages and chambers (positions approximate; drawn from standard section plans)
   const pass = (d, w = 1.5) => `<path d="${d}" stroke="#2b241c" stroke-width="${w}" fill="none" stroke-linecap="butt"/>`;

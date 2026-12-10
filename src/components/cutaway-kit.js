@@ -2,6 +2,7 @@
 // people to follow, layer toggles, set-piece actions and a guided tour. Scenes are plain data (see modules/history/cutaway-harappa.js).
 // Layer rules: imports only core/ + widgets-free DOM; never imports lab-kit/three-lab; no WebGL, so it works with ?nowebgl=1.
 import { h, esc, clamp, fmt } from '../core/dom.js';
+import { decorate } from './cutaway-fx.js';
 import * as i18n from '../core/i18n.js';
 import { t, pairHtml } from '../core/i18n.js';
 import { playTap } from '../core/sound.js';
@@ -10,7 +11,7 @@ const b = (en, hi) => ({ en, hi });
 i18n.register({
   'cut.stage.aria': b('Interactive cross-section drawing in metres. Drag to pan, scroll or pinch to zoom. The pin, people, set-piece and tour lists give the same content by keyboard.', 'मीटर पैमाने पर अंतःक्रियात्मक अनुप्रस्थ-काट चित्र। खिसकाने के लिए खींचें, ज़ूम के लिए स्क्रॉल या पिंच करें। पिन, लोगों, विशेष दृश्यों और यात्रा की सूचियाँ वही सामग्री कीबोर्ड से देती हैं।'),
   'cut.hint': b('Drag to pan · scroll or pinch to zoom · click a person to follow · arrow keys and + − also work', 'खींचकर खिसकाएँ · स्क्रॉल या पिंच से ज़ूम · किसी व्यक्ति पर क्लिक कर उसके साथ चलें · तीर कुंजियाँ और + − भी चलते हैं'),
-  'cut.zoomIn': b('Zoom in', 'ज़ूम बढ़ाएँ'), 'cut.zoomOut': b('Zoom out', 'ज़ूम घटाएँ'), 'cut.fit': b('Fit whole scene', 'पूरा दृश्य'),
+  'cut.zoomIn': b('Zoom in', 'ज़ूम बढ़ाएँ'), 'cut.zoomOut': b('Zoom out', 'ज़ूम घटाएँ'), 'cut.fit': b('Frame subject / whole scene', 'मुख्य दृश्य / पूरा दृश्य'),
   'cut.scenes': b('Scenes', 'दृश्य'), 'cut.pins': b('Evidence pins', 'प्रमाण-पिन'), 'cut.people': b('People to follow', 'साथ चलने वाले लोग'),
   'cut.actions': b('Set pieces', 'विशेष दृश्य'), 'cut.layers': b('Layers', 'परतें'), 'cut.tour': b('Tour', 'यात्रा'),
   'cut.tour.start': b('Start tour', 'यात्रा शुरू करें'), 'cut.tour.stop': b('Stop tour', 'यात्रा रोकें'),
@@ -134,7 +135,9 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
     if (REDUCED() || ms <= 0) { Object.assign(cam, to); camTo = null; camDirty = true; if (!active) applyCam(); return; }
     camTo = { from: { ...cam }, to, t0: performance.now(), ms };
   }
-  const fit = (animate) => { follow = null; flyTo({ cx: world.w / 2, cy: world.h / 2, w: maxW() }, animate ? 700 : 0); renderInfo(); };
+  const viewOf = () => (scene.view ? { cx: scene.view.cx, cy: scene.view.cy, w: scene.view.w } : { cx: world.w / 2, cy: world.h / 2, w: maxW() });
+  // Fit: first press frames the scene's main subject (scene.view); pressing again from there shows the whole strip.
+  const fit = (animate) => { follow = null; const v = viewOf(); const atView = scene.view && Math.abs(cam.w - v.w) < 0.5 && Math.abs(cam.cx - v.cx) < 1; flyTo(atView ? { cx: world.w / 2, cy: world.h / 2, w: maxW() } : v, animate ? 700 : 0); renderInfo(); };
   function zoomBy(f, fx = 0.5, fy = 0.5) {
     const v = view(), px = v.x + fx * v.w, py = v.y + fy * v.h;
     const w = clamp(cam.w * f, MIN_W, maxW()), vh = w / asp();
@@ -161,21 +164,21 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
     scene = scenes.find((s) => s.id === id); world = scene.world; state.scene = id;
     follow = null; tour = null; act = null; sel = null; camTo = null;
     resetLayers();
-    svgHost.innerHTML = `<svg class="cut-art" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(i18n.pair(scene.title.en, scene.title.hi))}" focusable="false">${scene.svg()}<g class="cut-people" aria-hidden="true"></g></svg>`;
+    svgHost.innerHTML = `<svg class="cut-art" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(i18n.pair(scene.title.en, scene.title.hi))}" focusable="false">${decorate(scene.svg(), world)}<g class="cut-people" aria-hidden="true"></g></svg>`;
     persons = scene.people.map((p) => ({ def: p, i: 0, x: p.stops[0].x, y: p.stops[0].y, phase: 'dwell', t0: 0, from: null, to: null, face: 1 }));
     const pg = svgHost.querySelector('.cut-people');
     persons.forEach((p) => {
       const c = p.def.color || '#7b3fa0';
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('class', 'cut-person'); g.dataset.person = p.def.id; p.el = g;
-      g.innerHTML = `<circle class="halo" r="2.2" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-width="1.4" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/><g class="fig"><ellipse cx="0" cy="0" rx=".5" ry=".12" fill="#0003"/><path d="M-.22 -.9 L-.18 0 M.22 -.9 L.18 0" stroke="#3a2a1a" stroke-width=".16" stroke-linecap="round"/><path d="M-.34 -.85 Q-.4 -1.5 -.2 -1.55 L.2 -1.55 Q.4 -1.5 .34 -.85Z" fill="${c}" stroke="#2b2b2b" stroke-width=".05"/><circle cx="0" cy="-1.82" r=".24" fill="#c68b5a" stroke="#2b2b2b" stroke-width=".05"/></g>`;
+      g.innerHTML = `<circle class="halo" r="2.2" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-width="1.4" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/><g class="fig"><ellipse cx="0" cy="0" rx=".55" ry=".12" fill="#0003"/><path class="leg l" d="M-.1 -.78 L-.13 -.04" stroke="#6b4a2a" stroke-width=".17" stroke-linecap="round"/><path class="leg r" d="M.1 -.78 L.13 -.04" stroke="#6b4a2a" stroke-width=".17" stroke-linecap="round"/><path class="arm l" d="M-.3 -1.42 L-.4 -.82" stroke="#c68b5a" stroke-width=".13" stroke-linecap="round"/><path d="M-.3 -1.5 Q-.36 -1 -.3 -.78 L.3 -.78 Q.36 -1 .3 -1.5Z" fill="${c}" stroke="#2b2b2b" stroke-width=".04"/><path d="M-.3 -.9 L.3 -.9 L.27 -.5 L-.27 -.5Z" fill="#efe6d2" stroke="#2b2b2b" stroke-width=".04"/><path class="arm r" d="M.3 -1.42 L.4 -.82" stroke="#c68b5a" stroke-width=".13" stroke-linecap="round"/><circle cx="0" cy="-1.74" r=".25" fill="#c68b5a" stroke="#2b2b2b" stroke-width=".04"/><path d="M-.26 -1.76 Q-.2 -2.06 .05 -2.02 Q.27 -1.98 .26 -1.74 Q.1 -1.88 -.26 -1.76Z" fill="#2b1d12"/><path d="M-.25 -1.8 L.25 -1.8" stroke="${c}" stroke-width=".07"/></g>`;
       pg.append(g);
     });
     pinLayer.replaceChildren(...scene.pins.map((p) => h('button', {
       type: 'button', class: `cut-pin ${p.tag}`, 'data-pin': p.id, 'aria-label': `${t('cut.pinSel', { n: p.n })}: ${i18n.pair(p.title.en, p.title.hi)}`,
       onclick: () => { playTap(); selectPin(p.id, { fly: true }); },
     }, String(p.n))));
-    if (!keepCam) cam = { cx: world.w / 2, cy: world.h / 2, w: maxW() };
+    if (!keepCam) cam = viewOf();
     renderScenes(); renderLists(); renderInfo(); applyLayers(); camDirty = true; applyCam(); positionPersons();
     stage.dataset.scene = id; stage.style.setProperty('--cut-aspect', String(clamp(world.w / world.h, 1.6, 2.4).toFixed(2))); measure();
   }
@@ -281,7 +284,7 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
 
   // ---------------------------------------------------------------- people motion
   function positionPersons() {
-    persons.forEach((p) => { p.el.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`); p.el.querySelector('.fig').setAttribute('transform', `scale(${p.face} 1)`); p.el.classList.toggle('on', follow === p.def.id); });
+    persons.forEach((p) => { p.el.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`); p.el.querySelector('.fig').setAttribute('transform', `scale(${p.face} 1)`); p.el.classList.toggle('walk', p.phase === 'walk'); p.el.classList.toggle('on', follow === p.def.id); });
   }
   function tickPersons(now) {
     if (REDUCED()) return;

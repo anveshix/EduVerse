@@ -28,3 +28,16 @@ Mesopotamia / Egypt / China (C8, O7) are the next batch.
 | 06 China: a Shang city at Anyang | `src/modules/history/cutaway-egypt-china.js` | C8, O3, O5, O6 |
 
 The T04 tab now holds six scenes and nine checks (`T04.L4.cut-c1`..`c9`). Pins are spread into a sky rail with leader lines while the view is wider than 55% of the world, and snap onto their features when zoomed in.
+
+## Batch 3: T05 State and Society (four scenes, one per syllabus strand)
+| Scene | Syllabus strand | Highlights |
+|---|---|---|
+| 01 Vedic age | Vedic geography, texts, rituals, institutions, social order | yajna altar action, sabha/samiti, PGW below ground, early→later Vedic action |
+| 02 Maurya & Gupta | Administration of early empires | Pataliputra palisade, Kumrahar hall, Ashokan pillar/edict, royal road, Arthashastra, Gupta coins and prashasti |
+| 03 Knowledge | Nalanda, Taxila, science, medicine, IKS | debate action, gnomon action, Iron Pillar, zero, manuscripts |
+| 04 Trade & guilds | Traders, routes, guilds, crafts | monsoon voyage action, workshops, Mandasor guild, coin hoards, caravan |
+
+Wired through `mountLabs(..., extra)` (an extra tab with `onShow`/`onHide`). Progress keys `T05.L2.cut-*`.
+
+## Finishing pass (all scenes)
+`components/cutaway-fx.js` wraps every scene's art: drifting clouds and birds, soil strata with pebbles and a grass fringe, water shimmer, a warm light overlay and ground-contact shading. Flames flicker and smoke rises (`FLAME` in `cutaway-art.js`); people have clothing and a walk cycle; `scene.view` sets the opening frame (the fit button toggles subject ↔ whole strip). All motion is off under `prefers-reduced-motion`.

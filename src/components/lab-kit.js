@@ -249,7 +249,7 @@ export function createLab(spec, themeId, { onDraw, onSpot, skipAuto3d = false } 
 }
 
 /** Tabbed module made of several labs; attaches lazy single-context 3D Diorama switching across tabs. */
-export function mountLabs(root, themeId, defs, tabs) {
+export function mountLabs(root, themeId, defs, tabs, extra = []) {
   const labs = defs.map((d) => createLab(d, themeId));
   const dict = {}; defs.forEach((d, i) => { dict[`${themeId}.tab.${d.id}`] = tabs[i]; }); i18n.register(dict);
   const ui = store.simState(`${themeId}.ui`, { tab: defs[0].id.replace(/\./g, '-') });
@@ -261,11 +261,12 @@ export function mountLabs(root, themeId, defs, tabs) {
   };
   const tb = mkTabs({
     active: ui.tab,
-    onChange: (id) => { ui.tab = id; store.saveSim(); sync3dTab(id); },
-    tabs: defs.map((d, i) => ({ id: d.id.replace(/\./g, '-'), key: `${themeId}.tab.${d.id}`, el: labs[i].el })),
+    onChange: (id) => { ui.tab = id; store.saveSim(); sync3dTab(id); extra.forEach((x) => (x.id === id ? x.onShow?.() : x.onHide?.())); },
+    tabs: [...defs.map((d, i) => ({ id: d.id.replace(/\./g, '-'), key: `${themeId}.tab.${d.id}`, el: labs[i].el })), ...extra.map((x) => ({ id: x.id, key: x.key, el: x.el }))],
   });
   root.append(tb.root); i18n.apply(root);
   sync3dTab(ui.tab);
+  extra.forEach((x) => { if (x.id === ui.tab) x.onShow?.(); });
   return {
     // Keep the existing tab/lab lifecycle while allowing a theme to attach companions to a specific LO.
     lab(id) { const index = defs.findIndex((d) => d.id === id); return index < 0 ? null : labs[index]; },

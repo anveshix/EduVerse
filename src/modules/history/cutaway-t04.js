@@ -12,6 +12,9 @@ import { EGYPT_SCENE, CHINA_SCENE } from './cutaway-egypt-china.js';
 const b = (en, hi) => ({ en, hi });
 const o = (id, en, hi, why) => ({ id, en, hi, ...(why ? { why } : {}) });
 export const T04_SCENES = [CITY_SCENE, PORT_SCENE, FIELD_SCENE, UR_SCENE, EGYPT_SCENE, CHINA_SCENE];
+// Opening frame per scene: the main subject fills the stage; the fit button then widens to the whole strip.
+const VIEWS = { city: { cx: 92, cy: 30, w: 120 }, port: { cx: 90, cy: 30, w: 110 }, fields: { cx: 90, cy: 30, w: 110 }, ur: { cx: 190, cy: 30, w: 130 }, egypt: { cx: 250, cy: 90, w: 380 }, china: { cx: 120, cy: 30, w: 110 } };
+T04_SCENES.forEach((s) => { s.view = VIEWS[s.id]; });
 
 i18n.register({
   'T04.tab.cutaway': b('Living cutaway (L4)', 'जीवंत अनुप्रस्थ-काट (L4)'),

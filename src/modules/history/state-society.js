@@ -4,8 +4,10 @@ import { loadGeoAll } from '../../engines/viz.js';
 import { vedicDatedMap, sourceRoom, empireAdmin, knowledgeGallery, guildTrade, aiAuditLab } from './t05-specs.js';
 import { createHistoryTimeline } from './timeline-chunks.js';
 import { createSaptangaBuilder } from './saptanga-builder.js';
+import { createT05Cutaway } from './cutaway-t05.js';
 
 export function mount(root) {
+  const cut = createT05Cutaway();
   const res = mountLabs(
     root,
     'T05',
@@ -18,6 +20,7 @@ export function mount(root) {
       { en: 'Guilds & sea (L5)', hi: 'श्रेणी व समुद्र (L5)' },
       { en: 'AI Audit (L6)', hi: 'एआई तथ्य-जाँच (L6)' },
     ],
+    [cut],
   );
   const map = res.lab('T05.L1');
   const admin = res.lab('T05.L3');
@@ -30,7 +33,7 @@ export function mount(root) {
   loadGeoAll().then(() => { if (alive) res.relabel(); });
   return {
     ...res,
-    relabel() { res.relabel(); timeline.relabel(); builder.relabel(); },
-    destroy() { alive = false; stopTimeline(); timeline.destroy(); builder.destroy(); res.destroy?.(); },
+    relabel() { res.relabel(); cut.relabel(); timeline.relabel(); builder.relabel(); },
+    destroy() { alive = false; cut.destroy(); stopTimeline(); timeline.destroy(); builder.destroy(); res.destroy?.(); },
   };
 }

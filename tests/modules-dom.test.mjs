@@ -290,7 +290,7 @@ test('src/main.js app shell boots, routes Home <-> Theme, toggles preferences & 
       await new Promise((r) => setTimeout(r, 15));
     }
     const t05Tabs = [...document.querySelectorAll('#module > .tabs > .tabbar > [role="tab"]')];
-    assert.equal(t05Tabs.length, 6, 'T05 should mount all 6 experiential labs (L1-L6)');
+    assert.equal(t05Tabs.length, 7, 'T05 should mount 6 experiential labs (L1-L6) plus the Living cutaway tab');
     t05Tabs[5].click();
     await new Promise((r) => setTimeout(r, 10));
     const l6 = document.querySelector('#lab-T05-L6');

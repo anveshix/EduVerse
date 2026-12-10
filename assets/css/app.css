@@ -370,3 +370,28 @@ ol.try{padding-left:1.3rem}ol.try li{margin:.35rem 0}.ctl-label{margin-top:.6rem
 .cut-sec.pins .cut-chips{max-height:15rem;overflow:auto}
 @media (max-width:640px),(pointer:coarse){.cut-pin{width:44px;height:44px;font-size:1rem}}
 @media (prefers-reduced-motion:reduce){.cut-art [data-layer]{transition:none}}
+
+/* cutaway finishing pass: ambient sky, light, walking figures */
+@keyframes cutdrift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+@keyframes cutbird{from{transform:translate(-18px,2px)}to{transform:translate(22px,-3px)}}
+@keyframes cutstep{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes cutswing{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+.cut-cloud{animation:cutdrift 90s ease-in-out infinite alternate}
+.cut-bird{animation:cutbird 40s ease-in-out infinite alternate}
+.cut-art [data-layer="structures"],.cut-art [data-layer="recon"]{filter:drop-shadow(.5px 1.2px 0 rgba(40,25,10,.26))}
+.cut-person .leg,.cut-person .arm{transform-origin:0 -.8px}
+.cut-person .arm{transform-origin:0 -1.42px}
+.cut-person .l{transform-box:fill-box;transform-origin:50% 0}.cut-person .r{transform-box:fill-box;transform-origin:50% 0}
+.cut-person.walk .leg.l{animation:cutstep .55s ease-in-out infinite alternate}
+.cut-person.walk .leg.r{animation:cutstep .55s ease-in-out infinite alternate-reverse}
+.cut-person.walk .arm.l{animation:cutswing .55s ease-in-out infinite alternate}
+.cut-person.walk .arm.r{animation:cutswing .55s ease-in-out infinite alternate-reverse}
+@media (prefers-reduced-motion:reduce){.cut-cloud,.cut-bird,.cut-person.walk .leg,.cut-person.walk .arm{animation:none}}
+
+@keyframes cutsmoke{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.35}100%{transform:translate(1.2px,-4.5px) scale(1.8);opacity:0}}
+@keyframes cutflick{from{transform:scale(1,1)}to{transform:scale(.88,1.18)}}
+@keyframes cutshim{from{opacity:.05}to{opacity:.32}}
+.cut-smoke{animation:cutsmoke 3.9s ease-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.cut-flame{animation:cutflick .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.cut-shimmer{animation:cutshim 2.6s ease-in-out infinite alternate;fill-opacity:1}
+@media (prefers-reduced-motion:reduce){.cut-smoke,.cut-flame,.cut-shimmer{animation:none}.cut-smoke{opacity:.15}}

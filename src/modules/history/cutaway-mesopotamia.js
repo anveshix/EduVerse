@@ -34,7 +34,13 @@ function urSvg() {
   // ziggurat: mud-brick core, baked-brick facing, stairways; shrine on top is reconstruction
   surv.push(BR(168, 29, 64, 11, 'url(#cutMud)'), BR(168, 29, 64, 1.1, 'url(#cutBrick)'), BR(178, 21, 44, 8, 'url(#cutMud)'), BR(178, 21, 44, 1.1, 'url(#cutBrick)'), BR(188, 14, 24, 7, 'url(#cutMud)'), BR(188, 14, 24, 1.1, 'url(#cutBrick)'));
   surv.push(P([[154, MG], [168, 29], [168, MG]], 'url(#cutBrick)'), P([[168, 29], [178, 21], [178, 29]], 'url(#cutBrick)'));
-  rec.push(BR(193, 9.6, 14, 4.4, 'url(#cutBrick)', RECON), BR(192, 8.8, 16, 0.9, '#2f78a8', RECON));
+  rec.push(BR(193, 9.6, 14, 4.4, 'url(#cutBrick)', RECON), BR(192, 8.8, 16, 0.9, '#2f78a8', RECON), R(198.2, 11.2, 3.6, 2.8, '#2b1f18', ''), P([[198.2, 11.2], [200, 10.2], [201.8, 11.2]], '#2b1f18', ''));
+  // buttress ribs, weep-holes and the three stairways of the Ur type (reconstructed pattern)
+  for (let x = 170; x < 232; x += 4.2) surv.push(R(x, 29.1, 0.55, 10.9, '#8c5a38', 'fill-opacity=".35"'));
+  for (let x = 180; x < 222; x += 4.2) surv.push(R(x, 21.1, 0.55, 7.9, '#8c5a38', 'fill-opacity=".35"'));
+  for (let k = 0; k < 6; k++) surv.push(L(`M${154 + k * 2.3} ${MG - k * 1.8}H${168}`, '#7d3b20', 'stroke-width=".7"'));
+  for (let k = 0; k < 5; k++) surv.push(L(`M${168 + k * 2} ${29 - k * 1.6}H${178}`, '#7d3b20', 'stroke-width=".7"'));
+  surv.push(...[174, 186, 198, 210, 222].map((x) => C(x, 36.5, 0.22, '#2b1f18', 'stroke="none"')));
   // temple storehouse with grain jars and a ration-list clerk's bench
   surv.push(BR(240, 36, 26, 4, 'url(#cutMud)'), BR(240, 36, 0.8, 4), BR(252.8, 36, 0.8, 4), BR(265.2, 36, 0.8, 4));
   rec.push(BR(240, 31.4, 26, 4.6, 'url(#cutMud)', RECON), BR(239, 30.6, 28, 0.9, '#8b5a2b', RECON));
