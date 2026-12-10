@@ -6,18 +6,20 @@ import { bi, relabelBi, mcq } from '../../components/widgets.js';
 import { createCutaway } from '../../components/cutaway-kit.js';
 import { CITY_SCENE } from './cutaway-harappa.js';
 import { PORT_SCENE, FIELD_SCENE } from './cutaway-harappa-trade.js';
+import { UR_SCENE } from './cutaway-mesopotamia.js';
+import { EGYPT_SCENE, CHINA_SCENE } from './cutaway-egypt-china.js';
 
 const b = (en, hi) => ({ en, hi });
 const o = (id, en, hi, why) => ({ id, en, hi, ...(why ? { why } : {}) });
-export const T04_SCENES = [CITY_SCENE, PORT_SCENE, FIELD_SCENE];
+export const T04_SCENES = [CITY_SCENE, PORT_SCENE, FIELD_SCENE, UR_SCENE, EGYPT_SCENE, CHINA_SCENE];
 
 i18n.register({
   'T04.tab.cutaway': b('Living cutaway (L4)', 'जीवंत अनुप्रस्थ-काट (L4)'),
-  'T04.cut.h': b('Harappan civilisation, sliced open', 'हड़प्पा सभ्यता, कटी हुई'),
+  'T04.cut.h': b('Early civilisations, sliced open', 'प्रारंभिक सभ्यताएँ, कटी हुई'),
   'T04.cut.quiz': b('Check what you learned from the cutaways', 'काट-चित्रों से जो सीखा उसे जाँचें'),
 });
 
-/** Five syllabus-linked checks (T04.O3–O6, C7). Each separates evidence from inference. */
+/** Nine syllabus-linked checks (T04.O3–O7, C7, C8). Each separates evidence from inference. */
 export const CUTAWAY_QUIZ = [
   { id: 'c1', lo: 'T04.O4', stem: b('Which statement about the Great Bath is an inference, not direct evidence?', 'विशाल स्नानागार के बारे में कौन-सा कथन निष्कर्ष है, सीधा प्रमाण नहीं?'), correct: 'b',
     options: [
@@ -59,6 +61,38 @@ export const CUTAWAY_QUIZ = [
     ],
     hint: b('Does the evidence point to one cause or several?', 'क्या प्रमाण एक कारण दिखाते हैं या कई?'),
     explain: b('Settlements shrank or were left over time and people moved to smaller villages. Scholars weigh several possible causes and agree that none is settled.', 'समय के साथ बस्तियाँ सिकुड़ीं या छोड़ी गईं और लोग छोटे गाँवों में गए। विद्वान कई संभावित कारण तौलते हैं और मानते हैं कि कोई भी तय नहीं।') },
+  { id: 'c6', lo: 'T04.O7', stem: b('Which evidence best shows that Mesopotamian temples were economic as well as religious centres?', 'कौन-सा प्रमाण सबसे अच्छा दिखाता है कि मेसोपोटामिया के मंदिर धार्मिक के साथ आर्थिक केंद्र भी थे?'), correct: 'b',
+    options: [
+      o('a', 'The temple stood on a tall stepped platform.', 'मंदिर ऊँचे सीढ़ीदार चबूतरे पर था।', b('Height shows importance, but not what the temple did with grain and labour.', 'ऊँचाई महत्त्व दिखाती है, पर यह नहीं कि मंदिर अनाज और श्रम का क्या करता था।')),
+      o('b', 'Tablets listing barley stored and rations given out to workers by the temple.', 'पट्टिकाएँ जिनमें मंदिर द्वारा रखे गए जौ और श्रमिकों को दिए गए राशन की सूची है।'),
+      o('c', 'The god’s name was written on seals.', 'मुहरों पर देवता का नाम लिखा था।', b('A name shows belief, not the temple’s role in storing and giving out food.', 'नाम विश्वास दिखाता है, भोजन के भंडारण और वितरण में मंदिर की भूमिका नहीं।')),
+    ],
+    hint: b('Look for records of goods going in and out.', 'माल के आने-जाने के अभिलेख खोजें।'),
+    explain: b('Ration and storage tablets show temples collecting, storing and distributing food, so priests managed wealth as well as rituals.', 'राशन और भंडारण की पट्टिकाएँ दिखाती हैं कि मंदिर भोजन जमा, भंडारित और वितरित करते थे, इसलिए पुरोहित अनुष्ठानों के साथ संपदा भी सँभालते थे।') },
+  { id: 'c7', lo: 'T04.O7', stem: b('What does the workers’ town at Giza suggest about the people who built the pyramids?', 'गीज़ा की श्रमिक-बस्ती पिरामिड बनाने वालों के बारे में क्या संकेत देती है?'), correct: 'a',
+    options: [
+      o('a', 'Organised Egyptian work teams were housed and fed by the state; most scholars do not read them as mass slaves.', 'संगठित मिस्री श्रम-दलों को राज्य ने बसाया और खिलाया; अधिकांश विद्वान उन्हें सामूहिक दास नहीं मानते।'),
+      o('b', 'Hundreds of thousands of slaves were chained to the work.', 'लाखों दास ज़ंजीरों में काम करते थे।', b('Bakeries, breweries and honoured burials point to organised labour, not to a slave camp.', 'बेकरियाँ, शराब-भट्ठियाँ और सम्मानित क़ब्रें संगठित श्रम की ओर इशारा करती हैं, दास-शिविर की ओर नहीं।')),
+      o('c', 'The pyramid was built by the king alone.', 'पिरामिड राजा ने अकेले बनाया।', b('Huge numbers of workers and officials were needed; no one person could build it.', 'बहुत-से श्रमिक और अधिकारी आवश्यक थे; कोई अकेला इसे नहीं बना सकता था।')),
+    ],
+    hint: b('Think about what the bakeries and the workers’ tombs tell us.', 'सोचें कि बेकरियाँ और श्रमिकों की क़ब्रें क्या बताती हैं।'),
+    explain: b('The town and its cemetery are evidence; reading the workers as organised, state-supported teams is an inference that most scholars accept. How far they were paid or obliged is still discussed.', 'बस्ती और क़ब्रिस्तान प्रमाण हैं; श्रमिकों को संगठित, राज्य-समर्थित दल मानना निष्कर्ष है जिसे अधिकांश विद्वान स्वीकारते हैं। वे कितने वेतनभोगी या बाध्य थे, इस पर चर्चा जारी है।') },
+  { id: 'c8', lo: 'T04.C8', stem: b('Which statement about writing in the early civilisations is correct?', 'प्रारंभिक सभ्यताओं में लेखन के बारे में कौन-सा कथन सही है?'), correct: 'c',
+    options: [
+      o('a', 'All four scripts, including the Indus script, have been deciphered.', 'सिंधु लिपि सहित चारों लिपियाँ पढ़ी जा चुकी हैं।', b('The Indus script remains undeciphered.', 'सिंधु लिपि अब भी अपठित है।')),
+      o('b', 'None of the four civilisations had writing.', 'चारों में से किसी में लेखन नहीं था।', b('Mesopotamia, Egypt and China all left readable writing.', 'मेसोपोटामिया, मिस्र और चीन ने पढ़ने योग्य लेखन छोड़ा है।')),
+      o('c', 'Cuneiform, hieroglyphs and Shang oracle-bone script can be read, but the Indus script cannot yet be read.', 'कीलाक्षर, चित्रलिपि और शांग अस्थि-लिपि पढ़ी जा सकती हैं, पर सिंधु लिपि अभी नहीं।'),
+    ],
+    hint: b('Which one has no key such as the Rosetta Stone?', 'किसके पास रोज़ेटा पत्थर जैसी कोई कुंजी नहीं है?'),
+    explain: b('We can read Mesopotamian, Egyptian and Chinese records, so we know much about their rulers and gods. For the Harappans we must rely on objects, buildings and later outside records.', 'हम मेसोपोटामिया, मिस्र और चीन के अभिलेख पढ़ सकते हैं, इसलिए उनके शासकों और देवताओं के बारे में बहुत जानते हैं। हड़प्पावासियों के लिए हमें वस्तुओं, भवनों और बाहर के बाद के अभिलेखों पर निर्भर रहना पड़ता है।') },
+  { id: 'c9', lo: 'T04.C8', stem: b('Why are Shang oracle bones valuable to historians?', 'शांग भविष्यवाणी-अस्थियाँ इतिहासकारों के लिए मूल्यवान क्यों हैं?'), correct: 'b',
+    options: [
+      o('a', 'They prove that the ancestors really answered.', 'वे सिद्ध करती हैं कि पूर्वज सचमुच उत्तर देते थे।', b('They show what people believed and asked, not that the answers came from ancestors.', 'वे दिखाती हैं कि लोग क्या मानते और पूछते थे, यह नहीं कि उत्तर पूर्वजों से आए।')),
+      o('b', 'They carry the earliest well-established Chinese writing and show the king consulting his ancestors.', 'उनमें सबसे पुराना सुस्थापित चीनी लेखन है और वे राजा को पूर्वजों से पूछते दिखाती हैं।'),
+      o('c', 'They are the only evidence we have of Shang farming.', 'वे शांग खेती का हमारे पास एकमात्र प्रमाण हैं।', b('Farming is also known from tools, fields and plant remains.', 'खेती औज़ारों, खेतों और पौधों के अवशेषों से भी ज्ञात है।')),
+    ],
+    hint: b('Think about what is written on them and why they were kept.', 'सोचें कि उन पर क्या लिखा है और क्यों रखी गईं।'),
+    explain: b('Oracle bones give written evidence of Shang belief and rule, and their script is an ancestor of modern Chinese writing.', 'भविष्यवाणी-अस्थियाँ शांग विश्वास और शासन का लिखित प्रमाण देती हैं, और उनकी लिपि आधुनिक चीनी लेखन की पूर्वज है।') },
 ];
 
 export function createT04Cutaway(S, persist) {

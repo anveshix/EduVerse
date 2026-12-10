@@ -11,9 +11,9 @@ const setupDom = async () => {
   return { dom, kitMod };
 };
 
-test('T04 cutaway: three Harappan scenes validate (bilingual, in-world, provenance, layers)', async () => {
+test('T04 cutaway: six scenes validate (bilingual, in-world, provenance, layers)', async () => {
   const { kitMod } = await setupDom();
-  assert.deepEqual(T04_SCENES.map((s) => s.id), ['city', 'port', 'fields']);
+  assert.deepEqual(T04_SCENES.map((s) => s.id), ['city', 'port', 'fields', 'ur', 'egypt', 'china']);
   for (const s of T04_SCENES) {
     assert.deepEqual(kitMod.validateScene(s), [], s.id);
     assert.equal(s.provenance, 'reconstruction');
@@ -29,7 +29,7 @@ test('T04 cutaway: three Harappan scenes validate (bilingual, in-world, provenan
 
 test('T04 cutaway: every pin carries an epistemic tag and the pin set covers the 2026-27 T04 outcomes O3–O6 and concept C7', () => {
   const lo = new Set(T04_SCENES.flatMap((s) => s.pins.map((p) => p.lo)));
-  for (const need of ['T04.O3', 'T04.O4', 'T04.O5', 'T04.O6', 'T04.C7']) assert.ok(lo.has(need), `no pin covers ${need}`);
+  for (const need of ['T04.O3', 'T04.O4', 'T04.O5', 'T04.O6', 'T04.O7', 'T04.C7', 'T04.C8']) assert.ok(lo.has(need), `no pin covers ${need}`);
   const tags = new Set(T04_SCENES.flatMap((s) => s.pins.map((p) => p.tag)));
   for (const t of ['evidence', 'inference', 'unknown']) assert.ok(tags.has(t), `tag ${t}`);
   // honesty guards: contested claims stay hedged
@@ -41,6 +41,11 @@ test('T04 cutaway: every pin carries an epistemic tag and the pin set covers the
   assert.match(get('decline').body.en, /debated/i);
   assert.match(get('decline').body.en, /not support an invasion/i);
   assert.match(get('trade').body.en, /undeciphered|nobody has deciphered/i);
+  assert.match(all.find((p) => p.id === 'town').body.en, /not as hundreds of thousands of slaves/i);
+  assert.match(all.find((p) => p.id === 'build').body.en, /debated/i);
+  assert.match(all.find((p) => p.id === 'inside').body.en, /not known/i);
+  assert.match(all.find((p) => p.id === 'grave').body.en, /not known/i);
+  assert.match(all.find((p) => p.id === 'compare').body.en, /Indus script is not/i);
 });
 
 test('T04 cutaway: people stay inside the world and every moment is bilingual', () => {
@@ -50,8 +55,8 @@ test('T04 cutaway: people stay inside the world and every moment is bilingual', 
   }
 });
 
-test('T04 cutaway quiz: five bilingual single-answer checks with feedback on every wrong option', () => {
-  assert.equal(CUTAWAY_QUIZ.length, 5);
+test('T04 cutaway quiz: nine bilingual single-answer checks with feedback on every wrong option', () => {
+  assert.equal(CUTAWAY_QUIZ.length, 9);
   for (const q of CUTAWAY_QUIZ) {
     assert.ok(bil(q.stem) && bil(q.hint) && bil(q.explain));
     assert.equal(q.options.filter((o) => o.id === q.correct).length, 1);

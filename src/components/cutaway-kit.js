@@ -115,7 +115,7 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
     scaleEl.innerHTML = `<span class="cut-scale-bar" style="width:${Math.round(m * pxPerM)}px"></span><span>0 – ${m} m</span>`;
   }
   function placePins(v) {
-    const spread = cam.w > 90; // overview: pins sit in a sky rail with leader lines; zoomed in they snap onto their feature
+    const spread = cam.w > world.w * 0.55; // overview: pins sit in a sky rail with leader lines; zoomed in they snap onto their feature
     const lines = [];
     pinLayer.querySelectorAll('[data-pin]').forEach((el) => {
       const p = scene.pins.find((q) => q.id === el.dataset.pin);
