@@ -164,7 +164,7 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
     scene = scenes.find((s) => s.id === id); world = scene.world; state.scene = id;
     follow = null; tour = null; act = null; sel = null; camTo = null;
     resetLayers();
-    svgHost.innerHTML = `<svg class="cut-art" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(i18n.pair(scene.title.en, scene.title.hi))}" focusable="false">${decorate(scene.svg(), world)}<g class="cut-people" aria-hidden="true"></g></svg>`;
+    svgHost.innerHTML = `<svg class="cut-art" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(i18n.pair(scene.title.en, scene.title.hi))}" focusable="false">${decorate(scene.svg(), world, scene.fx)}<g class="cut-people" aria-hidden="true"></g></svg>`;
     persons = scene.people.map((p) => ({ def: p, i: 0, x: p.stops[0].x, y: p.stops[0].y, phase: 'dwell', t0: 0, from: null, to: null, face: 1 }));
     const pg = svgHost.querySelector('.cut-people');
     persons.forEach((p) => {

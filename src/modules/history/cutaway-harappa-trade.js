@@ -1,6 +1,6 @@
 // T04 Living Cutaways, scenes 02 (Lothal port and sea trade) and 03 (fields, food and the end of the cities). 1 unit = 1 m.
 // Provenance: labelled reconstruction. Solid ink = excavated; dashed ink = reconstructed. All people are imagined.
-import { DEFS, BG, INK, R, BR, P, L, C, E, G, RECON, FLAME, OX, POT, spreadPins } from './cutaway-art.js';
+import { DEFS, BG, INK, R, BR, P, L, C, E, G, RECON, FLAME, OX, POT, MAN, TREE, SHEAF, REED, FAR_TOWN, spreadPins } from './cutaway-art.js';
 import { HSRC as SRC } from './cutaway-harappa.js';
 
 const b = (en, hi) => ({ en, hi });
@@ -19,6 +19,7 @@ function portSvg() {
   s += R(40, WL, 214, 4.1, 'url(#cutWater)', '') + L('M0 27.6H254', '#1f6fb2', 'stroke-width="1.2"') + L('M40 31.6H254', INK);
   // brick-faced basin walls at both ends (the section runs along the basin)
   s += BR(38, 24.6, 2.2, 7.2) + BR(252, 24.6, 2.4, 7.2) + R(254, LG, 46, 0.5, '#c9a56b', '') + L('M254 26H300', INK);
+  s += FAR_TOWN(48, 250, LG, 5);
   const surv = [], rec = [];
   // warehouse: brick platform of blocks (documented) and imagined timber superstructure
   for (let i = 0; i < 6; i++) surv.push(BR(257 + i * 3.4, 22.4, 2.6, 3.6));
@@ -36,6 +37,12 @@ function portSvg() {
   s += G('seaship', ship(14, WL + 0.5, 1, true));
   s += G('sealing', `<rect x="240" y="23.4" width="1.8" height="1.2" fill="#e8d9a8" ${SK}/><rect x="240.4" y="23.8" width="1" height=".5" fill="#6b5b3a"/>`, HID);
   s += G('route', `<path d="M10 20q-6 -3 -10 -5" stroke="#1f6fb2" stroke-width="2" fill="none" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`, HID);
+  // life around the basin: porters, bundles, reeds, trees, fish under the surface, a fishing boat offshore
+  s += [244, 246.4, 248.8].map((x, i) => MAN(x, LG, ['#8b5a2b', '#a24d2b', '#556b2f'][i], 0.95, true)).join('') + [0, 1, 2].map((i) => R(252.4 + i * 1.5, LG - 1.1, 1.2, 1.1, '#cdb27c', SK)).join('');
+  s += REED(41, WL, 6) + REED(246, WL, 6) + TREE(298, LG, 0.9);
+  s += [60, 92, 130, 170, 210].map((x, i) => `<path d="M${x} ${29 + (i % 3) * 0.9}q.9-.5 1.8 0q-.9.5-1.8 0m1.8 0l.7-.5v1z" fill="#6b8ba4" opacity=".7"/>`).join('');
+  s += `<g class="cut-bob">${ship(33, WL + 0.5, -1, false).replace('scale(-1 1)', 'scale(-0.45 .45)')}</g>`;
+  s += [8, 22, 31].map((x) => `<path d="M${x} ${WL + 0.3}q1.3-.9 2.6 0t2.6 0" stroke="#fff" stroke-opacity=".8" fill="none" stroke-width=".9" vector-effect="non-scaling-stroke"/>`).join('');
   return s;
 }
 const portPins = [
@@ -119,7 +126,7 @@ export const PORT_SCENE = {
   provenance: 'reconstruction', syllabus: ['T04.C7', 'T04.O5'], world: { w: 300, h: 56 },
   layers: [{ id: 'structures', on: true }, { id: 'recon', on: true, toggle: true, label: b('Reconstructed parts', 'पुनर्निर्मित भाग') }, { id: 'moored', on: true }, { id: 'seaship', on: true }, { id: 'sluice', on: true, toggle: true, label: b('Gate and channel', 'द्वार और नाली') },
     { id: 'cargo', on: false }, { id: 'sealing', on: false }, { id: 'route', on: false }],
-  svg: portSvg, pins: portPins, people: portPeople, actions: portActions, tour: portPins.map((p) => p.id),
+  fx: { hillsY: 26 }, svg: portSvg, pins: portPins, people: portPeople, actions: portActions, tour: portPins.map((p) => p.id),
 };
 
 // ============================================================ scene 03 — fields, food, decline
@@ -129,6 +136,7 @@ function fieldSvg() {
   let s = DEFS + BG(320, 60) + R(0, 0, 320, 60, 'url(#cutSky)') + C(40, 9, 3.4, '#f4bf46', 'stroke="none" opacity=".9"');
   s += R(0, FG, 320, 24, 'url(#cutDeep)', '') + R(0, FG, 320, 0.4, '#c9a56b', '') + L('M0 36H320', INK) + L('M0 50H320', '#2f78a8', 'stroke-dasharray="5 4"');
   s += P([[0, FG], [4, 40], [24, 40], [28, FG]], 'url(#cutWater)', '');
+  s += FAR_TOWN(16, 150, FG, 9) + FAR_TOWN(236, 306, FG, 4);
   s += R(28, FG, 112, 1.3, 'url(#cutField)', '') + G('crops', crop(30, 50, 'cutWheat') + crop(82, 56, 'cutWheat'), HID);
   s += G('sprout', R(30, FG - 0.9, 108, 0.9, '#8fbf5a', 'opacity=".75"'), HID);
   s += OX(56, FG, 1) + OX(58.9, FG, 1) + `<path d="M60.4 ${FG - 1.2}l4.6 1.2" stroke="${INK}" stroke-width=".18"/><path d="M65 ${FG - 1.2}v1.2" stroke="${INK}" stroke-width=".3"/>`;
@@ -153,6 +161,10 @@ function fieldSvg() {
   s += G('cracks', `<path d="M255 41l3 -2M262 41l-2 -2.2M270 41l3 -1.7M278 41l-2 -2" stroke="#7a5a30" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"/>`, HID);
   s += G('leave', `<path d="M300 33H316" stroke="#7b3fa0" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/><path d="M316 33l-3.6 -2v4z" fill="#7b3fa0"/>`, HID);
   s += G('drydead', `<path d="M296 ${FG}l1 -1.6M300 ${FG}l.4 -1.3M304 ${FG}l.9 -1.5" stroke="#8a6a3d" stroke-width="1" vector-effect="non-scaling-stroke"/>`, HID);
+  // furrows, the farmer behind the plough, a sower, sheaves, trees and crows
+  s += Array.from({ length: 14 }, (_, i) => L(`M${30 + i * 7.9} ${FG + 0.35}h5.2`, '#5d4527', 'stroke-width=".9"')).join('') + MAN(67.6, FG, '#8b5a2b', 0.95) + MAN(96, FG, '#a24d2b', 0.95) + [0, 1, 2, 3].map((i) => C(97.4 + i * 0.7, FG - 1.6 + (i % 2) * 0.5, 0.1, '#d9b24a', 'stroke="none"')).join('');
+  s += [0, 1, 2, 3, 4].map((i) => SHEAF(128 + i * 2.4, FG, 0.9)).join('') + TREE(146, FG, 1) + TREE(244, FG, 1.1) + TREE(312, FG, 0.9);
+  s += [74, 104, 118].map((x) => `<g class="cut-bob"><ellipse cx="${x}" cy="${FG - 0.5}" rx=".5" ry=".3" fill="#1c1c1c"/><path d="M${x + .4} ${FG - .6}l.5-.1" stroke="#1c1c1c" stroke-width=".25"/></g>`).join('');
   return s;
 }
 const fieldPins = [

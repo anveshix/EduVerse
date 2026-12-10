@@ -40,14 +40,27 @@ function light(w, h) {
 <rect class="cut-light" x="-400" y="-200" width="${w + 800}" height="${h + 400}" fill="url(#cutLight)" pointer-events="none"/>`;
 }
 
+function hills(w, gy, sc) {
+  const r = rng(23); let out = '';
+  [[0.55, '#9db8c4', 0.55], [0.32, '#86a6a3', 0.6]].forEach(([k, col, op], layer) => {
+    let d = `M-400 ${f(gy)}`; const amp = 3.2 * sc * k * 2;
+    for (let x = -400; x <= w + 400; x += 22 + r() * 18) d += `L${f(x)} ${f(gy - (0.3 + r()) * amp - layer * 0.6)}`;
+    out += `<path d="${d}L${f(w + 400)} ${f(gy)}Z" fill="${col}" opacity="${op}" pointer-events="none"/>`;
+  });
+  return `<g class="cut-hills">${out}</g>`;
+}
+
 /** Wrap a scene's art string: clouds/birds just after the sky rect, soil strata just after the ground rect, and a warm light overlay on top. */
-export function decorate(svg, world) {
+export function decorate(svg, world, opt = {}) {
   let out = svg.replace(/<(rect|polygon)\b[^>]*fill="url\(#cutWater\)"[^>]*\/>/g, (m) => m + m.replace('url(#cutWater)', '#ffffff').replace(/^<(\w+)/, '<$1 class="cut-shimmer" pointer-events="none"').replace(/ stroke="[^"]*"/, ' stroke="none"').replace(/ opacity="[^"]*"/, ''));
   const sky = out.indexOf('url(#cutSky)');
   if (sky >= 0) { const end = out.indexOf('/>', sky) + 2; out = out.slice(0, end) + clouds(world.w) + out.slice(end); }
-  const m = /<rect x="0" y="([\d.]+)" width="[\d.]+" height="([\d.]+)" fill="url\(#cutDeep\)"[^>]*\/>/.exec(out);
+  let m = null;
+  for (const q of out.matchAll(/<rect x="[\d.]+" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" fill="url\(#cutDeep\)"[^>]*\/>/g)) { if (!m || +q[2] > +m[2]) m = q; }
+  if (m) m = Object.assign([m[0], m[1], m[3]], { index: m.index }); // [match, y, height]
   if (m) { const end = m.index + m[0].length; out = out.slice(0, end) + strata(world.w, +m[1], +m[2]) + out.slice(end); }
   const gy = m ? +m[1] + +m[2] : world.h;
+  if (m) { const at = m.index; out = out.slice(0, at) + hills(world.w, opt.hillsY ?? +m[1], Math.max(1, world.h / 60)) + out.slice(at); }
   out += `<rect x="-400" y="${f(gy - 6)}" width="${f(world.w + 800)}" height="${f(world.h - gy + 226)}" fill="url(#cutDepthG)" pointer-events="none"/>` + light(world.w, world.h);
   return out;
 }

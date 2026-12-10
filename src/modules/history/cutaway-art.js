@@ -50,3 +50,21 @@ export function spreadPins(pins, worldW, rows = [6, 15]) {
 
 /** Seamless extension of sky and earth beyond the world rectangle, so wide stages never show empty paper above or below a scene. */
 export const BG = (w, h) => `<rect x="-400" y="-200" width="${w + 800}" height="200.5" fill="#bcd8e8"/><rect x="-400" y="${h - 0.5}" width="${w + 800}" height="220" fill="#8c7248"/>`;
+
+/** A schematic standing person (about 1.6 m at s=1), for background crowds and props. */
+export const MAN = (x, y, col = '#8b5a2b', s = 1, carry = false) => `<g transform="translate(${f(x)} ${f(y)}) scale(${s})"><path d="M-.12 -.8L-.14 0M.12 -.8L.14 0" stroke="#6b4a2a" stroke-width=".16" stroke-linecap="round"/><path d="M-.3 -1.5Q-.36 -1 -.3 -.7L.3 -.7Q.36 -1 .3 -1.5Z" fill="${col}" stroke="#2b2b2b" stroke-width=".04"/><path d="M-.28 -.85h.56l-.04 -.42h-.48z" fill="#efe6d2"/><circle cx="0" cy="-1.74" r=".24" fill="#c68b5a" stroke="#2b2b2b" stroke-width=".04"/><path d="M-.25 -1.78Q-.2 -2.04 .05 -2Q.26 -1.96 .25 -1.74Q.1 -1.86 -.25 -1.78Z" fill="#2b1d12"/>${carry ? '<path d="M-.5 -1.7q.5 -.5 1 0" stroke="#8b5a2b" stroke-width=".12" fill="none"/><ellipse cx="0" cy="-2.1" rx=".5" ry=".28" fill="#b9552f" stroke="#2b2b2b" stroke-width=".04"/>' : ''}</g>`;
+/** A tree with a rounded crown that sways gently (CSS). */
+export const TREE = (x, y, s = 1, col = '#5f8a3c') => `<g class="cut-sway" style="transform-origin:${f(x)}px ${f(y)}px"><path d="M${f(x)} ${f(y)}q.2 ${f(-2.6 * s)} 0 ${f(-4.2 * s)}" stroke="#6b4a2a" stroke-width="${f(0.5 * s)}" fill="none" stroke-linecap="round"/><ellipse cx="${f(x)}" cy="${f(y - 5.4 * s)}" rx="${f(2.6 * s)}" ry="${f(2.2 * s)}" fill="${col}" stroke="${INK}" stroke-width=".7" vector-effect="non-scaling-stroke"/><ellipse cx="${f(x - 1.3 * s)}" cy="${f(y - 4.8 * s)}" rx="${f(1.6 * s)}" ry="${f(1.3 * s)}" fill="#7aa64b" fill-opacity=".7"/></g>`;
+/** A sheaf / haystack. */
+export const SHEAF = (x, y, s = 1) => `<path d="M${f(x - 0.5 * s)} ${f(y)}Q${f(x - 0.6 * s)} ${f(y - 1.1 * s)} ${f(x)} ${f(y - 1.6 * s)}Q${f(x + 0.6 * s)} ${f(y - 1.1 * s)} ${f(x + 0.5 * s)} ${f(y)}Z" fill="#d9b24a" stroke="${INK}" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M${f(x - 0.3 * s)} ${f(y - 0.7 * s)}h${f(0.6 * s)}" stroke="#8b5a2b" stroke-width=".6" vector-effect="non-scaling-stroke"/>`;
+/** Reeds at a water's edge. */
+export const REED = (x, y, n = 5) => Array.from({ length: n }, (_, i) => `<path d="M${f(x + i * 0.5)} ${f(y)}q${f((i % 2 ? 1 : -1) * 0.4)} -1.4 ${f((i % 2 ? 1 : -1) * 0.2)} ${f(-2.4 - (i % 3) * 0.5)}" stroke="#6f8a3a" stroke-width=".8" fill="none" vector-effect="non-scaling-stroke"/>`).join('');
+/** A faint far shore of small houses and trees, for depth behind the main section (alpha-lowered). */
+export function FAR_TOWN(x0, x1, y, seed = 3) {
+  let s = seed >>> 0; const r = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); let out = '';
+  for (let x = x0; x < x1; x += 5 + r() * 6) {
+    const w = 3 + r() * 3.5, h = 1.4 + r() * 1.8;
+    out += r() < 0.28 ? `<ellipse cx="${f(x + 1)}" cy="${f(y - 2.2)}" rx="1.5" ry="1.7" fill="#6f8a5a"/>` : `<rect x="${f(x)}" y="${f(y - h)}" width="${f(w)}" height="${f(h)}" fill="#b98f66"/><rect x="${f(x - 0.2)}" y="${f(y - h - 0.35)}" width="${f(w + 0.4)}" height=".35" fill="#8b6a46"/>`;
+  }
+  return `<g opacity=".55" pointer-events="none">${out}</g>`;
+}

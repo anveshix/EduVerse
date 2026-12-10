@@ -395,3 +395,9 @@ ol.try{padding-left:1.3rem}ol.try li{margin:.35rem 0}.ctl-label{margin-top:.6rem
 .cut-flame{animation:cutflick .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 .cut-shimmer{animation:cutshim 2.6s ease-in-out infinite alternate;fill-opacity:1}
 @media (prefers-reduced-motion:reduce){.cut-smoke,.cut-flame,.cut-shimmer{animation:none}.cut-smoke{opacity:.15}}
+@keyframes cutsway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.cut-sway{animation:cutsway 4.5s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.cut-sway{animation:none}}
+@keyframes cutbob{from{transform:translateY(-.15px)}to{transform:translateY(.3px)}}
+.cut-bob{animation:cutbob 2.4s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.cut-bob{animation:none}}

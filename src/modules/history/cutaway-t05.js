@@ -12,7 +12,7 @@ import { TRADE_SCENE } from './cutaway-trade.js';
 const b = (en, hi) => ({ en, hi });
 const o = (id, en, hi, why) => ({ id, en, hi, ...(why ? { why } : {}) });
 export const T05_SCENES = [VEDIC_SCENE, EMPIRE_SCENE, KNOW_SCENE, TRADE_SCENE];
-const VIEWS = { vedic: { cx: 150, cy: 30, w: 130 }, empire: { cx: 100, cy: 30, w: 120 }, knowledge: { cx: 70, cy: 30, w: 120 }, trade: { cx: 80, cy: 30, w: 120 } };
+const VIEWS = { vedic: { cx: 125, cy: 34, w: 110 }, empire: { cx: 85, cy: 34, w: 110 }, knowledge: { cx: 62, cy: 34, w: 100 }, trade: { cx: 72, cy: 34, w: 100 } };
 T05_SCENES.forEach((s) => { s.view = VIEWS[s.id]; });
 
 i18n.register({
