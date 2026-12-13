@@ -418,7 +418,7 @@ export const THEME_NEP = {
     skill: b('Global Network Mapping & IKS Provenance Analysis', 'वैश्विक नेटवर्क मानचित्रण व भारतीय ज्ञान परंपरा विश्लेषण'),
     classX: {
       chapters: b('Class X Bridge (IDP Core): Ch.3 Making of a Global World · Ch.4 Globalisation · Ch.7 Lifelines', 'कक्षा X सेतु (IDP केंद्र): भूमंडलीकृत विश्व · वैश्वीकरण · अर्थव्यवस्था की जीवन रेखाएँ'),
-      summary: b('Directly underpins the CBSE Class X Interdisciplinary Project: trace how pre-modern Indian Ocean spice/cotton routes transformed into modern maritime ports, IT hubs, and global supply chains.', 'यह सीधे कक्षा X के अंतर्विषयक प्रोजेक्ट से जुड़ता है — प्राचीन मसाला/कपास मार्ग कैसे आधुनिक बंदरगाहों व वैश्वीकरण में बदले।'),
+      summary: b('A starting point for Class X themes on a global world and lifelines of the economy: compare how Indian Ocean spice and cotton routes of the past differ from, and connect to, modern ports and supply chains. Check the current Class X syllabus for what is required.', 'कक्षा X के वैश्विक विश्व व अर्थव्यवस्था की जीवन-रेखाओं के विषयों का आरंभ-बिंदु: अतीत के हिंद महासागर के मसाला-कपास मार्ग आधुनिक बंदरगाहों व आपूर्ति-शृंखलाओं से कैसे भिन्न व जुड़े हैं, इसकी तुलना करें। आवश्यकता हेतु वर्तमान कक्षा X पाठ्यक्रम देखें।'),
     },
     tours: [
       { az: 0.1, pol: 1.15, r: 14, en: 'Step 1 · Indian Port Crossroads: Lothal, Muziris & Tamralipti anchoring monsoon trade.', hi: 'चरण 1 · भारतीय बंदरगाह संगम: लोथल, मुज़िरिस व ताम्रलिप्ति मानसून व्यापार के केंद्र।' },
@@ -427,21 +427,21 @@ export const THEME_NEP = {
     ],
     ar: {
       id: 'cbq-t13-ar',
-      assertion: b('Discovery of seasonal reversing monsoon winds turned the Indian Ocean into a fast oceanic highway well before steamships.', 'भाप इंजन से बहुत पहले ही मौसमी मानसून हवाओं की समझ ने हिंद महासागर को तेज़ समुद्री राजमार्ग बना दिया।'),
+      assertion: b('Knowledge of the seasonally reversing monsoon winds helped sailors cross the Indian Ocean long before steamships.', 'मौसम के साथ पलटने वाली मानसूनी हवाओं की समझ ने भाप-जहाज़ों से बहुत पहले नाविकों को हिंद महासागर पार करने में मदद की।'),
       reason: b('Sailors could ride Southwest monsoon winds eastward to India in summer and catch Northeast monsoon winds westward in winter.', 'नाविक गर्मियों में दक्षिण-पश्चिम मानसून से भारत की ओर और सर्दियों में उत्तर-पूर्व मानसून से पश्चिम की ओर लौट सकते थे।'),
       correct: 'A',
-      explain: b('Both A and R are true and R explains A — predictable seasonal wind reversal powered Muziris–Alexandria and Bay of Bengal voyages.', 'A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है — नियमित पवन-दिशा परिवर्तन से समुद्री व्यापार फला-फूला।'),
+      explain: b('Both A and R are true and R explains A: predictable seasonal winds shaped when ships sailed between the Red Sea, India and Southeast Asia. Local sailors knew the winds long before Greek and Roman writers described them.', 'A और R दोनों सत्य हैं तथा R, A की व्याख्या करता है: नियमित मौसमी हवाओं ने तय किया कि लाल सागर, भारत व दक्षिण-पूर्व एशिया के बीच जहाज़ कब चलें। स्थानीय नाविक इन हवाओं को यूनानी-रोमन लेखकों के वर्णन से बहुत पहले जानते थे।'),
     },
     caseQ: {
       id: 'cbq-t13-case',
       passage: b('Source Case: Excavations at Arikamedu (Puducherry) yielded Roman amphora jars and Arretine pottery alongside Indian beads and fine cotton goods.', 'स्रोत प्रसंग: अरिकमेडु (पुदुचेरी) की खुदाई में भारतीय मनकों व सूती कपड़ों के साथ रोमन सुराहियाँ (एम्फोरा) और मिट्टी के बर्तन मिले हैं।'),
-      stem: b('What does this mix of Roman and Tamil artefacts at one coastal port prove?', 'एक ही तटीय बंदरगाह पर रोमन और भारतीय वस्तुओं का साथ मिलना क्या सिद्ध करता है?'),
+      stem: b('What does this mix of Roman and Indian artefacts at one coastal port best support?', 'एक ही तटीय बंदरगाह पर रोमन और भारतीय वस्तुओं का साथ मिलना किस निष्कर्ष का सबसे अच्छा समर्थन करता है?'),
       options: [
         { id: 'twoway', ...b('Active two-way maritime commerce linking South Indian ports with the Mediterranean world', 'दक्षिण भारतीय बंदरगाहों और भूमध्यसागरीय विश्व के बीच सक्रिय दोतरफ़ा समुद्री व्यापार') },
-        { id: 'oneway', ...b('No ships ever crossed the Arabian Sea before 1800 CE', '1800 ई. से पहले कोई जहाज़ अरब सागर पार नहीं करता था'), why: b('Roman wine/olive amphorae alongside Sangam accounts prove active first-century sea trade.', 'रोमन एम्फोरा और संगम साहित्य ईसा की आरंभिक सदियों के व्यापार को सिद्ध करते हैं।') },
+        { id: 'oneway', ...b('No ships ever crossed the Arabian Sea before 1800 CE', '1800 ई. से पहले कोई जहाज़ अरब सागर पार नहीं करता था'), why: b('Roman-style amphorae and Sangam poems both point to sea trade in the early centuries CE, so this option contradicts the evidence.', 'रोमन शैली के एम्फोरा और संगम कविताएँ दोनों ईसा की आरंभिक सदियों में समुद्री व्यापार की ओर संकेत करते हैं, इसलिए यह विकल्प प्रमाण के विपरीत है।') },
       ],
       correct: 'twoway',
-      explain: b('Physical imports + Sangam poetry confirm vibrant trade connecting Muziris, Arikamedu, Rome, and Southeast Asia.', 'पुरातत्व और संगम साहित्य दोनों प्राचीन भारत–विश्व समुद्री व्यापार की पुष्टि करते हैं।'),
+      explain: b('Physical imports and Sangam poetry together support lively sea trade between southern India and the Mediterranean world. Scholars still debate its scale and who ran it.', 'आयातित वस्तुएँ और संगम काव्य मिलकर दक्षिण भारत व भूमध्यसागरीय जगत के बीच सक्रिय समुद्री व्यापार का समर्थन करते हैं। इसके पैमाने व संचालकों पर विद्वान अब भी बहस करते हैं।'),
     },
   },
 

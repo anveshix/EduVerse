@@ -2857,8 +2857,8 @@
      }
     }
    ],
-   "guidedDiscoveryPrompts": 3,
-   "predictions": 2,
+   "guidedDiscoveryPrompts": 4,
+   "predictions": 3,
    "exitQuestions": 1,
    "hasReflection": true,
    "hasReset": true,

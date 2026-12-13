@@ -54,7 +54,7 @@
 | **Step 10 — T10 Oceans** | Bay of Bengal cyclones, Indian fisheries, tsunami safety | Ocean that affects Bihar | Done |
 | **Step 11 — T11 Life on Earth** | Thar / Sundarbans / Western Ghats biomes, Bihar wetlands (Kanwar) | Biodiversity around you | Done |
 | Step 12 — T12 Resistance | Multiple perspectives (ruler, farmer, trader, woman) | History with many voices | Done |
-| Step 13 — T13 India & World-I | Silk Road + maritime map lab, Patliputra trade | India connected to world |
+| Step 13 — T13 India & World-I | Silk Road + maritime map lab, Patliputra trade | India connected to world | Done |
 | Step 14 — T14 Authority | School rules → Constitution, grievance timeline | Why rules are fair (or not) |
 | Step 15 — T15 Startups | Local entrepreneur stories, balance-sheet builder (fix D9) | Idea → business |
 | Step 16 — T16 Finance | UPI safety, savings, insurance, digital fraud shield | Money you can trust |
@@ -305,6 +305,17 @@
 - `npm run catalog && npm run sw && npm run verify`: 78/78 LOs, 79 simulations, 147 precached files and 85/85 tests. `npm run test:t12` exercised the four perspectives, source limits, revised prediction/legacy progress, EN/HI/both, keyboard, 360 px, blocked storage and first-open offline after installation. Targeted accessibility and desktop/mobile smoke passed without reported errors or horizontal overflow.
 - **Review completed (Step 12b):** the fort score is now a labelled *teaching index* with invented weights (not a historical measure or siege predictor), and the claim that forts "rarely fell to assault" was replaced by the range of ways sieges ended. The Bhakti map no longer joins pins with a South→North→East route line; the Alvars/Nayanars are marked as pre-1000 background, Tulsidas was removed from the Kabir pin, Sufi traditions are noted as a separate stream and shared-theme claims are qualified ("many, not all"). The L5 nodes were relabelled as three *themes* (they had looked like dated events at 1000/1350/1700); Persian-wheel dating is flagged as debated, tomatoes were dropped from the post-1500 crops answer, and hundi/zabt/mansab statements are qualified as regional and uneven. Teacher prompts/misconceptions, the Class X bridge wording and the A/R and case questions were revised to match. Predictions whose wording changed carry a `t12-step12b` revision marker.
 - **Verification:** `npm run catalog && npm run sw && npm run verify` (91/91), `npm run test:t12`, T12 a11y, desktop and 360 px smoke all passed with no errors or overflow. Hindi remains draft pending subject-teacher review.
+## Step 13 — T13: India and the World-I
+
+### Work completed
+- **Patliputra trade (L1):** added Pataliputra (Patna), the northern road (Uttarapatha, Taxila–Pataliputra, schematic and of uncertain exact line) and a Ganga river leg to Tamralipti with a new, stated 40 km/day river-boat assumption. New discover task and prediction `p3` (travel-time model; real journeys were longer). Legend now says every line is schematic.
+- **Accuracy:** the Bay of Bengal route to Palembang/Srivijaya now starts c. 650 CE (it began at 200 CE, before Srivijaya). "Peaked simultaneously" Silk Road/monsoon claim replaced with a debated-scale statement.
+- **L2 exchange:** numerals, Buddhism and Panchatantra/chess cards describe broad corridors, not single routes; Faxian/Xuanzang (Chinese pilgrims to India) and Kumarajiva (Central Asian translator in China) were previously mixed up; Al-Khwarizmi's lost Arabic text is noted; the "Nalanda proves port contact" distractor note was corrected.
+- **L3/L4:** the Sushruta card is labelled a paraphrase, not "source wording"; the Mehrauli inscription and the metallurgy findings are now two separate kinds of evidence; Damascus-steel link marked debated. Artefact cards say "suggests/shows contact" instead of "proves", and the unsupported "seasonal sailor quarters" claim was removed.
+- **Teacher/CBQ:** removed the unverified "directly underpins the Class X Interdisciplinary Project" claim, qualified the monsoon A/R and Arikamedu case questions, added teacher prompt and misconceptions.
+
+### Verification
+- `npm run catalog && npm run sw && npm run verify`: 95/95 tests (new `tests/t13-step13.test.mjs`). T13 a11y, desktop and 360 px smoke: no errors or overflow. Hindi is draft pending subject-teacher review.
 
 ---
 
