@@ -429,6 +429,7 @@ async function themePage(id, isCurrent) {
       if (!isCurrent()) return;
       modSlot.replaceChildren();
       const mounted = mod.mount(modSlot, {});
+      if (mounted?.worksheet) import('./components/worksheet.js').then((w) => { if (isCurrent()) modSlot.before(h('div', { class: 'ws-bar' }, w.worksheetButton(() => ({ themeId: id, title: th.title, sections: mounted.worksheet() })))); }).catch(() => {});
       cur = {
         id,
         mod: {

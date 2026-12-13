@@ -269,6 +269,8 @@ export function mountLabs(root, themeId, defs, tabs) {
   return {
     // Keep the existing tab/lab lifecycle while allowing a theme to attach companions to a specific LO.
     lab(id) { const index = defs.findIndex((d) => d.id === id); return index < 0 ? null : labs[index]; },
+    // Plain data for the printable worksheet (no answers recorded; the answer key is built only when teacher mode is on).
+    worksheet: () => defs.map((d, i) => ({ id: d.id, tab: tabs[i], objective: d.objective, predictions: (d.predictions ?? []).map((q) => ({ stem: q.stem, options: q.options ?? [] })), exit: (d.exit ?? []).map((q) => ({ stem: q.stem, options: q.options ?? [], correct: q.correct })), reflect: d.reflect })),
     relabel() { labs.forEach((l) => l.relabel()); i18n.apply(root); },
     destroy() { labs.forEach((l) => l.destroy?.()); },
     debug: () => Object.fromEntries(labs.map((l, i) => [defs[i].id, l.debug()])),
