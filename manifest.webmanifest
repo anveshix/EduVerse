@@ -1,0 +1,18 @@
+{
+  "name": "EduVerse — Class IX Social Science",
+  "short_name": "EduVerse",
+  "description": "Bilingual (English/Hindi) interactive Class IX Social Science lessons, models and 3D visualisations that work offline after the first visit.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1ea",
+  "theme_color": "#126a5a",
+  "categories": ["education"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

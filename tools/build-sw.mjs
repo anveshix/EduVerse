@@ -8,6 +8,8 @@ const walk = (p) => { for (const e of fs.readdirSync(p, { withFileTypes: true })
 for (const r of roots) if (fs.existsSync(r)) fs.statSync(r).isDirectory() ? walk(r) : files.push(r);
 // Keep the non-WebGL home visual available even immediately after the first online visit.
 if (fs.existsSync('assets/images/hero.webp')) files.push('assets/images/hero.webp');
+// Installability: the manifest and its icons are small and are needed offline too.
+for (const f of ['manifest.webmanifest', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png', 'assets/icons/apple-touch-icon.png']) if (fs.existsSync(f)) files.push(f);
 files.sort();
 // Hash paths and contents: a same-byte-length edit must still trigger a fresh offline cache.
 const digest = crypto.createHash('sha256');
