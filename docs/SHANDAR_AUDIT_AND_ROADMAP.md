@@ -58,7 +58,7 @@
 | Step 14 — T14 Authority | School rules → Constitution, grievance timeline | Why rules are fair (or not) | Done |
 | Step 15 — T15 Startups | Local entrepreneur stories, balance-sheet builder (fix D9) | Idea → business | Done |
 | Step 16 — T16 Finance | UPI safety, savings, insurance, digital fraud shield | Money you can trust | Done |
-| Step 17 — Polish | WebP images, PWA manifest, worksheet print, badges/levels, Hindi teacher review workflow | Installable, printable, shandaar |
+| Step 17 — Polish | WebP images, PWA manifest, worksheet print, badges/levels, Hindi teacher review workflow | Installable, printable, shandaar — **Done** |
 
 **Rule for every step:** regenerate the catalog and service worker after source changes, then run `npm run verify`, `node tests/a11y-smoke.cjs Txx` and `node tests/lab-smoke.cjs Txx` (plus mobile smoke). No step should break the previous one.
 
@@ -350,6 +350,14 @@
 - `npm run catalog && npm run sw && npm run verify`: 106/106 tests (new `tests/t16-step16.test.mjs`). T16 a11y, desktop and 360 px smoke: no errors or overflow. Hindi is draft pending subject-teacher review.
 
 ---
+
+## Step 17 — Polish (Done)
+
+- **WebP**: all `assets/images/**` converted (8.3 → 6.0 MB); references, mime types, tests updated.
+- **PWA**: `manifest.webmanifest`, SVG/PNG/maskable icons, theme-color, apple-touch-icon; precached by `sw.js`; `tests/pwa.test.mjs`.
+- **Worksheet**: `mountLabs().worksheet()` + `src/components/worksheet.js`; "Print worksheet" button per theme; answer key only in teacher mode.
+- **Levels/badges**: pure `src/core/levels.js` (5 levels from solved-LO share, chapter badge per fully solved theme); chip on home path bar (lazy import keeps boot < 110 KB). Derived, never stored.
+- **Hindi review**: `npm run hindi:review` lists pending Devanagari strings per file; `--export` writes `docs/hindi-review/pending.csv` for the subject teacher; `--approve <path> --by "Name"` records sign-off in `docs/hindi-review.json` by content hash (edited strings return to pending).
 
 ## How to Continue
 1. Finish the remaining **Step 12 — T12** review above, then follow the roadmap in order, one chapter at a time.

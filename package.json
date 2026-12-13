@@ -27,6 +27,7 @@
     "perf:throttle": "node tests/perf-throttle.cjs",
     "globe": "node tools/build-globe-texture.mjs",
     "catalog": "node tools/build-catalog.mjs",
+    "hindi:review": "node tools/hindi-review.mjs",
     "sw": "node tools/build-sw.mjs"
   },
   "dependencies": {
