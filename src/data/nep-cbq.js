@@ -517,7 +517,7 @@ export const THEME_NEP = {
     skill: b('Personal Financial Literacy & Compounding Maths', 'व्यक्तिगत वित्तीय साक्षरता व चक्रवृद्धि गणित'),
     classX: {
       chapters: b('Class X Bridge: Ch.3 Money & Credit (Formal vs Informal Interest) · Ch.5 Consumer Rights', 'कक्षा X सेतु: मुद्रा व साख (औपचारिक बनाम अनौपचारिक ब्याज) · उपभोक्ता अधिकार'),
-      summary: b('Budgeting, inflation, compound interest, risk-pooling insurance, and taxes in T16 translate directly into Class X Money & Credit (understanding debt traps vs formal SHG/bank loans).', 'बजट, मुद्रास्फीति, चक्रवृद्धि ब्याज और बीमा सीधे कक्षा X के मुद्रा व साख (कर्ज़-जाल बनाम बैंक/SHG ऋण) को समझाते हैं।'),
+      summary: b('Budgeting, inflation, compound interest and risk-pooling insurance in T16 prepare you for Class X Money & Credit, such as comparing formal and informal loans. Rates differ widely, so compare real offers carefully.', 'T16 के बजट, मुद्रास्फीति, चक्रवृद्धि ब्याज व बीमा कक्षा X के मुद्रा व साख की तैयारी कराते हैं, जैसे औपचारिक व अनौपचारिक ऋण की तुलना। दरें बहुत भिन्न होती हैं, इसलिए वास्तविक प्रस्तावों की सावधानी से तुलना करें।'),
     },
     tours: [
       { az: -0.5, pol: 1.05, r: 16, en: 'Step 1 · Needs vs Wants Jars: Watch essential needs & discretionary wants fill their cylinders.', hi: 'चरण 1 · आवश्यकता बनाम इच्छा जार: आय में से खर्च के अनुपात देखें।' },
@@ -529,7 +529,7 @@ export const THEME_NEP = {
       assertion: b('Keeping all long-term savings as cash locked in a cupboard loses real purchasing power over 15 years.', '15 वर्षों तक सारी बचत नकद अलमारी में बंद रखने से उसकी वास्तविक क्रय-शक्ति घट जाती है।'),
       reason: b('Inflation steadily raises everyday goods prices, so cash earning 0% interest buys fewer goods each passing year.', 'मुद्रास्फीति से दैनिक वस्तुओं के दाम बढ़ते हैं, इसलिए 0% ब्याज वाली नकदी से हर साल कम सामान आता है।'),
       correct: 'A',
-      explain: b('Both A and R are true and R explains A — real return equals nominal interest minus inflation.', 'A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है — वास्तविक प्रतिफल = ब्याज दर − मुद्रास्फीति।'),
+      explain: b('Both A and R are true and R explains A. Real return is approximately the interest rate minus inflation.', 'A और R दोनों सत्य हैं तथा R, A को समझाता है। वास्तविक प्रतिफल लगभग ब्याज दर − मुद्रास्फीति होता है।'),
     },
     caseQ: {
       id: 'cbq-t16-case',
@@ -540,7 +540,7 @@ export const THEME_NEP = {
         { id: '24yr', ...b('Loan takes 24 years to double while 6% takes 6 years', 'कर्ज़ 24 वर्ष में दोगुना होता है और 6% बचत 6 वर्ष में'), why: b('Higher rate means faster doubling: divide 72 by the interest rate.', 'ब्याज दर जितनी ऊँची, दोगुना होने का समय उतना कम (72 ÷ दर)।') },
       ],
       correct: '3yr',
-      explain: b('Understanding compounding protects students against predatory informal loans (Class X Money & Credit core takeaway).', 'चक्रवृद्धि दरों की समझ छात्रों को महँगे अनौपचारिक कर्ज़-जाल से बचाती है।'),
+      explain: b('Understanding compounding helps you see why very high-rate loans can grow fast if unpaid. The 24% figure is an example; real rates vary and lenders may charge simple or compound interest.', 'चक्रवृद्धि की समझ बताती है कि बहुत ऊँची दर का ऋण न चुकाने पर तेज़ी से क्यों बढ़ सकता है। 24% एक उदाहरण है; वास्तविक दरें भिन्न होती हैं और ऋणदाता साधारण या चक्रवृद्धि ब्याज ले सकते हैं।'),
     },
   },
 };

@@ -57,7 +57,7 @@
 | Step 13 — T13 India & World-I | Silk Road + maritime map lab, Patliputra trade | India connected to world | Done |
 | Step 14 — T14 Authority | School rules → Constitution, grievance timeline | Why rules are fair (or not) | Done |
 | Step 15 — T15 Startups | Local entrepreneur stories, balance-sheet builder (fix D9) | Idea → business | Done |
-| Step 16 — T16 Finance | UPI safety, savings, insurance, digital fraud shield | Money you can trust |
+| Step 16 — T16 Finance | UPI safety, savings, insurance, digital fraud shield | Money you can trust | Done |
 | Step 17 — Polish | WebP images, PWA manifest, worksheet print, badges/levels, Hindi teacher review workflow | Installable, printable, shandaar |
 
 **Rule for every step:** regenerate the catalog and service worker after source changes, then run `npm run verify`, `node tests/a11y-smoke.cjs Txx` and `node tests/lab-smoke.cjs Txx` (plus mobile smoke). No step should break the previous one.
@@ -337,6 +337,17 @@
 
 ### Verification
 - `npm run catalog && npm run sw && npm run verify`: 103/103 tests (new `tests/t15-step15.test.mjs`). T15 a11y, desktop and 360 px smoke: no errors or overflow. Hindi is draft pending subject-teacher review.
+## Step 16 — T16: Smart Ways to Manage Your Finances
+
+### Work completed
+- **Digital fraud shield (L4):** four scenarios (UPI collect/QR, bank-call OTP, guaranteed returns, KYC link) each show the red flag and the safe response, plus where to report (National Cyber Crime Helpline 1930, cybercrime.gov.in). New prediction `p2` (revision marker `t16-step16`) and exit `e2` ("a UPI PIN is only needed to send"). Old saved state is repaired.
+- **Investment/insurance honesty:** the risk-return chart states that it compounds each choice at one fixed invented rate (a real index fund can fall for years and nothing is guaranteed); the "fair premium" is described as expected claims only (real premiums add costs, reserves and depend on age/health) and yearly claims vary.
+- **Arithmetic fix (L3):** the "20 years at 8%" card said "Doubles ×2.2"; it now says about 4.7 times (₹10,000 → about ₹46,600).
+- **Tax (L5):** income tax is shown as one of several revenue sources; "taxes circulate directly" wording corrected.
+- **CBQ/teacher:** Class X bridge made thematic, 24% loan example flagged as an example, real return stated as approximate, misconceptions added.
+
+### Verification
+- `npm run catalog && npm run sw && npm run verify`: 106/106 tests (new `tests/t16-step16.test.mjs`). T16 a11y, desktop and 360 px smoke: no errors or overflow. Hindi is draft pending subject-teacher review.
 
 ---
 

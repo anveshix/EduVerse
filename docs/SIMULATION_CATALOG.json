@@ -3825,11 +3825,19 @@
       "en": "Annual accident risk (%)",
       "hi": "वार्षिक दुर्घटना जोखिम (%)"
      }
+    },
+    {
+     "id": "scam",
+     "type": "chips",
+     "label": {
+      "en": "Digital fraud shield: pick a message",
+      "hi": "डिजिटल धोखाधड़ी कवच: एक संदेश चुनें"
+     }
     }
    ],
    "guidedDiscoveryPrompts": 2,
-   "predictions": 1,
-   "exitQuestions": 1,
+   "predictions": 2,
+   "exitQuestions": 2,
    "hasReflection": true,
    "hasReset": true,
    "bilingual": true,

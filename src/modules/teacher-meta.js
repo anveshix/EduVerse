@@ -124,8 +124,9 @@ export const TEACHER = {
   T16: {
     flow: [
       b('Budgeting, Inflation & Compound Interest (15 min): test 50-30-20 shocks, real purchasing power, and the Rule of 72.', 'बजट, मुद्रास्फीति व चक्रवृद्धि ब्याज (15 मिनट): क्रय-शक्ति और 72 के नियम का प्रयोग करें।'),
-      b('Risk-Return, Insurance Pool & Tax Concept (15 min): pool 200 families’ risk and explore conceptual progressive tax slabs.', 'जोखिम-प्रतिफल, बीमा व कर अवधारणा (15 मिनट): जोखिम-विभाजन व सार्वजनिक सेवा वित्तपोषण समझें।'),
+      b('Risk-Return, Insurance Pool & Tax Concept (15 min): pool 200 families’ risk and explore conceptual progressive tax slabs, and run the digital fraud shield (UPI, OTP, guaranteed returns, KYC links).', 'जोखिम-प्रतिफल, बीमा व कर अवधारणा (15 मिनट): जोखिम-विभाजन व सार्वजनिक सेवा वित्तपोषण समझें।'),
     ],
+    misconceptions: [b('Chart returns are fixed invented rates; a real index fund can fall for years and no honest seller guarantees high returns. A fair premium is not a real premium. A PIN is never needed to receive money and banks do not ask for OTPs. The tax slabs are conceptual, not current law, and income tax is only one source of public funds.', 'चार्ट के प्रतिफल स्थिर कल्पित दरें हैं; वास्तविक इंडेक्स फंड वर्षों तक गिर सकता है और कोई ईमानदार विक्रेता ऊँचे रिटर्न की गारंटी नहीं देता। उचित प्रीमियम वास्तविक प्रीमियम नहीं है। पैसे पाने के लिए PIN कभी नहीं लगता और बैंक OTP नहीं माँगते। कर-स्लैब अवधारणात्मक हैं, वर्तमान कानून नहीं, और आयकर सार्वजनिक धन का केवल एक स्रोत है।')],
   },
 };
 

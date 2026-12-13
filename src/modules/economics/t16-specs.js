@@ -75,7 +75,7 @@ export const interest = {
         hi: 'समय के साथ चक्रवृद्धि वृद्धि — 5 वर्ष, 20 वर्ष व 35 वर्ष की बचत तुलना हेतु पिन पर टैप करें।',
         spots: [
           { x: 38, y: 72, en: '5 Years (Curves Stay Close)', hi: '5 वर्ष (अंतर अभी छोटा)', detail: b('Early on simple and compound interest look nearly alike — patience pays later!', 'शुरू में साधारण और चक्रवृद्धि ब्याज लगभग बराबर दिखते हैं!'), set: { principal: 10000, rate: 8, years: 5 } },
-          { x: 50, y: 26, en: '20 Years at 8% (Doubles ×2.2)', hi: '8% पर 20 वर्ष (तीव्र उछाल)', detail: b('Rule of 72 (~9 yrs to double) compounds past ₹46,000 on ₹10,000 saved!', '72 के नियम से धन दोगुना होकर तेज़ी से बढ़ता है!'), set: { principal: 10000, rate: 8, years: 20 } },
+          { x: 50, y: 26, en: '20 Years at 8% (about 4.7 times)', hi: '8% पर 20 वर्ष (लगभग 4.7 गुना)', detail: b('At 8% money doubles in about 9 years (Rule of 72), so ₹10,000 grows to about ₹46,600 in 20 years in this example.', '8% पर धन लगभग 9 वर्ष में दोगुना होता है (72 का नियम), इसलिए इस उदाहरण में ₹10,000 20 वर्ष में लगभग ₹46,600 हो जाता है।'), set: { principal: 10000, rate: 8, years: 20 } },
           { x: 72, y: 74, en: '35 Years at 12% (Snowball Curve)', hi: '12% पर 35 वर्ष (विशाल छलांग)', detail: b('Interest-on-interest rockets ₹10,000 past ₹5.2 lakh over 35 years!', 'ब्याज पर ब्याज 35 वर्षों में ₹10,000 को ₹5.2 लाख से ऊपर ले जाता है!'), set: { principal: 10000, rate: 12, years: 35 } },
         ],
       },
@@ -137,15 +137,23 @@ export const inflation = {
 
 
 // ------------------------------------------------------------------ T16.L4 Instruments, risk-return & insurance pool
+const SCAMS = {
+  collect: { en: 'A stranger sends a UPI “collect” request, or asks you to scan a QR code, to “send you” money.', hi: 'कोई अजनबी UPI “कलेक्ट” अनुरोध भेजता है, या आपको पैसे “भेजने” के लिए QR कोड स्कैन करने को कहता है।', flag: b('You never need to enter your UPI PIN or scan a QR code to receive money. The PIN is only for sending.', 'पैसे पाने के लिए UPI PIN डालने या QR स्कैन करने की ज़रूरत नहीं होती। PIN केवल पैसे भेजने के लिए है।'), act: b('Decline the request and never share your PIN.', 'अनुरोध अस्वीकार करें और PIN कभी साझा न करें।') },
+  otp: { en: 'A caller says they are from your bank and that your account will be blocked unless you share an OTP, PIN or card number.', hi: 'कोई कॉलर कहता है कि वह आपके बैंक से है और OTP, PIN या कार्ड नंबर न देने पर खाता बंद हो जाएगा।', flag: b('Banks do not ask customers for OTPs, PINs or CVV numbers. The hurry is a pressure tactic.', 'बैंक ग्राहकों से OTP, PIN या CVV नहीं माँगते। जल्दबाज़ी दबाव बनाने की चाल है।'), act: b('Hang up, then call the number printed on your bank card or passbook.', 'कॉल काटें, फिर बैंक कार्ड या पासबुक पर छपे नंबर पर स्वयं फ़ोन करें।') },
+  returns: { en: 'A social-media post promises “guaranteed 30% return every month, zero risk”.', hi: 'सोशल मीडिया पोस्ट “हर माह पक्का 30% रिटर्न, शून्य जोखिम” का वादा करती है।', flag: b('Higher returns carry higher risk, and nobody can guarantee a high return with no risk (see the chart above).', 'ऊँचे रिटर्न के साथ ऊँचा जोखिम होता है, और बिना जोखिम ऊँचे रिटर्न की गारंटी कोई नहीं दे सकता (ऊपर का चार्ट देखें)।'), act: b('Do not pay. Ask an adult and check whether the seller is registered with the relevant regulator.', 'भुगतान न करें। किसी बड़े से पूछें और जाँचें कि विक्रेता संबंधित नियामक के पास पंजीकृत है या नहीं।') },
+  link: { en: 'A text says your KYC is “expiring” and asks you to tap a link to update details.', hi: 'एक संदेश कहता है कि आपका KYC “समाप्त” होने वाला है और विवरण अपडेट करने के लिए लिंक दबाने को कहता है।', flag: b('Links in unexpected messages can lead to look-alike sites that steal logins and card details.', 'अप्रत्याशित संदेशों की लिंक नकली साइटों पर ले जा सकती हैं जो लॉगिन व कार्ड विवरण चुराती हैं।'), act: b('Do not tap it. Open the official app yourself or visit the branch.', 'लिंक न दबाएँ। आधिकारिक ऐप स्वयं खोलें या शाखा में जाएँ।') },
+};
 export const riskReturn = {
   id: 'T16.L4',
   objective: b('Compare savings accounts, fixed deposits, government bonds, and equity index funds across risk and return, and calculate how insurance pools risk across many households.', 'बचत खाता, सावधि जमा (FD), सरकारी बॉन्ड और इक्विटी इंडेक्स फंड के बीच जोखिम व प्रतिफल की तुलना करें, और बीमा द्वारा जोखिम-विभाजन की गणना करें।'),
-  note: { kind: 'fictional', en: 'Hypothetical illustrative returns and fictional 200-family insurance risk pool — not live bank or market rates.', hi: 'काल्पनिक प्रतिफल दरें और 200 परिवारों का काल्पनिक बीमा जोखिम-पूल — ये वास्तविक बैंक या बाज़ार दरें नहीं हैं।' },
-  init: () => ({ horizon: 10, poolSize: 200, claimProbPct: 3 }),
+  note: { kind: 'fictional', en: 'Invented returns and a fictional 200-family pool, not live bank or market rates. The chart compounds each choice at one fixed rate; a real index fund rises and falls and can lose value for years, and nothing is guaranteed. The “fair premium” covers expected claims only: real insurers also charge for costs and reserves, and premiums depend on age and health. Claims in any year vary around the expected number.', hi: 'कल्पित प्रतिफल व 200 परिवारों का काल्पनिक पूल, वास्तविक बैंक या बाज़ार दरें नहीं। चार्ट हर विकल्प को एक स्थिर दर पर बढ़ाता है; वास्तविक इंडेक्स फंड घटता-बढ़ता है और वर्षों तक घाटे में रह सकता है, कुछ भी निश्चित नहीं। “उचित प्रीमियम” केवल अपेक्षित दावे कवर करता है: वास्तविक बीमाकर्ता लागत व आरक्षित निधि भी जोड़ते हैं, और प्रीमियम आयु व स्वास्थ्य पर निर्भर होता है। किसी वर्ष दावे अपेक्षित संख्या के आसपास घटते-बढ़ते हैं।' },
+  init: () => ({ horizon: 10, poolSize: 200, claimProbPct: 3, scam: 'collect' }),
+  prepareState(S) { if (!Object.hasOwn(SCAMS, S.scam)) S.scam = 'collect'; },
   controls: [
     { id: 'horizon', type: 'slider', label: b('Investment horizon (years)', 'निवेश अवधि (वर्ष)'), min: 1, max: 20, step: 1 },
     { id: 'poolSize', type: 'slider', label: b('Families in insurance pool', 'बीमा पूल में परिवार'), min: 50, max: 500, step: 50 },
     { id: 'claimProbPct', type: 'slider', label: b('Annual accident risk (%)', 'वार्षिक दुर्घटना जोखिम (%)'), min: 1, max: 10, step: 1, fmt: (v) => `${v}%` },
+    { id: 'scam', type: 'chips', label: b('Digital fraud shield: pick a message', 'डिजिटल धोखाधड़ी कवच: एक संदेश चुनें'), options: [opt('collect', 'UPI collect / QR', 'UPI कलेक्ट / QR'), opt('otp', 'Bank call asks OTP', 'बैंक कॉल में OTP माँगना'), opt('returns', 'Guaranteed returns', 'पक्के मुनाफ़े का वादा'), opt('link', 'Link to update KYC', 'KYC अपडेट की लिंक')] },
   ],
   view(S) {
     const pool = F.insurancePool({ poolSize: S.poolSize, claimProbPct: S.claimProbPct, claimAmount: 40000 });
@@ -174,14 +182,15 @@ export const riskReturn = {
         hi: 'आपातकालीन नकद, बढ़ता निवेश पौधा व बीमा कवच — अवधि व जोखिम सुरक्षा मिलाने हेतु पिन पर टैप करें।',
         spots: [
           { x: 24, y: 58, en: '2-Year Horizon (Safety First)', hi: '2-वर्षीय लक्ष्य (सुरक्षा पहले)', detail: b('Short goals need steady Savings/FD rather than short-term equity swings.', 'अल्पकालिक लक्ष्यों के लिए स्थिर बचत या FD उपयुक्त है।'), set: { horizon: 2, poolSize: 200, claimProbPct: 3 } },
-          { x: 54, y: 42, en: '18-Year Wealth Gap (Index Curve)', hi: '18-वर्षीय दीर्घकालिक वृद्धि', detail: b('Over decades higher-return compounding pulls dramatically ahead of plain cash!', 'दशकों में उच्च प्रतिफल चक्रवृद्धि सुरक्षित विकल्पों से कहीं आगे निकलता है!'), set: { horizon: 18, poolSize: 200, claimProbPct: 3 } },
+          { x: 54, y: 42, en: '18-Year Wealth Gap (Index Curve)', hi: '18-वर्षीय दीर्घकालिक वृद्धि', detail: b('In this model, a higher fixed return pulls well ahead over many years. Real returns are uneven and can be negative.', 'इस मॉडल में ऊँची स्थिर दर कई वर्षों में काफ़ी आगे निकल जाती है। वास्तविक प्रतिफल असमान होते हैं और ऋणात्मक भी हो सकते हैं।'), set: { horizon: 18, poolSize: 200, claimProbPct: 3 } },
           { x: 76, y: 58, en: 'High-Risk Insurance Shield (8%)', hi: 'उच्च जोखिम बीमा पूल (8%)', detail: b('Watch 200 households pool together to absorb frequent ₹40,000 shocks safely.', '200 परिवार मिलकर ₹40,000 के संकट को सहज वार्षिक प्रीमियम में बाँट लेते हैं।'), set: { poolSize: 200, claimProbPct: 8 } },
         ],
       },
       svg: `<svg viewBox="0 0 640 242" class="chart" role="img" xmlns="http://www.w3.org/2000/svg">${g}</svg>`,
       aria: `Over ${S.horizon} years ₹10,000 grows fastest in higher-risk index fund; insurance fair premium ${pool.fairPremium} rupees`,
       lines: [
-        { en: `Risk-Return Trade-off (${S.horizon} yrs on ₹10,000): Safe FDs/Bonds give steady modest growth, while Equity Index Funds offer higher average returns with short-term volatility (risk 65).`, hi: `जोखिम-प्रतिफल संबंध (${S.horizon} वर्ष में ₹10,000): FD व बॉन्ड स्थिर बढ़त देते हैं, जबकि इंडेक्स फंड अधिक औसत लाभ के साथ अल्पकालिक उतार-चढ़ाव (जोखिम 65) रखते हैं।`, cls: 'note' },
+        { en: `Risk-Return Trade-off (${S.horizon} yrs on ₹10,000): Safe FDs/Bonds give steady modest growth, while Equity Index Funds offer higher average returns with short-term volatility (risk 65).`, hi: `जोखिम-प्रतिफल संबंध (${S.horizon} वर्ष में ₹10,000): FD व बॉन्ड स्थिर बढ़त देते हैं, जबकि इंडेक्स फंड अधिक औसत लाभ के साथ अल्पकालिक उतार-चढ़ाव (जोखिम 65) रखते हैं। चार्ट स्थिर काल्पनिक दर मानता है; वास्तविक फंड घाटे में भी जा सकता है।`, cls: 'note' },
+        { en: `Fraud shield. Message: ${SCAMS[S.scam].en} Red flag: ${SCAMS[S.scam].flag.en} Do this: ${SCAMS[S.scam].act.en} If money is lost, tell your bank at once and report at the National Cyber Crime Helpline 1930 or cybercrime.gov.in; quick reporting can improve the chance of stopping a transfer.`, hi: `धोखाधड़ी कवच। संदेश: ${SCAMS[S.scam].hi} चेतावनी-संकेत: ${SCAMS[S.scam].flag.hi} क्या करें: ${SCAMS[S.scam].act.hi} पैसे जाने पर तुरंत बैंक को बताएँ और राष्ट्रीय साइबर अपराध हेल्पलाइन 1930 या cybercrime.gov.in पर शिकायत करें; शीघ्र शिकायत से लेन-देन रोकने की संभावना बढ़ सकती है।`, cls: 'warn' },
         { en: `Insurance Pooling: Instead of 1 unlucky family facing a catastrophic ₹40,000 bill alone, ${S.poolSize} families each chip in ${rs(pool.fairPremium)}/year to cover ~${pool.expectedClaims} claims.`, hi: `बीमा जोखिम-विभाजन: किसी 1 परिवार पर ₹40,000 का भारी संकट पड़ने के बजाय ${S.poolSize} परिवार प्रति वर्ष ~${rs(pool.fairPremium)} मिलाकर ~${pool.expectedClaims} दावों का भार बाँट लेते हैं।`, cls: 'balanced' },
       ],
     };
@@ -195,8 +204,10 @@ export const riskReturn = {
     stem: b('If 200 families share a ₹40,000 emergency risk that strikes 3% of families each year (6 claims total), what is each family’s fair yearly share?', 'यदि 200 परिवार ₹40,000 का वार्षिक जोखिम साझा करें जो हर वर्ष 3% परिवारों (कुल 6 दावे) को प्रभावित करता है, तो प्रति परिवार उचित हिस्सा कितना होगा?'),
     options: [opt('1200', '₹1,200/year (shared across 200 families)', '₹1,200/वर्ष (200 परिवारों में बँटा)'), opt('40000', '₹40,000/year', '₹40,000/वर्ष')],
     run: (S) => { S.poolSize = 200; S.claimProbPct = 3; return F.insurancePool({ poolSize: 200, claimProbPct: 3, claimAmount: 40000 }).fairPremium === 1200 ? '1200' : '40000'; },
-    explain: () => b('6 expected claims × ₹40,000 = ₹2,40,000 total pool ÷ 200 families = ₹1,200 each — turning catastrophe into a predictable cost.', '6 संभावित दावे × ₹40,000 = ₹2,40,000 ÷ 200 परिवार = ₹1,200 प्रति परिवार।'),
-  }],
+    explain: () => b('6 expected claims × ₹40,000 = ₹2,40,000 total pool ÷ 200 families = ₹1,200 each, turning a rare large loss into a smaller, regular cost. Real premiums are higher, and actual claims vary each year.', '6 संभावित दावे × ₹40,000 = ₹2,40,000 ÷ 200 परिवार = ₹1,200 प्रति परिवार, जिससे दुर्लभ बड़ा नुकसान छोटी, नियमित लागत बन जाता है। वास्तविक प्रीमियम अधिक होते हैं और हर वर्ष वास्तविक दावे बदलते हैं।'),
+  },
+  { id: 'p2', revision: 't16-step16', stem: b('A caller says “share the OTP now or your account is blocked in 10 minutes.” What is the safest response?', 'कॉलर कहता है “अभी OTP बताइए वरना 10 मिनट में खाता बंद।” सबसे सुरक्षित प्रतिक्रिया क्या है?'), options: [opt('hang', 'Hang up and call the bank’s number printed on your card', 'कॉल काटें और कार्ड पर छपे बैंक के नंबर पर फ़ोन करें'), opt('share', 'Share the OTP quickly to save the account', 'खाता बचाने के लिए जल्दी OTP बता दें')],
+    run: (S) => { S.scam = 'otp'; return 'hang'; }, explain: () => b('Banks do not ask for OTPs, and urgency is a pressure tactic. Check using a number you find yourself.', 'बैंक OTP नहीं माँगते, और जल्दबाज़ी दबाव की चाल है। अपने ढूँढे नंबर से जाँच करें।') }],
   exit: [{
     id: 'e1',
     stem: b('Which rule describes the general relationship between risk and expected return?', 'जोखिम और संभावित प्रतिफल के बीच सामान्य संबंध कौन-सा नियम बताता है?'),
@@ -207,6 +218,17 @@ export const riskReturn = {
     ],
     explain: b('Diversification across safe instruments (emergency FD) and long-term investments balances risk and goals.', 'आपातकालीन FD और दीर्घकालिक निवेश में विविधीकरण जोखिम और लक्ष्य को संतुलित करता है।'),
     hint: b('Compare the Risk number next to each bar.', 'प्रत्येक पट्टी के आगे दी गई जोखिम संख्या देखें।'),
+  },
+  {
+    id: 'e2',
+    stem: b('When is a UPI PIN needed?', 'UPI PIN की ज़रूरत कब होती है?'),
+    correct: 'send',
+    options: [
+      opt('send', 'Only when you are sending money. You never need it to receive money.', 'केवल पैसे भेजते समय। पैसे पाने के लिए इसकी कभी ज़रूरत नहीं होती।'),
+      opt('recv', 'To receive money from a stranger who says they are paying you.', 'किसी अजनबी से पैसे पाने के लिए, जो कहे कि वह आपको भुगतान कर रहा है।', b('A request that asks for your PIN is taking money from you, not sending it to you.', 'जो अनुरोध PIN माँगे वह आपसे पैसे ले रहा है, आपको दे नहीं रहा।')),
+    ],
+    explain: b('Keep your PIN, OTP and card details private. Scammers use pressure and “receive money” tricks to get them.', 'अपना PIN, OTP व कार्ड विवरण निजी रखें। ठग दबाव व “पैसे पाने” की चालों से इन्हें लेते हैं।'),
+    hint: b('Choose the UPI collect / QR message in the fraud shield.', 'धोखाधड़ी कवच में UPI कलेक्ट / QR संदेश चुनें।'),
   }],
   reflect: b('Why should a family build an emergency Fixed Deposit and buy health insurance BEFORE chasing high-risk investments?', 'उच्च जोखिम वाले निवेश से पहले किसी परिवार को आपातकालीन बचत व स्वास्थ्य बीमा क्यों रखना चाहिए?'),
 };
@@ -252,7 +274,7 @@ export const taxFlow = {
       aria: `Income ${S.incomeUnits} units, conceptual tax ${r.effectiveTax} (${r.effectivePct}%), take-home ${r.takeHome}`,
       lines: [
         S.progressivity === 0
-          ? { en: 'With zero taxes, take-home equals full income, but public schools, highways, courts, and water supply lose stable funding.', hi: 'शून्य कर होने पर शेष आय पूरी रहती है, पर सरकारी विद्यालय, राजमार्ग, न्यायालय और पेयजल बिना कोष के रुक जाते हैं।', cls: 'warn' }
+          ? { en: 'With zero taxes, take-home equals full income, but public schools, highways, courts and water supply lose a major source of funding. Governments also raise money from other taxes (such as GST) and borrowing; this model shows only income tax.', hi: 'शून्य कर होने पर शेष आय पूरी रहती है, पर सरकारी विद्यालय, राजमार्ग, न्यायालय और पेयजल अपने एक प्रमुख वित्त-स्रोत से वंचित हो जाते हैं। सरकारें अन्य करों (जैसे GST) व उधार से भी धन जुटाती हैं; यह मॉडल केवल आयकर दिखाता है।', cls: 'warn' }
           : { en: `Ability-to-pay principle: basic subsistence (first 4 units) pays 0%, middle income pays a modest share, and only upper slices pay higher tiers — keeping effective rate at ${r.effectivePct}%.`, hi: `भुगतान-क्षमता सिद्धांत: मूल जीवन-निर्वाह स्तर (प्रथम 4 इकाइयाँ) पर 0% कर है और केवल ऊपरी स्तरों पर दर बढ़ती है — प्रभावी दर ${r.effectivePct}% रहती है।`, cls: 'balanced' },
         { en: 'Paying honest income tax is both a legal duty and a civic contribution to shared national infrastructure.', hi: 'ईमानदारी से आयकर चुकाना कानूनी कर्तव्य होने के साथ-साथ साझा राष्ट्रीय अवसंरचना में नागरिक योगदान भी है।', cls: 'note' },
       ],
@@ -275,9 +297,9 @@ export const taxFlow = {
     correct: 'pub',
     options: [
       opt('pub', 'To pool fair contributions based on ability to pay so government can fund public schools, roads, hospitals, and national security.', 'भुगतान-क्षमता के अनुसार साझा योगदान से विद्यालय, सड़कें, अस्पताल व सुरक्षा जैसी सार्वजनिक सेवाएँ चलाने के लिए।'),
-      opt('burn', 'To destroy currency notes.', 'मुद्रा नोट नष्ट करने के लिए।', b('Taxes circulate directly back into public services and welfare.', 'कर सीधे सार्वजनिक सेवाओं और कल्याण कार्यों में उपयोग होते हैं।')),
+      opt('burn', 'To destroy currency notes.', 'मुद्रा नोट नष्ट करने के लिए।', b('Tax revenue is spent on public services and welfare through the government’s budget; it is not destroyed.', 'कर-राजस्व सरकारी बजट से सार्वजनिक सेवाओं व कल्याण पर खर्च होता है; नष्ट नहीं किया जाता।')),
     ],
-    explain: b('Taxes finance the public goods and infrastructure that markets alone cannot equitably supply.', 'कर उन सार्वजनिक वस्तुओं और अवसंरचना का वित्तपोषण करते हैं जिन्हें बाज़ार अकेले समान रूप से नहीं दे सकते।'),
+    explain: b('Taxes help finance public goods and infrastructure that markets alone may not supply equitably. Income tax is one of several taxes, and rates and limits change in each budget.', 'कर उन सार्वजनिक वस्तुओं व अवसंरचना के वित्तपोषण में मदद करते हैं जिन्हें बाज़ार अकेले समान रूप से नहीं दे पाता। आयकर कई करों में से एक है, और दरें व सीमाएँ हर बजट में बदलती हैं।'),
     hint: b('Look at the green Public Services box on the right.', 'दाईं ओर हरा सार्वजनिक सेवा बॉक्स देखें।'),
   }],
   reflect: b('List three public facilities near your home that could not run well without tax funding.', 'अपने घर के पास तीन ऐसी सार्वजनिक सुविधाएँ लिखें जो कर-वित्तपोषण के बिना नहीं चल सकतीं।'),
