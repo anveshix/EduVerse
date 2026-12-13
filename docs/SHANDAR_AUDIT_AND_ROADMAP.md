@@ -53,7 +53,7 @@
 | **Step 9 — T09 Price Puzzle** | Patna mandi prices, MSP, onion-tomato spike case | Market you see every week | Done |
 | **Step 10 — T10 Oceans** | Bay of Bengal cyclones, Indian fisheries, tsunami safety | Ocean that affects Bihar | Done |
 | **Step 11 — T11 Life on Earth** | Thar / Sundarbans / Western Ghats biomes, Bihar wetlands (Kanwar) | Biodiversity around you | Done |
-| Step 12 — T12 Resistance | Multiple perspectives (ruler, farmer, trader, woman) | History with many voices | In progress |
+| Step 12 — T12 Resistance | Multiple perspectives (ruler, farmer, trader, woman) | History with many voices | Done |
 | Step 13 — T13 India & World-I | Silk Road + maritime map lab, Patliputra trade | India connected to world |
 | Step 14 — T14 Authority | School rules → Constitution, grievance timeline | Why rules are fair (or not) |
 | Step 15 — T15 Startups | Local entrepreneur stories, balance-sheet builder (fix D9) | Idea → business |
@@ -293,7 +293,7 @@
 
 ---
 
-## Step 12 — T12: Resistance and Resilience (in progress)
+## Step 12 — T12: Resistance and Resilience
 
 ### Work completed
 - **Multiple perspectives (L1):** a bilingual, revisitable inquiry asks learners to examine the same *fictional* fort-settlement decision from the perspectives of a ruler/official, cultivator, trader and woman craftsperson. Learners compare what court records, revenue records and physical remains can and cannot establish. The people, event and concerns are invented, not quotations or a claim about a named fort. Roles overlap: women also farmed, traded and ruled, and no one voice speaks for an entire group. The links provide background rather than evidence for the invented people.
@@ -303,7 +303,8 @@
 
 ### Verification and remaining review
 - `npm run catalog && npm run sw && npm run verify`: 78/78 LOs, 79 simulations, 147 precached files and 85/85 tests. `npm run test:t12` exercised the four perspectives, source limits, revised prediction/legacy progress, EN/HI/both, keyboard, 360 px, blocked storage and first-open offline after installation. Targeted accessibility and desktop/mobile smoke passed without reported errors or horizontal overflow.
-- **Do not mark Step 12 complete yet:** review and qualify the inherited fort score and siege claims, Bhakti map's implied linear route and universal participation claims, and continuity timeline's dated labels. Recheck the T12 teacher/CBQ material and run the full chapter verification after those corrections. Steps 13–17 remain planned.
+- **Review completed (Step 12b):** the fort score is now a labelled *teaching index* with invented weights (not a historical measure or siege predictor), and the claim that forts "rarely fell to assault" was replaced by the range of ways sieges ended. The Bhakti map no longer joins pins with a South→North→East route line; the Alvars/Nayanars are marked as pre-1000 background, Tulsidas was removed from the Kabir pin, Sufi traditions are noted as a separate stream and shared-theme claims are qualified ("many, not all"). The L5 nodes were relabelled as three *themes* (they had looked like dated events at 1000/1350/1700); Persian-wheel dating is flagged as debated, tomatoes were dropped from the post-1500 crops answer, and hundi/zabt/mansab statements are qualified as regional and uneven. Teacher prompts/misconceptions, the Class X bridge wording and the A/R and case questions were revised to match. Predictions whose wording changed carry a `t12-step12b` revision marker.
+- **Verification:** `npm run catalog && npm run sw && npm run verify` (91/91), `npm run test:t12`, T12 a11y, desktop and 360 px smoke all passed with no errors or overflow. Hindi remains draft pending subject-teacher review.
 
 ---
 

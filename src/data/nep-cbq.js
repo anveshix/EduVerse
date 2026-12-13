@@ -385,7 +385,7 @@ export const THEME_NEP = {
     skill: b('Architectural Analysis & Regional Synthesis (1000–1700 CE)', 'स्थापत्य विश्लेषण व क्षेत्रीय संश्लेषण'),
     classX: {
       chapters: b('Class X Bridge: Ch.2 Nationalism in India · Ch.5 Print Culture (Bhakti & Regional Languages)', 'कक्षा X सेतु: भारत में राष्ट्रवाद · मुद्रण संस्कृति (भक्ति साहित्य व क्षेत्रीय भाषाएँ)'),
-      summary: b('Bhakti poetry in Marathi, Tamil, Hindi, Bengali, and Punjabi knitted shared cultural threads across India that later fuelled Print Culture and mass unity in Class X.', 'भक्ति आंदोलन की क्षेत्रीय भाषाओं ने जो सांस्कृतिक सूत्र बुने, वे कक्षा X में मुद्रण संस्कृति व जन-राष्ट्रवाद का आधार बने।'),
+      summary: b('Regional-language devotional literature is one thread you can follow into Class X, where vernacular texts and print appear. The link is thematic, not a claim that Bhakti caused later nationalism.', 'क्षेत्रीय भाषाओं का भक्ति साहित्य एक सूत्र है जिसे कक्षा X में लोकभाषा ग्रंथों व मुद्रण तक जोड़ा जा सकता है। यह विषयगत जुड़ाव है, यह दावा नहीं कि भक्ति ने बाद के राष्ट्रवाद को जन्म दिया।'),
     },
     tours: [
       { az: 0.2, pol: 1.05, r: 16, en: 'Step 1 · Bent Defensive Gate (Hatipol): Forces charging attackers to turn sharply under watch.', hi: 'चरण 1 · टेढ़ा प्रवेश द्वार: हमलावरों की गति तोड़ने वाली रणनीतिक सुरक्षा रचना।' },
@@ -395,20 +395,20 @@ export const THEME_NEP = {
     ar: {
       id: 'cbq-t12-ar',
       assertion: b('Indian hill forts from Chittorgarh and Raigad to Golconda placed rock-cut water tanks and granaries high inside the ramparts.', 'चित्तौड़गढ़ व रायगढ़ से गोलकुंडा तक भारतीय पहाड़ी दुर्गों में प्राचीरों के भीतर ही जल-कुंड व अन्नागार बनाए जाते थे।'),
-      reason: b('Self-sufficient water and grain reserves allowed defenders to withstand months-long sieges without descending to plains.', 'भीतर ही जल व अनाज का भंडार होने से रक्षक बिना नीचे उतरे महीनों तक घेराबंदी का सामना कर सकते थे।'),
+      reason: b('Stored water and grain could help defenders hold out for months without descending to the plains.', 'संचित जल व अनाज रक्षकों को बिना मैदान में उतरे महीनों तक टिके रहने में मदद कर सकता था।'),
       correct: 'A',
-      explain: b('Both A and R are true and R explains A — military engineering combined geography, hydrology, and stone architecture.', 'A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है — दुर्ग निर्माण में भूगोल और जल प्रबंधन का गहरा मेल था।'),
+      explain: b('Both A and R are true and R explains why such reserves mattered. Sieges could still end by assault, talks or betrayal, so reserves did not guarantee survival.', 'A और R दोनों सत्य हैं तथा R बताता है कि ऐसे भंडार क्यों महत्त्वपूर्ण थे। फिर भी घेराबंदी आक्रमण, वार्ता या विश्वासघात से भी समाप्त हो सकती थी, इसलिए भंडार बचाव की गारंटी नहीं थे।'),
     },
     caseQ: {
       id: 'cbq-t12-case',
-      passage: b('Source Case: Saints like Kabir, Mirabai, Ravidas, Guru Nanak, and Tukaram composed dohas and abhangs in everyday spoken dialects rather than courtly Sanskrit or Persian.', 'स्रोत प्रसंग: कबीर, मीराबाई, रविदास, गुरु नानक और तुकाराम ने दरबारी भाषाओं के बजाय जनसामान्य की बोलियों में दोहे व अभंग रचे।'),
+      passage: b('Source Case: Saints and poets such as Kabir, Mirabai, Ravidas, Guru Nanak and Tukaram composed verses (for example dohas and abhangs) in the spoken languages of their regions, not only in courtly or scholarly languages.', 'स्रोत प्रसंग: कबीर, मीराबाई, रविदास, गुरु नानक और तुकाराम जैसे संतों-कवियों ने केवल दरबारी या विद्वत-भाषाओं में नहीं, अपने क्षेत्र की बोलचाल की भाषाओं में पद (जैसे दोहे व अभंग) रचे।'),
       stem: b('What social and historical effect did composing in vernacular languages achieve across 1000–1700 CE?', '1000–1700 ई. में लोकभाषाओं में रचना करने का क्या सामाजिक व ऐतिहासिक प्रभाव पड़ा?'),
       options: [
-        { id: 'bhakti', ...b('Expanded participation across castes, regions, and women while enriching regional literature & shared unity', 'जाति-क्षेत्र की सीमाओं से परे आम लोगों व महिलाओं की भागीदारी बढ़ी और क्षेत्रीय भाषाएँ समृद्ध हुईं') },
-        { id: 'isol', ...b('Stopped all trade and travel across Indian kingdoms', 'भारतीय राज्यों के बीच सारा व्यापार व यात्रा बंद हो गई'), why: b('Bhakti networks actually bridged north, west, east, and south India.', 'भक्ति परंपरा ने उत्तर से दक्षिण तक सांस्कृतिक संवाद जोड़ा।') },
+        { id: 'bhakti', ...b('Helped widen who could listen and take part, including many ordinary people and some women, and enriched regional literature', 'किसे सुनने व भाग लेने का अवसर मिले, इसका दायरा बढ़ाने में मदद की, जिसमें अनेक आम लोग व कुछ महिलाएँ थीं, और क्षेत्रीय साहित्य समृद्ध हुआ') },
+        { id: 'isol', ...b('Stopped all trade and travel across Indian kingdoms', 'भारतीय राज्यों के बीच सारा व्यापार व यात्रा बंद हो गई'), why: b('Pilgrimage, song and travel connected many regions; they did not stop movement.', 'तीर्थ, गीत व यात्रा ने अनेक क्षेत्रों को जोड़ा; इन्होंने आवागमन नहीं रोका।') },
       ],
       correct: 'bhakti',
-      explain: b('Bhakti traditions reshaped regional identities and egalitarian ideals across the subcontinent.', 'भक्ति परंपरा ने समता मूलक आदर्शों और लोकभाषा साहित्य को सशक्त किया।'),
+      explain: b('Writing in spoken languages helped ideas reach wider audiences and strengthened regional literatures; each tradition’s message and reach differed.', 'बोलचाल की भाषाओं में रचना से विचार व्यापक श्रोताओं तक पहुँचे और क्षेत्रीय साहित्य सशक्त हुआ; हर परंपरा का संदेश व प्रसार भिन्न था।'),
     },
   },
 

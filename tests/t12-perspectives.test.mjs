@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PERSPECTIVES } from '../src/modules/history/perspectives.js';
-import { regionalPolitiesMap } from '../src/modules/history/t12-specs.js';
+import { regionalPolitiesMap, fortBuilder, bhaktiNetwork, continuityTimeline } from '../src/modules/history/t12-specs.js';
 
 const bilingual = (o) => assert.ok(o?.en && /[\u0900-\u097f]/.test(o.hi), `Missing translation: ${JSON.stringify(o)}`);
 test('T12 compares four explicitly imagined, overlapping perspectives with background sources', () => {
@@ -30,4 +30,23 @@ test('T12 map labels are bounded and revised predictions keep old-answer identit
   assert.equal(regionalPolitiesMap.predictions[0].revision, 't12-step12');
   const state = { year: 'missing', alliance: true }; regionalPolitiesMap.prepareState(state);
   assert.equal(state.year, '1350'); assert.equal(regionalPolitiesMap.predictions[0].run(state), 'river'); assert.equal(state.year, '1680');
+});
+
+test('T12 fort index, Bhakti map and timeline carry their limits (Step 12 review)', () => {
+  const fort = fortBuilder.view(fortBuilder.init());
+  assert.match(fort.svg, /Teaching index/);
+  assert.doesNotMatch(JSON.stringify(fort), /Overall fort score|rarely fell/);
+  assert.match(fort.lines.map((l) => l.en).join(' '), /no single feature guaranteed/);
+  assert.match(fortBuilder.note.en, /not a historical measure/);
+  const bh = bhaktiNetwork.view({ focus: 'kabir' });
+  assert.doesNotMatch(bh.svg, /stroke-dasharray="6 4"|stroke="#c026d3"/, 'pins must not be joined by a route line');
+  assert.match(bhaktiNetwork.note.en, /not joined/);
+  assert.match(bh.lines.map((l) => l.en).join(' '), /many, not all/);
+  for (const area of ['agri', 'money', 'state']) {
+    const v = continuityTimeline.view({ area });
+    assert.doesNotMatch(v.svg, /1000 CE ·|1350 CE ·|1700 CE ·/, 'nodes are themes, not dated events');
+    assert.match(v.svg, /not three dated events/);
+    assert.doesNotMatch(JSON.stringify(v), /NaN|Infinity|undefined/);
+  }
+  assert.doesNotMatch(JSON.stringify(continuityTimeline.exit), /tomato/i);
 });

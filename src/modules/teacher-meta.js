@@ -94,8 +94,10 @@ export const TEACHER = {
   T12: {
     flow: [
       b('Regional Polities & 3D Hill Fort (15 min): inspect Chola, Rajput, Vijayanagara, Maratha, and Ahom centres; rotate the 3D hill fort cutaway.', 'क्षेत्रीय राज्य व 3D पहाड़ी दुर्ग (15 मिनट): मानचित्र पर राज्य और 3D दुर्ग रक्षा रचना देखें।'),
-      b('Heritage, Bhakti Map & Continuity Timeline (15 min): trace Bhakti poets across regions and track economic-cultural resilience (1000–1700 CE).', 'विरासत, भक्ति मानचित्र व समय-रेखा (15 मिनट): 1000–1700 ई. की निरंतरता परखें।'),
+      b('Heritage, Bhakti Map & Continuity Timeline (15 min): locate Bhakti voices (pins are unconnected on purpose) and sort continuity from change in three themes (1000–1700 CE).', 'विरासत, भक्ति मानचित्र व समय-रेखा (15 मिनट): भक्ति स्वरों को खोजें (पिन जानबूझकर जुड़े नहीं हैं) और तीन विषयों में निरंतरता व परिवर्तन छाँटें।'),
     ],
+    prompts: [b('Who is missing from a ruler’s chronicle of a siege, and what other evidence could speak for them? Why is a line joining the Bhakti pins misleading?', 'शासक के घेराबंदी-वृत्तांत में कौन अनुपस्थित है, और उनके लिए कौन-सा अन्य प्रमाण बोल सकता है? भक्ति पिनों को जोड़ने वाली रेखा भ्रामक क्यों है?')],
+    misconceptions: [b('The fort index is an invented teaching score, not a measure of real forts, and sieges ended in many ways. Bhakti did not spread along one route or teach identical beliefs, and Sufi traditions are a separate stream. The L5 nodes are themes, not dated events; crops from the Americas spread unevenly after c. 1500.', 'दुर्ग सूचक कल्पित शिक्षण-अंक है, वास्तविक दुर्गों का माप नहीं, और घेराबंदियाँ कई तरह से समाप्त हुईं। भक्ति एक मार्ग से नहीं फैली और न समान मान्यताएँ सिखाईं; सूफी परंपरा अलग धारा है। L5 के बिंदु विषय हैं, तिथिबद्ध घटनाएँ नहीं; अमेरिका की फसलें लगभग 1500 के बाद असमान रूप से फैलीं।')],
   },
   T13: {
     flow: [
@@ -135,7 +137,7 @@ export const LIMITS = {
   T09: T09_LIMITS,
   T10: b('The 3D depth is exaggerated. Fishery indices are invented, and constant-depth tsunami arithmetic is not an evacuation clock. Follow current official and local warnings.', '3D गहराई अतिरंजित है। मत्स्य सूचक काल्पनिक हैं और समान गहराई की सुनामी गणना निकासी घड़ी नहीं है। वर्तमान आधिकारिक और स्थानीय चेतावनी मानें।'),
   T11: b('Habitat dots and climate envelopes are schematic. Harvest, visitor reference and fire indices are invented; none certifies sustainability or safety. Follow current local fire instructions. Hindi needs teacher review.', 'आवास बिंदु व जलवायु सीमाएँ योजनाबद्ध हैं। कटाई, भ्रमण संदर्भ और आग सूचक काल्पनिक हैं; कोई टिकाऊपन या सुरक्षा सिद्ध नहीं करता। वर्तमान स्थानीय आग निर्देश मानें। हिंदी की शिक्षक से जाँच चाहिए।'),
-  T12: b('3D hill fort is an architectural composite; regional polity boundaries varied considerably across 1000–1700 CE.', '3D पहाड़ी दुर्ग एक समग्र स्थापत्य पुनर्निर्माण है; 1000–1700 ई. में क्षेत्रीय सीमाएँ समय-समय पर बदलती रहीं।'),
+  T12: b('3D hill fort is a generic architectural composite with invented index weights, not a real fort or a siege predictor; regional polity boundaries varied considerably across 1000–1700 CE, and the L1 perspectives are imagined.', '3D पहाड़ी दुर्ग एक सामान्य स्थापत्य समग्र है जिसके सूचक-भार कल्पित हैं; यह वास्तविक दुर्ग या घेराबंदी-पूर्वानुमान नहीं है। 1000–1700 ई. में क्षेत्रीय सीमाएँ बदलती रहीं, और L1 के दृष्टिकोण काल्पनिक हैं।'),
   T13: b('Ports and routes are simplified great-circle arcs across multiple centuries; verify exact dates against textbook chronologies.', 'बंदरगाह व मार्ग अनेक सदियों के सरलीकृत चाप हैं; सटीक तिथियों के लिए पाठ्यपुस्तक देखें।'),
   T14: b('Conceptual governance indicators and fictional grievance timelines illustrating constitutional accountability.', 'संवैधानिक जवाबदेही दर्शाने वाले अवधारणात्मक शासन सूचक और काल्पनिक शिकायत प्रक्रिया।'),
   T15: b('Fictional small-business prices, simplified Schumpeterian transition curves, and illustrative startup hubs.', 'काल्पनिक व्यवसाय मूल्य, सरल नवाचार वक्र और प्रतिनिधि भारतीय स्टार्टअप केंद्र।'),

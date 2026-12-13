@@ -2759,8 +2759,8 @@
    "implementation": "src/modules/history/t12-specs.js",
    "kit": "src/components/lab-kit.js",
    "objective": {
-    "en": "Map how Bhakti and Sufi traditions travelled across regions from South to North and East India, challenging caste/ritual barriers through vernacular devotion.",
-    "hi": "मानचित्र पर देखें कि भक्ति व सूफी परंपराएँ दक्षिण से उत्तर व पूर्व भारत में कैसे फैलीं और लोकभाषा द्वारा समता का संदेश दिया।"
+    "en": "Locate several Bhakti voices on a map of India and compare how many of them used spoken languages and questioned some caste or ritual barriers, without assuming a single route of spread or identical beliefs.",
+    "hi": "भारत के मानचित्र पर कई भक्ति स्वरों को खोजें और तुलना करें कि कैसे अनेक ने लोकभाषा अपनाई व कुछ जातिगत या कर्मकांडीय बाधाओं पर प्रश्न उठाए; किसी एक मार्ग से प्रसार या समान मान्यताएँ न मानें।"
    },
    "provenance": "documented",
    "controls": [
