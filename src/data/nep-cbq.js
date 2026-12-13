@@ -451,7 +451,7 @@ export const THEME_NEP = {
     skill: b('Constitutional Accountability & Ethical Civic Reasoning', 'संवैधानिक जवाबदेही व नैतिक नागरिक तर्क'),
     classX: {
       chapters: b('Class X Bridge: Ch.1 Power Sharing · Ch.2 Federalism · Ch.5 Outcomes of Democracy', 'कक्षा X सेतु: सत्ता की साझेदारी · संघवाद · लोकतंत्र के परिणाम'),
-      summary: b('Balancing Danda (state authority) with Nyaya (justice) and citizen participation underpins Class X’s Constitutional checks, decentralized federalism, and accountable democratic outcomes.', 'दंड और न्याय का संतुलन तथा नागरिक भागीदारी सीधे कक्षा X के संघवाद व लोकतंत्र की जवाबदेही से जुड़ती है।'),
+      summary: b('Ideas of authority, justice and citizen participation lead naturally into Class X themes of power sharing, federalism and the outcomes of democracy. The link is thematic; check the current Class X syllabus.', 'प्राधिकार, न्याय व नागरिक भागीदारी के विचार कक्षा X के सत्ता-साझेदारी, संघवाद व लोकतंत्र के परिणाम जैसे विषयों तक स्वाभाविक रूप से ले जाते हैं। यह विषयगत जुड़ाव है; वर्तमान कक्षा X पाठ्यक्रम देखें।'),
     },
     tours: [
       { az: 0.45, pol: 1.05, r: 16, en: 'Step 1 · Citizens & Local Sabha Base: Authority begins with accountable local public desks.', hi: 'चरण 1 · नागरिक व ग्राम सभा आधार: वैध प्राधिकार की नींव जवाबदेह स्थानीय सभा से शुरू होती है।' },
@@ -460,10 +460,10 @@ export const THEME_NEP = {
     ],
     ar: {
       id: 'cbq-t14-ar',
-      assertion: b('Both Kautilya’s Arthashastra and India’s modern Constitution stress that authority loses legitimacy when divorced from justice (Nyaya).', 'कौटिल्य का अर्थशास्त्र और आधुनिक भारतीय संविधान दोनों मानते हैं कि न्याय से अलग होने पर सत्ता अपनी वैधता खो देती है।'),
+      assertion: b('Kautilya’s Arthashastra and India’s Constitution both link rightful authority to justice (Nyaya), though in different frameworks: a ruler’s duty in one, the rights of a sovereign people in the other.', 'कौटिल्य का अर्थशास्त्र और भारत का संविधान दोनों वैध प्राधिकार को न्याय से जोड़ते हैं, यद्यपि अलग ढाँचों में: एक में शासक का कर्तव्य, दूसरे में संप्रभु जनता के अधिकार।'),
       reason: b('Unchecked coercive power breeds fear and instability, whereas fair, welfare-oriented law earns voluntary citizen trust.', 'नियंत्रण-रहित बल भय व अस्थिरता फैलाता है, जबकि न्यायपूर्ण व कल्याणकारी कानून नागरिकों का विश्वास जीतता है।'),
       correct: 'A',
-      explain: b('Both A and R are true and R explains A — linking India’s classical statecraft with Constitutional Rule of Law.', 'A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है — यही विधि के शासन की नींव है।'),
+      explain: b('Both A and R are true and R helps explain A. Do not equate the two: the Arthashastra is about a king’s statecraft, while the Constitution rests on popular sovereignty and enforceable rights.', 'A और R दोनों सत्य हैं तथा R, A को समझाने में सहायक है। दोनों को एक न मानें: अर्थशास्त्र राजा की राजनीति पर है, जबकि संविधान जन-संप्रभुता व प्रवर्तनीय अधिकारों पर टिका है।'),
     },
     caseQ: {
       id: 'cbq-t14-case',

@@ -110,8 +110,9 @@ export const TEACHER = {
   T14: {
     flow: [
       b('Kautilya/Shukraniti & Concept Map (15 min): balance Danda and Nyaya and distinguish raw power from legitimate authority.', 'कौटिल्य/शुक्रनीति व अवधारणा मानचित्र (15 मिनट): दंड-न्याय संतुलन व वैध प्राधिकार देखें।'),
-      b('Constitutional Timeline, Styles & Citizen Workflow (15 min): walk a lawful grievance from ward desk to courts.', 'संवैधानिक विकास व नागरिक प्रक्रिया (15 मिनट): वैध शिकायत प्रक्रिया का अभ्यास करें।'),
+      b('Constitutional Timeline, Styles & Citizen Workflow (15 min): test three school rules against the Constitution, then walk a lawful grievance from the local desk to courts.', 'संवैधानिक विकास व नागरिक प्रक्रिया (15 मिनट): तीन विद्यालय-नियम संविधान की कसौटी पर परखें, फिर स्थानीय कार्यालय से न्यायालय तक वैध शिकायत प्रक्रिया का अभ्यास करें।'),
     ],
+    misconceptions: [b('Power is not the same as authority, but legitimacy is not a percentage. Kautilya’s text also advises spying and force, and it is not a democratic manual. An RTI application asks for information; it does not force a repair. Lokpal/Lokayukta handle corruption complaints, not every service delay.', 'शक्ति व प्राधिकार एक नहीं, पर वैधता कोई प्रतिशत नहीं है। कौटिल्य का ग्रंथ गुप्तचरी व बल की भी सलाह देता है और लोकतांत्रिक मार्गदर्शिका नहीं है। सूचना-अधिकार आवेदन जानकारी माँगता है; वह मरम्मत नहीं कराता। लोकपाल/लोकायुक्त भ्रष्टाचार की शिकायतें देखते हैं, हर सेवा-विलंब नहीं।')],
   },
   T15: {
     flow: [
@@ -141,7 +142,7 @@ export const LIMITS = {
   T11: b('Habitat dots and climate envelopes are schematic. Harvest, visitor reference and fire indices are invented; none certifies sustainability or safety. Follow current local fire instructions. Hindi needs teacher review.', 'आवास बिंदु व जलवायु सीमाएँ योजनाबद्ध हैं। कटाई, भ्रमण संदर्भ और आग सूचक काल्पनिक हैं; कोई टिकाऊपन या सुरक्षा सिद्ध नहीं करता। वर्तमान स्थानीय आग निर्देश मानें। हिंदी की शिक्षक से जाँच चाहिए।'),
   T12: b('3D hill fort is a generic architectural composite with invented index weights, not a real fort or a siege predictor; regional polity boundaries varied considerably across 1000–1700 CE, and the L1 perspectives are imagined.', '3D पहाड़ी दुर्ग एक सामान्य स्थापत्य समग्र है जिसके सूचक-भार कल्पित हैं; यह वास्तविक दुर्ग या घेराबंदी-पूर्वानुमान नहीं है। 1000–1700 ई. में क्षेत्रीय सीमाएँ बदलती रहीं, और L1 के दृष्टिकोण काल्पनिक हैं।'),
   T13: b('Routes are schematic straight lines, dates are approximate spans, travel speeds are assumptions (30, 40 and 120 km/day) and artefact cards simplify debated finds; verify exact dates against textbook chronologies.', 'मार्ग योजनात्मक सीधी रेखाएँ हैं, तिथियाँ अनुमानित अवधियाँ हैं, यात्रा-गति अनुमान हैं (30, 40 व 120 किमी/दिन) और पुरावशेष कार्ड विवादित खोजों का सरलीकरण करते हैं; सटीक तिथियों के लिए पाठ्यपुस्तक देखें।'),
-  T14: b('Conceptual governance indicators and fictional grievance timelines illustrating constitutional accountability.', 'संवैधानिक जवाबदेही दर्शाने वाले अवधारणात्मक शासन सूचक और काल्पनिक शिकायत प्रक्रिया।'),
+  T14: b('Sliders, percentages and grievance day-limits are invented teaching models, not data or legal timelines; the Arthashastra and Shukraniti describe rulers’ duties, not democracy; timeline entries are selected examples.', 'संवैधानिक जवाबदेही दर्शाने वाले अवधारणात्मक शासन सूचक और काल्पनिक शिकायत प्रक्रिया।'),
   T15: b('Fictional small-business prices, simplified Schumpeterian transition curves, and illustrative startup hubs.', 'काल्पनिक व्यवसाय मूल्य, सरल नवाचार वक्र और प्रतिनिधि भारतीय स्टार्टअप केंद्र।'),
   T16: b('Hypothetical interest/inflation examples and strictly unitless tax-slab illustrations — never live statutory tax rates or financial advice.', 'काल्पनिक ब्याज/मुद्रास्फीति उदाहरण और इकाई-रहित कर-स्तर चित्रण — ये वास्तविक वैधानिक कर दरें या वित्तीय सलाह नहीं हैं।'),
 };

@@ -3014,7 +3014,7 @@
     "en": "Interpret classical Indian political thought (Kautilya and Shukraniti) on how Danda (discipline), Nyaya (justice), and Bala (capacity) prevent disorder when balanced.",
     "hi": "कौटिल्य और शुक्रनीति के संदर्भ में दंड (अनुशासन), न्याय और बल (सामर्थ्य) के संतुलन को समझें जो अव्यवस्था को रोकता है।"
    },
-   "provenance": "documented",
+   "provenance": "schematic",
    "controls": [
     {
      "id": "text",
@@ -3088,6 +3088,14 @@
      "label": {
       "en": "Citizen participation & consent active",
       "hi": "नागरिक भागीदारी व सहमति सक्रिय"
+     }
+    },
+    {
+     "id": "rule",
+     "type": "chips",
+     "label": {
+      "en": "Test a school rule against the Constitution",
+      "hi": "विद्यालय के नियम को संविधान की कसौटी पर परखें"
      }
     }
    ],
@@ -3164,7 +3172,7 @@
     "en": "Compare functional, sensitive, and welfare-oriented forms of authority across real everyday institutions.",
     "hi": "रोज़मर्रा की संस्थाओं में कार्यात्मक, संवेदनशील और कल्याणकारी प्राधिकार के रूपों की तुलना करें।"
    },
-   "provenance": "schematic",
+   "provenance": "fictional",
    "controls": [
     {
      "id": "atype",
@@ -3211,8 +3219,8 @@
    "implementation": "src/modules/politics/labs-authority.js",
    "kit": "src/components/lab-kit.js",
    "objective": {
-    "en": "Walk through a citizen’s peaceful, lawful escalation from local ward office to ombudsperson and judicial review when a public service fails.",
-    "hi": "सार्वजनिक सेवा विफल होने पर नागरिक की स्थानीय वार्ड कार्यालय से लोकपाल और न्यायिक समीक्षा तक शांतिपूर्ण व कानूनी प्रक्रिया का अभ्यास करें।"
+    "en": "Walk through a citizen’s peaceful, lawful escalation from the local office to higher grievance officers, an RTI request for records, and courts when a public service fails.",
+    "hi": "सार्वजनिक सेवा विफल होने पर नागरिक की स्थानीय कार्यालय से उच्च शिकायत अधिकारियों, अभिलेख हेतु सूचना-अधिकार आवेदन और न्यायालयों तक शांतिपूर्ण व कानूनी प्रक्रिया का अभ्यास करें।"
    },
    "provenance": "fictional",
    "controls": [
@@ -3236,8 +3244,8 @@
      "id": "escalated",
      "type": "toggle",
      "label": {
-      "en": "Escalate formally with RTI / petition",
-      "hi": "सूचना का अधिकार / याचिका से औपचारिक अपील"
+      "en": "Escalate formally (appeal, RTI request, petition)",
+      "hi": "औपचारिक अपील (अपील, सूचना-अधिकार आवेदन, याचिका)"
      }
     }
    ],

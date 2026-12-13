@@ -64,10 +64,11 @@ export function citizenWorkflow({ issue = 'water', daysWaited = 15, escalated = 
   const stages = [
     { id: 'ward', en: '1. Local Office / Ward Desk', hi: '1. स्थानीय कार्यालय / वार्ड पटल' },
     { id: 'nodal', en: '2. Block / Municipal Grievance Officer', hi: '2. प्रखंड / नगर शिकायत अधिकारी' },
-    { id: 'ombuds', en: '3. Independent Appellate / Ombudsperson', hi: '3. स्वतंत्र अपीलीय / लोकपाल' },
-    { id: 'court', en: '4. Judiciary (Judicial Review)', hi: '4. न्यायपालिका (न्यायिक समीक्षा)' },
+    { id: 'ombuds', en: '3. Higher Grievance / Appellate Authority', hi: '3. उच्च शिकायत / अपीलीय प्राधिकारी' },
+    { id: 'court', en: '4. Courts (judicial review if a right is violated)', hi: '4. न्यायालय (अधिकार-हनन पर न्यायिक समीक्षा)' },
   ];
   const activeStage = daysWaited <= 7 ? 0 : daysWaited <= 21 ? 1 : escalated ? 3 : 2;
+  // Teaching index only (invented weights); not a real resolution rate and not shown to learners as one.
   const resolutionChance = Math.min(95, 35 + activeStage * 18 + (escalated ? 15 : 0));
   return { stages, activeStage, resolutionChance, issue };
 }

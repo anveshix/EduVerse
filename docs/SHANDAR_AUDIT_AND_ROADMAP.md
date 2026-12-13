@@ -55,7 +55,7 @@
 | **Step 11 — T11 Life on Earth** | Thar / Sundarbans / Western Ghats biomes, Bihar wetlands (Kanwar) | Biodiversity around you | Done |
 | Step 12 — T12 Resistance | Multiple perspectives (ruler, farmer, trader, woman) | History with many voices | Done |
 | Step 13 — T13 India & World-I | Silk Road + maritime map lab, Patliputra trade | India connected to world | Done |
-| Step 14 — T14 Authority | School rules → Constitution, grievance timeline | Why rules are fair (or not) |
+| Step 14 — T14 Authority | School rules → Constitution, grievance timeline | Why rules are fair (or not) | Done |
 | Step 15 — T15 Startups | Local entrepreneur stories, balance-sheet builder (fix D9) | Idea → business |
 | Step 16 — T16 Finance | UPI safety, savings, insurance, digital fraud shield | Money you can trust |
 | Step 17 — Polish | WebP images, PWA manifest, worksheet print, badges/levels, Hindi teacher review workflow | Installable, printable, shandaar |
@@ -316,6 +316,17 @@
 
 ### Verification
 - `npm run catalog && npm run sw && npm run verify`: 95/95 tests (new `tests/t13-step13.test.mjs`). T13 a11y, desktop and 360 px smoke: no errors or overflow. Hindi is draft pending subject-teacher review.
+## Step 14 — T14: Roots of Authority
+
+### Work completed
+- **School rules → Constitution (L2):** a three-rule test (late-arrival call, boys-only team, reading private messages) asks who made the rule, whether it is fair to all and whether it respects rights, linking to Articles 14, 15 and 21 (the 2017 privacy judgment). State is repaired for older saved progress.
+- **Honesty of models:** the danda/nyaya sliders and their thresholds are labelled an invented teaching model; Arthashastra and Shukraniti dates/authorship are flagged as debated, and the notes say these are royal-era texts (the Arthashastra also advises spying and coercion), not democratic manuals. The L4 trust/fairness percentages are labelled invented.
+- **Grievance workflow (L5):** the invented "resolution likelihood ~90%+" is no longer shown; "Ombudsperson" stages were replaced with higher grievance/appellate authority and courts (Lokpal/Lokayukta handle corruption complaints, not every delay); an RTI application is described as a request for information, not a repair order; day limits are labelled invented. Prediction `p1` carries a `t14-step14` revision marker.
+- **Timeline (L3):** adoption (26 Nov 1949) vs commencement (26 Jan 1950) stated; omissions acknowledged; "rights not favours" generalisation and "sparked Swaraj" claim softened.
+- **Teacher/CBQ:** misconceptions added; the A/R pairing no longer equates the Arthashastra with the Constitution; Class X bridge wording made thematic.
+
+### Verification
+- `npm run catalog && npm run sw && npm run verify`: 99/99 tests (new `tests/t14-step14.test.mjs`). T14 a11y, desktop and 360 px smoke: no errors or overflow. Hindi is draft pending subject-teacher review.
 
 ---
 
