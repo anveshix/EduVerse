@@ -26,7 +26,7 @@ export const tides = {
     const small = `<svg viewBox="0 0 280 120" class="chart" role="img" xmlns="http://www.w3.org/2000/svg" style="max-height:140px"><circle class="sunmoon" cx="262" cy="60" r="14"/><text class="txt sm" x="262" y="92" text-anchor="middle">${esc(P('Sun', 'सूर्य'))}</text><circle class="earth" cx="${ex}" cy="${ey}" r="14"/><circle class="moon" cx="${mx.toFixed(0)}" cy="${my.toFixed(0)}" r="8"/><text class="txt sm" x="${ex}" y="${ey + 30}" text-anchor="middle">${esc(P('Earth', 'पृथ्वी'))}</text><text class="txt sm" x="${mx.toFixed(0)}" y="${(my - 12).toFixed(0)}" text-anchor="middle">${esc(P('Moon', 'चंद्रमा'))}</text></svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t10-tides.jpg',
+        src: 'assets/images/plates/t10-tides.webp',
         en: 'Indian Ocean high-tide jetty, open sea & low-tide mudflats — tap pins to shift lunar phase between Spring and Neap tides.',
         hi: 'उच्च ज्वार बंदरगाह, खुला सागर व निम्न ज्वार तट — वृहत् व निम्न ज्वार की चंद्र स्थिति बदलने हेतु पिन पर टैप करें।',
         spots: [
@@ -78,7 +78,7 @@ export const tsunami = {
     ];
     return {
       plate: {
-        src: 'assets/images/plates/t10-tsunami.jpg',
+        src: 'assets/images/plates/t10-tsunami.webp',
         en: 'Offshore tsunami sensor buoy and elevated coastal emergency shelter — tap pins to compare deep-ocean speed vs near-shore shoaling.',
         hi: 'समुद्री सुनामी चेतावनी बोया और ऊँचा आपातकालीन आश्रय — गहरे समुद्र व उथले तट की गति परखने हेतु पिन पर टैप करें।',
         spots: [
@@ -123,7 +123,7 @@ export const oceanRelief = {
     g += `<text class="txt sm b" x="75" y="28">${esc(P('Shelf', 'मग्नतट'))}</text><text class="txt sm b" x="230" y="135">${esc(P('Abyssal plain', 'गहन मैदान'))}</text><text class="txt sm b" x="${X(52).toFixed(0)}" y="${(Y(3900 - S.ridgeHeight) - 8).toFixed(0)}" text-anchor="middle">${esc(P('Ridge (divergent)', 'कटक (अपसारी)'))}</text><text class="txt sm b" x="${X(78).toFixed(0)}" y="${(Y(S.trenchDepth) + 14).toFixed(0)}" text-anchor="middle" fill="#fff">${esc(P('Trench (subduction)', 'गर्त (अधोगमन)'))}</text>`;
     return {
       plate: {
-        src: 'assets/images/plates/t10-oceanfloor.jpg',
+        src: 'assets/images/plates/t10-oceanfloor.webp',
         en: '3D oceanic trench, mid-ocean ridge volcanic vent and continental shelf — tap any seafloor feature pin to adjust depth.',
         hi: 'समुद्र-तल उच्चावच: किसी भी पिन पर टैप करके मग्नतट, गहन मैदान, कटक व गर्त की गहराई बदलें।',
         spots: [
@@ -186,7 +186,7 @@ export const fisheries = {
     ch.line(r.series.map((v, y) => [y, v]), r.sustainable ? 'curve g' : 'curve d');
     return {
       plate: {
-        src: 'assets/images/plates/t10-fisheries.jpg',
+        src: 'assets/images/plates/t10-fisheries.webp',
         en: 'Illustrated coastal fishing boats and mangroves — use the pins for fictional model settings, not local observations.',
         hi: 'तटीय नावों और मैंग्रोव का चित्र — पिन काल्पनिक मॉडल सेटिंग हैं, स्थानीय प्रेक्षण नहीं।',
         spots: [
@@ -262,7 +262,7 @@ export const maritimeCoop = {
     };
     return {
       plate: {
-        src: 'assets/images/plates/t10-tides.jpg',
+        src: 'assets/images/plates/t10-tides.webp',
         en: 'Indian Ocean harbour, open sea lanes & coastal mangrove radar — tap pins to explore UNCLOS, tsunami alerts & blue economy.',
         hi: 'हिंद महासागर बंदरगाह, समुद्री मार्ग व तटीय मैंग्रोव राडार — समुद्री कानून, सुनामी चेतावनी व नीली अर्थव्यवस्था देखें।',
         spots: [

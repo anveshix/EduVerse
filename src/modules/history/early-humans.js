@@ -82,7 +82,7 @@ export function mount(root) {
       read.innerHTML = `<div class="ro-line">${esc(t('tl.ro.ya', { ya: fmt(ya, 0), age: aname(M.ageOf(ya) ?? 'later') }))}</div><div class="ro-line"><strong>${esc(t('tl.ro.clock', { time: c.text, min: fmt(c.minutes, 1) }))}</strong></div><div class="ro-line note">${esc(t('tl.note'))}</div>`;
     }
     const tlPlate = createInteractivePlate(() => ({
-      src: 'assets/images/plates/t04-timeline.jpg',
+      src: 'assets/images/plates/t04-timeline.webp',
       en: 'An illustrated two-million-year window on a 24-hour dial — choose a pin to jump to an example date.',
       hi: '20 लाख वर्ष का एक चित्रित अंतराल 24 घंटे की घड़ी पर — उदाहरण तिथि चुनने हेतु पिन पर टैप करें।',
       spots: [
@@ -131,7 +131,7 @@ export function mount(root) {
     function render() { ITEMS.forEach((it, i) => renderCard(it, cards[i])); }
     render();
     const plate = createInteractivePlate(() => ({
-      src: 'assets/images/plates/t04-tools.jpg',
+      src: 'assets/images/plates/t04-tools.webp',
       en: 'Illustration of rock art, stone tools and grain. The picture is not an excavation photograph.',
       hi: 'शैलचित्र, पत्थर के औज़ार और अनाज का चित्र। यह उत्खनन का फ़ोटो नहीं है।',
       spots: [

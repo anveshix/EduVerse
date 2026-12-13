@@ -69,7 +69,7 @@ export function mount(root) {
   const ta = h('textarea', { class: 'reflect', rows: 3, 'data-k-aria': 'reflect.aria', placeholder: t('reflect.ph') }); ta.value = prog.reflection || '';
   ta.addEventListener('input', () => { prog.reflection = ta.value; store.saveProgress(); });
   const elPlate = createInteractivePlate(() => ({
-    src: 'assets/images/plates/t07-elections.jpg',
+    src: 'assets/images/plates/t07-elections.webp',
     en: 'One set of votes, three counting rules — tap pins to switch between FPTP, Runoff and Proportional systems live.',
     hi: 'एक ही मत-समूह, मतगणना के तीन नियम — FPTP, दो-चरण और आनुपातिक प्रणाली बदलने हेतु पिन पर टैप करें।',
     spots: [

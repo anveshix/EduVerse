@@ -44,7 +44,7 @@ export const cutaway = {
     const l = A.layerAt(S.alt), pr = A.pressureHPa(S.alt), mass = A.massBelow(S.alt) * 100;
     return {
       plate: {
-        src: 'assets/images/plates/t03-atmosphere.jpg',
+        src: 'assets/images/plates/t03-atmosphere.webp',
         en: 'Atmospheric layers from clouds in the troposphere through the ozone jet belt up to aurora space — tap any pin to jump the probe.',
         hi: 'क्षोभमंडल के बादलों व समतापमंडल के ओज़ोन स्तर से अंतरिक्ष तक परतें — प्रोब भेजने हेतु पिन पर टैप करें।',
         spots: [
@@ -111,7 +111,7 @@ export const breeze = {
     const diagram = `<svg viewBox="0 0 640 132" class="chart" role="img" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="brz-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${skyTop}"/><stop offset="100%" stop-color="${skyBot}"/></linearGradient><linearGradient id="brz-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/></linearGradient><linearGradient id="brz-land" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#84cc16"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect x="0" y="0" width="640" height="78" fill="url(#brz-sky)"/>${orb}${clouds}<path d="M0,78 Q40,72 80,78 T160,78 T240,78 T320,78 L320,132 L0,132 Z" fill="url(#brz-sea)"/><path d="M320,78 Q420,76 500,66 Q575,54 640,68 L640,132 L320,132 Z" fill="url(#brz-land)"/>${plume}${breezeArrow}<text class="txt b" x="155" y="114" fill="#ffffff" text-anchor="middle">${esc(P('Sea', 'समुद्र'))} ${fmt(cur.sea, 0)}°C</text><text class="txt b" x="485" y="114" fill="#ffffff" text-anchor="middle">${esc(P('Land', 'भूमि'))} ${fmt(cur.land, 0)}°C</text><rect x="170" y="4" width="300" height="22" rx="11" fill="#ffffff" opacity=".88"/><text class="txt sm b" x="320" y="19" text-anchor="middle">${esc(cur.kind === 'sea-breeze' ? P('Sea breeze (surface wind from sea)', 'समुद्री समीर (सतह पर समुद्र से आती हवा)') : cur.kind === 'land-breeze' ? P('Land breeze (surface wind from land)', 'स्थलीय समीर (सतह पर भूमि से आती हवा)') : P('Calm', 'शांत'))}</text></svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t03-wind.jpg',
+        src: 'assets/images/plates/t03-wind.webp',
         en: 'Sunlit coastal breeze corridor: tap pins to jump between afternoon sea breeze, cloudy coast and night land breeze.',
         hi: 'तटीय पवन गलियारा: दोपहर की समुद्री समीर, बादल व रात की स्थलीय समीर देखने हेतु पिन पर टैप करें।',
         spots: [
@@ -183,7 +183,7 @@ export const climateGrapher = {
     g += `<text class="txt sm" x="${(x0 + x1) / 2}" y="${H - 4}" text-anchor="middle">${esc(P('Month: 1 = January, 12 = December', 'माह: 1 = जनवरी, 12 = दिसंबर'))}</text>`;
     return {
       plate: {
-        src: 'assets/images/plates/t03-pressure.jpg',
+        src: 'assets/images/plates/t03-pressure.webp',
         en: 'Global atmospheric pressure belts — tap equatorial storm clouds, subtropical desert high or temperate polar front.',
         hi: 'वैश्विक वायुदाब व पवन कटिबंध — विषुवतीय निम्न दाब, उपोष्ण उच्च दाब व ध्रुवीय वाताग्र पर टैप करें।',
         spots: [
@@ -285,7 +285,7 @@ export const monsoonMap = {
         : b('Fishing communities monitor sea conditions and local seasonal fishing restrictions; dates and rules differ by coast. This map cannot determine whether the sea is safe.', 'मछुआरे समुद्र की दशा और स्थानीय मौसमी मत्स्य प्रतिबंधों पर ध्यान देते हैं; तिथियाँ और नियम तट के अनुसार अलग हैं। यह मानचित्र समुद्र की सुरक्षा नहीं बता सकता।');
     return {
       plate: {
-        src: 'assets/images/plates/t03-monsoon.jpg',
+        src: 'assets/images/plates/t03-monsoon.webp',
         en: 'Advancing monsoon rain curtains sweeping across Sahyadri hills — tap pins to toggle SW/NE winds and crops.',
         hi: 'सह्याद्रि पहाड़ियों पर बरसते मानसूनी बादल — द.-प./उ.-पू. मानसून और आजीविका बदलने हेतु पिन पर टैप करें।',
         spots: [
@@ -370,7 +370,7 @@ export const catchment = {
     });
     return {
       plate: {
-        src: 'assets/images/plates/t03-watershed.jpg',
+        src: 'assets/images/plates/t03-watershed.webp',
         en: 'Forested watershed hills and check-dam — tap pins to compare sponge forest, paved runoff and check-dam storage.',
         hi: 'वन आच्छादित जलग्रहण और चेक-डैम — हरित सोख्ता, कंक्रीट अपवाह व बांध संचय की तुलना हेतु पिन पर टैप करें।',
         spots: [
@@ -439,7 +439,7 @@ export const carbonFootprint = {
     });
     return {
       plate: {
-        src: 'assets/images/plates/t03-solar.jpg',
+        src: 'assets/images/plates/t03-solar.webp',
         en: 'Clean energy & transit: tap rooftop solar, electric bus or bicycles to simulate cutting your annual emissions.',
         hi: 'स्वच्छ ऊर्जा व परिवहन: छत सौर पैनल, इलेक्ट्रिक बस या साइकिल पर टैप कर वार्षिक उत्सर्जन घटते देखें।',
         spots: [

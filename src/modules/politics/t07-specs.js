@@ -35,7 +35,7 @@ export const electionTimeline = {
     const svg = `<svg viewBox="0 0 640 232" class="chart t07-timeline" role="img" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t07-elections.jpg',
+        src: 'assets/images/plates/t07-elections.webp',
         en: 'Indian polling station courtyard: tap pins to walk step-by-step through the 4 ECI election phases.',
         hi: 'भारतीय मतदान केंद्र: निर्वाचन आयोग के चारों चुनावी चरणों को देखने हेतु पिन पर टैप करें।',
         spots: [
@@ -117,7 +117,7 @@ export const delimitationLab = {
     const svg = `<div class="t07-boundary-hint">${esc(P('Scroll the map sideways if needed; counts also appear below.', 'ज़रूरत पर मानचित्र को आड़ा सरकाएँ; संख्याएँ नीचे भी हैं।'))}</div><div class="t07-boundary-scroll" role="region" tabindex="0" aria-label="${esc(P('Scrollable nine-block district map', 'सरकने वाला नौ-ब्लॉक क्षेत्र मानचित्र'))}"><svg viewBox="0 0 640 232" class="chart t07-boundaries" role="img" xmlns="http://www.w3.org/2000/svg">${cells}${summary}</svg></div>`;
     return {
       plate: {
-        src: 'assets/images/plates/t07-delimitation.jpg',
+        src: 'assets/images/plates/t07-delimitation.webp',
         en: 'Delimitation Commission workbench: tap district puzzle, voter roll or surveyor compass to test boundary drawing fairness.',
         hi: 'परिसीमन आयोग कार्यमेज़: सीमा-मानचित्र, मतदाता सूची या दिशासूचक पर टैप कर निष्पक्षता परखें।',
         spots: [
@@ -193,7 +193,7 @@ export const coalition = {
       { en: 'The Tenth Schedule provides for disqualification in specified cases, such as voluntarily giving up party membership or certain votes against a party direction. The presiding officer decides; conditions and exceptions apply, including to mergers. It does not guarantee stability.', hi: 'दसवीं अनुसूची में कुछ स्थितियों में अपात्रता का प्रावधान है, जैसे स्वेच्छा से दल की सदस्यता छोड़ना या दल के निर्देश के विरुद्ध कुछ मतदान। पीठासीन अधिकारी निर्णय करता है; विलय सहित शर्तें व अपवाद लागू हैं। यह स्थिरता की गारंटी नहीं है।', cls: 'note' }];
     return {
       plate: {
-        src: 'assets/images/plates/t07-coalition.jpg',
+        src: 'assets/images/plates/t07-coalition.webp',
         en: 'Semicircular parliamentary chamber: tap pins to compare hung Proportional coalition benches vs FPTP swing majority.',
         hi: 'अर्धवृत्ताकार संसद कक्ष: आनुपातिक गठबंधन बनाम FPTP बहुमत देखने हेतु पिन पर टैप करें।',
         spots: [

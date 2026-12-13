@@ -45,7 +45,7 @@ export const regionalPolitiesMap = {
     const svg = indiaMapSvg({ w: 640, h: 410, markers, aria: P(`Approximate locations: ${m.en}. Modern outlines are not historical borders.`, `अनुमानित स्थल: ${m.hi}। आधुनिक सीमाएँ ऐतिहासिक सीमाएँ नहीं हैं।`) });
     return {
       plate: {
-        src: 'assets/images/plates/t12-heritage.jpg',
+        src: 'assets/images/plates/t12-heritage.webp',
         en: 'Schematic regional centres: tap a pin to change the map example. Modern state outlines are not historical borders.',
         hi: 'योजनाबद्ध क्षेत्रीय केंद्र: मानचित्र उदाहरण बदलने को पिन चुनें। आधुनिक राज्य सीमाएँ ऐतिहासिक सीमाएँ नहीं हैं।',
         spots: [
@@ -126,7 +126,7 @@ export const fortBuilder = {
     g += `<text class="txt b" x="505" y="158" text-anchor="middle" fill="${col}">${esc(P('Teaching index (not a real score)', 'शिक्षण सूचक (वास्तविक स्कोर नहीं)'))}: ${f.overall}%</text>`;
     return {
       plate: {
-        src: 'assets/images/plates/t12-fort.jpg',
+        src: 'assets/images/plates/t12-fort.webp',
         en: 'Indian hill-fort defences: tap the circular stone bastions, 90° bent Hathipol gate or stepped baori water cistern.',
         hi: 'पहाड़ी दुर्ग रक्षा-व्यवस्था: गोलाकार बुर्ज, टेढ़े हाथीपोल द्वार व सीढ़ीदार जल बावड़ी पर टैप करें।',
         spots: [
@@ -188,7 +188,7 @@ export const heritageGallery = {
     const svg = `<svg viewBox="0 0 640 180" class="chart" role="img" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="16" width="604" height="148" rx="12" fill="#fae8ff" stroke="#7e22ce" stroke-width="2.5"/><text class="txt b" x="320" y="68" text-anchor="middle">${esc(P(h.en, h.hi))}</text><text class="txt sm mut" x="320" y="106" text-anchor="middle">${esc(P('Craft Guilds · Patronage · Multilingual Exchange', 'शिल्पी संघ · संरक्षण · बहुभाषी आदान-प्रदान'))}</text></svg>`;
     const plate = S.cat === 'arch'
       ? {
-          src: 'assets/images/plates/t12-heritage.jpg',
+          src: 'assets/images/plates/t12-heritage.webp',
           en: 'Carved mandapa pillars, scalloped arches & stepped reservoir — tap pins to explore Architecture, Painting & Literature.',
           hi: 'तराशे मंडप स्तंभ, मेहराब व सीढ़ीदार कुंड — स्थापत्य, चित्रकला व साहित्य देखने हेतु पिन पर टैप करें।',
           spots: [
@@ -198,7 +198,7 @@ export const heritageGallery = {
           ],
         }
       : {
-          src: 'assets/images/plates/t12-miniature.jpg',
+          src: 'assets/images/plates/t12-miniature.webp',
           en: 'Artisan painting a regional miniature using mineral pigments — tap pins to switch gallery exhibits.',
           hi: 'खनिज रंगों से लघुचित्र बनाते कलाकार — प्रदर्श बदलने हेतु पिन पर टैप करें।',
           spots: [
@@ -259,7 +259,7 @@ export const bhaktiNetwork = {
     const svg = indiaMapSvg({ w: 640, h: 410, paths, markers, aria: `Bhakti network map highlighting ${cur.en}` });
     return {
       plate: {
-        src: 'assets/images/plates/t12-bhakti.jpg',
+        src: 'assets/images/plates/t12-bhakti.webp',
         en: 'Bhakti community gathering in spoken vernaculars — tap pins to spotlight Warkari, Kabir/Ravidas or Guru Nanak traditions.',
         hi: 'लोकभाषा में भक्ति कीर्तन समागम — वारकरी, कबीर/रविदास व गुरु नानक परंपरा देखने हेतु पिन पर टैप करें।',
         spots: [
@@ -319,7 +319,7 @@ export const continuityTimeline = {
     const svg = `<svg viewBox="0 0 640 190" class="chart" role="img" xmlns="http://www.w3.org/2000/svg"><line x1="50" y1="95" x2="590" y2="95" stroke="var(--pri)" stroke-width="5"/><g data-set='{"area":"agri"}' role="button" tabindex="0"><circle cx="90" cy="95" r="${S.area === 'agri' ? 14 : 10}" fill="var(--pri)"/><text class="txt sm b" x="90" y="68" text-anchor="middle">${esc(P('Farms & irrigation', 'कृषि व सिंचाई'))}</text></g><g data-set='{"area":"money"}' role="button" tabindex="0"><circle cx="320" cy="95" r="${S.area === 'money' ? 14 : 10}" fill="var(--pri)"/><text class="txt sm b" x="320" y="68" text-anchor="middle">${esc(P('Coins & credit', 'सिक्के व साख'))}</text></g><g data-set='{"area":"state"}' role="button" tabindex="0"><circle cx="550" cy="95" r="${S.area === 'state' ? 14 : 10}" fill="var(--pri)"/><text class="txt sm b" x="550" y="68" text-anchor="middle">${esc(P('Village & state', 'गाँव व राज्य'))}</text></g><text class="txt b" x="320" y="148" text-anchor="middle">${esc(P('Three themes across c. 1000–1700 CE, not three dated events', 'लगभग 1000–1700 ई. के तीन विषय, तीन तिथिबद्ध घटनाएँ नहीं'))}</text></svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t12-heritage.jpg',
+        src: 'assets/images/plates/t12-heritage.webp',
         en: 'Seven centuries of continuity & transformation (1000–1700 CE) — tap pins or timeline nodes below.',
         hi: '1000–1700 ई. में निरंतरता व परिवर्तन — नीचे पिन या समय-बिंदुओं पर टैप करके क्षेत्र बदलें।',
         spots: [

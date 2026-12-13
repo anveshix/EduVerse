@@ -39,7 +39,7 @@ export const ppf = {
     lines.push({ en: 'This invented curved frontier assumes increasing trade-offs. Other technologies and real farms may have different frontiers; an interior point need not describe anyone’s actual choices.', hi: 'यह काल्पनिक मुड़ा वक्र बढ़ती अदला-बदली मानता है। अन्य तकनीकों और असली खेतों की सीमाएँ अलग हो सकती हैं; भीतर का बिंदु किसी वास्तविक व्यक्ति का चुनाव नहीं बताता।', cls: 'note' });
     return {
       plate: {
-        src: 'assets/images/plates/t08-ppf.jpg',
+        src: 'assets/images/plates/t08-ppf.webp',
         en: 'Dividing one finite farm between golden wheat & fresh vegetables — tap pins to jump inside, onto, or beyond the frontier.',
         hi: 'सीमित खेत को गेहूँ व सब्ज़ियों में बाँटना — वक्र के भीतर, ऊपर या बाहर जाने हेतु पिन पर टैप करें।',
         spots: [
@@ -97,7 +97,7 @@ export const scarcityGame = {
     const svg = `<svg viewBox="0 0 640 225" class="chart" role="img" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t08-choices.jpg',
+        src: 'assets/images/plates/t08-choices.webp',
         en: 'Everyday student scarcity trade-offs — tap pins to compare study-first vs balanced vs overspent ₹100 plans.',
         hi: 'दैनिक छात्र चयन — ₹100 के बजट में अध्ययन, संतुलन व अधिक खर्च की तुलना हेतु पिन पर टैप करें।',
         spots: [
@@ -172,7 +172,7 @@ export const econFlow = {
     const svg = forceGraphSvg({ w: 640, h: 265, nodes, links, activeId: 'prod', aria: P('Three central economic problems flow', 'अर्थव्यवस्था की तीन केंद्रीय समस्याओं का प्रवाह') });
     return {
       plate: {
-        src: 'assets/images/plates/t08-economy.jpg',
+        src: 'assets/images/plates/t08-economy.webp',
         en: 'Interconnected local economy: weavers, grain traders & workshops — tap pins to shift What, How & For Whom.',
         hi: 'स्थानीय अर्थव्यवस्था: बुनकर, अनाज व्यापारी व कार्यशालाएँ — क्या, कैसे व किसके लिए बदलने हेतु पिन पर टैप करें।',
         spots: [
@@ -235,7 +235,7 @@ export const econSystems = {
     const svg = `<svg viewBox="0 0 640 155" class="chart t08-systems" role="img" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t08-economy.jpg',
+        src: 'assets/images/plates/t08-economy.webp',
         en: 'Market stalls, public cooperatives & mixed shops — tap pins to compare Free Market, Centrally Planned & Mixed economies.',
         hi: 'बाज़ार दुकानें व सार्वजनिक उपक्रम — मुक्त बाज़ार, नियोजित व मिश्रित अर्थव्यवस्था की तुलना हेतु पिन पर टैप करें।',
         spots: [
@@ -300,7 +300,7 @@ export const safetyNet = {
       + `<text class="txt b t08-light-label" x="320" y="197" text-anchor="middle">${esc(r.debtRisk ? P(`Gap after savings: ${rs(r.gap)} (not a loan prediction)`, `बचत के बाद कमी: ${rs(r.gap)} (ऋण अनुमान नहीं)`) : P(`Savings remaining in model: ${rs(r.savingsLeft)}`, `मॉडल में शेष बचत: ${rs(r.savingsLeft)}`))}</text>`;
     return {
       plate: {
-        src: 'assets/images/plates/t08-safetynet.jpg',
+        src: 'assets/images/plates/t08-safetynet.webp',
         en: 'Solar village health clinic, community grain bank & women’s SHG — tap pins to stress-test a household against medical shocks.',
         hi: 'ग्राम स्वास्थ्य केंद्र, सामुदायिक अन्न बैंक व महिला सहायता समूह — संकट सुरक्षा-जाल परखने हेतु पिन पर टैप करें।',
         spots: [

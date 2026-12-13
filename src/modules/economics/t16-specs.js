@@ -28,7 +28,7 @@ export const budget = {
     const yr = Math.max(0, r.savings) * 12;
     return {
       plate: {
-        src: 'assets/images/plates/t16-finance.jpg',
+        src: 'assets/images/plates/t16-finance.webp',
         en: 'Household financial ledger (गृहस्थी खाता), clay gullak & savings — tap pins to compare 50-30-20 vs surplus vs overspending.',
         hi: 'गृहस्थी खाता बही, मिट्टी की गुल्लक व बचत — 50-30-20 संतुलन व अधिक खर्च परखने हेतु पिन पर टैप करें।',
         spots: [
@@ -70,7 +70,7 @@ export const interest = {
     ch.text(S.years, end.compound, P('compound', 'चक्रवृद्धि'), 'lbl', 'end', -4, -8); ch.text(S.years, end.simple, P('simple', 'साधारण'), 'lbl', 'end', -4, 18);
     return {
       plate: {
-        src: 'assets/images/plates/t16-finance.jpg',
+        src: 'assets/images/plates/t16-finance.webp',
         en: 'Compounding wealth over time — tap pins to compare 5 years vs 20 years vs 35 years of steady saving.',
         hi: 'समय के साथ चक्रवृद्धि वृद्धि — 5 वर्ष, 20 वर्ष व 35 वर्ष की बचत तुलना हेतु पिन पर टैप करें।',
         spots: [
@@ -112,7 +112,7 @@ export const inflation = {
     ch.text(S.years, last.cash, P('kept as cash', 'नकद रखा'), 'lbl', 'end', -4, 18); ch.text(S.years, last.saved, P('saved with interest', 'ब्याज के साथ बचाया'), 'lbl', 'end', -4, -8);
     return {
       plate: {
-        src: 'assets/images/plates/t16-inflation.jpg',
+        src: 'assets/images/plates/t16-inflation.webp',
         en: 'Cash box, grocery basket & compound savings tree — tap pins to see cupboard cash shrink vs inflation-beating saving.',
         hi: 'नकद बक्सा, राशन टोकरी व बढ़ता बचत पौधा — महँगाई में नकद घटने बनाम चक्रवृद्धि सुरक्षा हेतु पिन पर टैप करें।',
         spots: [
@@ -177,7 +177,7 @@ export const riskReturn = {
       + `<text class="txt sm b" x="320" y="217" text-anchor="middle">${esc(P(`🛡️ Insurance Pool: ${S.poolSize} families × ₹40,000 cover → Fair premium ≈ ${rs(pool.fairPremium)}/yr`, `🛡️ बीमा पूल: ${S.poolSize} परिवार × ₹40,000 सुरक्षा → उचित प्रीमियम ≈ ${rs(pool.fairPremium)}/वर्ष`))}</text>`;
     return {
       plate: {
-        src: 'assets/images/plates/t16-inflation.jpg',
+        src: 'assets/images/plates/t16-inflation.webp',
         en: 'Emergency cash, growing compound sapling & brass insurance shield — tap pins to match horizon & risk protection.',
         hi: 'आपातकालीन नकद, बढ़ता निवेश पौधा व बीमा कवच — अवधि व जोखिम सुरक्षा मिलाने हेतु पिन पर टैप करें।',
         spots: [
@@ -260,7 +260,7 @@ export const taxFlow = {
       + `<text class="txt sm" x="342" y="170">${esc(P('Roads, Schools, Hospitals, Courts & Security', 'सड़कें, विद्यालय, अस्पताल, न्यायालय व सुरक्षा'))}</text>`;
     return {
       plate: {
-        src: 'assets/images/plates/t16-tax.jpg',
+        src: 'assets/images/plates/t16-tax.webp',
         en: 'Public schools, health clinics, roads, bridges & clean water towers — tap any landmark to test progressive tax slabs vs zero-tax.',
         hi: 'सरकारी विद्यालय, चिकित्सालय, सड़क-पुल व जल मीनार — प्रगतिशील कर-स्तर बनाम शून्य कर परखने हेतु पिन पर टैप करें।',
         spots: [

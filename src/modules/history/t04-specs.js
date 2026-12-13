@@ -30,7 +30,7 @@ export const settlementLab = {
     ch.text(1, yMax * 0.93, P('Green: people · Blue: food (toy)', 'हरा: लोग · नीला: भोजन (मॉडल)'), 'lbl', 'start');
     return {
       plate: {
-        src: 'assets/images/plates/t04-tools.jpg',
+        src: 'assets/images/plates/t04-tools.webp',
         en: 'Illustration of stone tools and grains; choose a pin to explore a fictional food scenario.',
         hi: 'पत्थर के औज़ारों और अनाज का चित्र; काल्पनिक भोजन मॉडल देखने के लिए पिन चुनें।',
         spots: [
@@ -118,7 +118,7 @@ export const harappanCity = {
     const onOff = (v, yes, no) => v ? yes : no;
     return {
       plate: {
-        src: 'assets/images/plates/t04-harappa.jpg',
+        src: 'assets/images/plates/t04-harappa.webp',
         en: 'Illustration of an imagined Harappan town, not an excavation photograph. Select a pin to compare with the model.',
         hi: 'एक कल्पित हड़प्पा नगर का चित्र, उत्खनन का फ़ोटो नहीं। मॉडल से तुलना के लिए पिन चुनें।',
         spots: [
@@ -178,7 +178,7 @@ export const civAtlas = {
     const svg = worldMapSvg({ w: 640, h: 310, markers, arcs: [{ coords: [[68.1, 27.3], [56, 25], [48, 29], [44.4, 32.5]], stroke: '#0284c7', dash: '6 4', width: 2.5 }], aria: P(`Bronze Age civilisations, highlighting ${cur.en}`, `कांस्य-युगीन सभ्यताएँ, ${cur.hi} चिह्नित`) });
     return {
       plate: {
-        src: 'assets/images/plates/t04-rivercivs.jpg',
+        src: 'assets/images/plates/t04-rivercivs.webp',
         en: 'An illustration inspired by four Bronze Age river civilisations, not a photograph of relics. Choose a pin to compare a location on the map.',
         hi: 'चार कांस्य-युगीन नदी सभ्यताओं से प्रेरित चित्र, अवशेषों का फ़ोटो नहीं। मानचित्र पर स्थान की तुलना के लिए पिन चुनें।',
         spots: [

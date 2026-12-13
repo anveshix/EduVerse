@@ -34,7 +34,7 @@ export const kautilyaExplorer = {
       + `<rect x="24" y="160" width="592" height="42" rx="8" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="2"/><text class="txt b" x="320" y="186" text-anchor="middle">${esc(order === 'rajadharma' ? P('Balanced Authority (Yoga-kshema / Public Welfare)', 'संतुलित प्राधिकार (योगक्षेम / लोक-कल्याण)') : order === 'tyranny' ? P('Harsh Force without Justice → Unrest', 'न्याय के बिना कठोर बल → असंतोष') : order === 'matsya' ? P('Weak Enforcement → Matsya-nyaya (Chaos)', 'कमज़ोर नियम → मत्स्य-न्याय (अराजकता)') : P('Fragile Balance — Strengthen Justice & Clarity', 'कमज़ोर संतुलन — न्याय सुदृढ़ करें'))}</text></svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t14-authority.jpg',
+        src: 'assets/images/plates/t14-authority.webp',
         en: 'Palm-leaf Arthashastra treatise, brass scales of Nyaya & Dharma Chakra — tap pins to balance Danda vs Justice.',
         hi: 'ताड़पत्र नीति ग्रंथ, न्याय तराजू व धर्म चक्र — दंड और न्याय का संतुलन परखने हेतु पिन पर टैप करें।',
         spots: [
@@ -120,7 +120,7 @@ export const authorityMap = {
     const svg = forceGraphSvg({ w: 640, h: 265, nodes, links, activeId: S.focus === 'legitimacy' ? 'leg' : S.focus === 'law' ? 'law' : 'jus', aria: P('Authority and citizen cycle', 'प्राधिकार और नागरिक चक्र') });
     return {
       plate: {
-        src: 'assets/images/t14.jpg',
+        src: 'assets/images/t14.webp',
         en: 'Constitutional authority loop: tap pins to trace consent, law & justice or see what breaks without citizen voice.',
         hi: 'संवैधानिक प्राधिकार चक्र: सहमति, कानून व न्याय की कड़ियाँ परखने हेतु पिन पर टैप करें।',
         spots: [
@@ -190,7 +190,7 @@ export const authorityTimeline = {
     const svg = `<svg viewBox="0 0 640 205" class="chart" role="img" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t14-authority.jpg',
+        src: 'assets/images/plates/t14-authority.webp',
         en: 'From Janapada assemblies to the 1950 Constitution — tap pins or timeline nodes below to trace how sovereignty shifted.',
         hi: 'जनपद सभाओं से 1950 संविधान तक — संप्रभुता का इतिहास देखने हेतु पिन या समय-बिंदु पर टैप करें।',
         spots: [
@@ -258,7 +258,7 @@ export const authorityTypes = {
       + `<text class="txt sm mut" x="320" y="212" text-anchor="middle">${esc(P(a.descEn, a.descHi))}</text></svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t14-justice.jpg',
+        src: 'assets/images/plates/t14-justice.webp',
         en: 'Scales of justice & constitution — tap pins to compare Functional, Sensitive and Welfare-Oriented authority.',
         hi: 'न्याय तराजू व संविधान — कार्यात्मक, संवेदनशील व कल्याणकारी प्राधिकार की तुलना हेतु पिन पर टैप करें।',
         spots: [
@@ -322,7 +322,7 @@ export const citizenScenario = {
     const svg = `<svg viewBox="0 0 640 225" class="chart" role="img" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t14-civic.jpg',
+        src: 'assets/images/plates/t14-civic.webp',
         en: 'Open Gram Sabha / RTI transparency meeting — tap pins to escalate a citizen grievance lawfully step by step.',
         hi: 'खुली ग्राम सभा व सूचना-अधिकार बैठक — नागरिक शिकायत की वैध चरणबद्ध अपील हेतु पिन पर टैप करें।',
         spots: [

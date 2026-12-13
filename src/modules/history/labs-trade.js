@@ -33,7 +33,7 @@ export const trade = {
     lines.push({ en: 'Solid line = sea or river route; dashed line = overland caravan route. Each line is a schematic link between places, not a surveyed path.', hi: 'ठोस रेखा = समुद्री या नदी मार्ग; बिंदुकित रेखा = स्थल कारवाँ मार्ग। हर रेखा स्थानों के बीच योजनात्मक संबंध है, सर्वेक्षित पथ नहीं।', cls: 'note' });
     return {
       plate: {
-        src: 'assets/images/plates/t13-silkspice.jpg',
+        src: 'assets/images/plates/t13-silkspice.webp',
         en: 'Overland Silk Road camel caravan and Indian Ocean spice dhow — tap pins to time-travel across major trade eras.',
         hi: 'रेशम मार्ग काफ़िला व हिंद महासागर मसाला जहाज़ — ऐतिहासिक काल बदलने हेतु पिन पर टैप करें।',
         spots: [

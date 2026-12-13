@@ -26,7 +26,7 @@ export const exchangeMap = {
     const svg = worldMapSvg({ w: 640, h: 310, arcs, markers, aria: it.en });
     return {
       plate: {
-        src: 'assets/images/plates/t13-silkspice.jpg',
+        src: 'assets/images/plates/t13-silkspice.webp',
         en: 'Silk Road caravans and Indian Ocean dhows — tap pins to trace numerals, Buddhism or Panchatantra stories across Asia.',
         hi: 'रेशम मार्ग व हिंद महासागर जहाज़ — शून्य, बौद्ध विचार व पंचतंत्र कथाओं की यात्रा देखने हेतु पिन पर टैप करें।',
         spots: [
@@ -97,7 +97,7 @@ export const iksGallery = {
     const svg = `<svg viewBox="0 0 640 170" class="chart" role="img" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="16" width="604" height="138" rx="12" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/><text class="txt b" x="320" y="64" text-anchor="middle">${esc(P(it.en, it.hi))}</text><text class="txt sm mut" x="320" y="102" text-anchor="middle">${esc(P('Empirical Observation · Technical Manuals · Preserved Inscriptions', 'प्रत्यक्ष प्रेक्षण · तकनीकी ग्रंथ · सुरक्षित अभिलेख'))}</text></svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t13-iks.jpg',
+        src: 'assets/images/plates/t13-iks.webp',
         en: 'Mehrauli Iron Pillar, armillary sphere, Wootz steel ingots & Sushruta tools — tap pins to read original texts.',
         hi: 'महरौली लौह स्तंभ, खगोल यंत्र, वुट्ज़ इस्पात व सुश्रुत उपकरण — मूल स्रोत पढ़ने हेतु पिन पर टैप करें।',
         spots: [
@@ -155,7 +155,7 @@ export const artefactProvenance = {
     const svg = `<svg viewBox="0 0 640 175" class="chart" role="img" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="16" width="604" height="142" rx="10" fill="var(--card)" stroke="#b5651d" stroke-width="2.5"/><text class="txt b" x="320" y="64" text-anchor="middle">${esc(P(a.en, a.hi))}</text><text class="txt sm" x="320" y="102" text-anchor="middle">${esc(P(`Material origin: ${a.origin === 'roman' ? 'Mediterranean / Rome' : 'Gujarat / Indus Valley'}`, `निर्माण स्रोत: ${a.origin === 'roman' ? 'रोम / भूमध्यसागर' : 'गुजरात / सिंधु क्षेत्र'}`))}</text></svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t13-artefacts.jpg',
+        src: 'assets/images/plates/t13-artefacts.webp',
         en: 'Excavated Roman amphora, gold Aurei coins & carnelian beads — tap any relic pin to trace its provenance.',
         hi: 'उत्खनित रोमन एम्फ़ोरा, स्वर्ण सिक्के व कारनेलियन मनके — उत्पत्ति व व्यापार मार्ग जानने हेतु पिन पर टैप करें।',
         spots: [

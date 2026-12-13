@@ -33,7 +33,7 @@ export const unit = {
       { en: 'Profit margin: ' + fmt(u.marginPct, 0) + '% of revenue.', hi: 'लाभ-मार्जिन: आय का ' + fmt(u.marginPct, 0) + '%।', cls: 'note' }];
     return {
       plate: {
-        src: 'assets/images/plates/t15-startup.jpg',
+        src: 'assets/images/plates/t15-startup.webp',
         en: 'School-fair enterprise workbench — tap pins to inspect selling price, variable fruit cost & fixed stall rent.',
         hi: 'उद्यम कार्यमेज़ — बिक्री मूल्य, परिवर्ती सामग्री लागत व स्थिर किराए का प्रभाव देखने हेतु पिन पर टैप करें।',
         spots: [
@@ -82,7 +82,7 @@ export const pnl = {
     g += `<text class="txt b" x="8" y="158">${esc(P('Who has a claim on it (liabilities + equity)', 'उस पर किसका दावा (देनदारी + स्वामी-पूँजी)'))}</text>`;
     g += row(P('Loan owed', 'ऋण बकाया'), B.liabilities, 166, 'bar-w') + row(P('Owner’s equity', 'स्वामी की पूँजी'), Math.max(B.equity, 0), 196, B.underwater ? 'bar-bad' : 'bar-s') + row(P('LIABILITIES + EQUITY', 'देनदारी + स्वामी-पूँजी'), Math.max(B.liabilities + Math.max(B.equity, 0), 0), 226, 'bar-w');
     return {
-      plate: { src: 'assets/images/plates/t15-ecosystem.jpg', en: 'Small tailoring workshop — tap pins to see how a loan, cash and machines change the balance sheet.', hi: 'लघु सिलाई कार्यशाला — ऋण, नकद व मशीनों से तुलन-पत्र कैसे बदलता है, पिन पर टैप करके देखें।',
+      plate: { src: 'assets/images/plates/t15-ecosystem.webp', en: 'Small tailoring workshop — tap pins to see how a loan, cash and machines change the balance sheet.', hi: 'लघु सिलाई कार्यशाला — ऋण, नकद व मशीनों से तुलन-पत्र कैसे बदलता है, पिन पर टैप करके देखें।',
         spots: [
           { x: 24, y: 60, en: 'Balanced starting point', hi: 'संतुलित आरंभ', detail: b('Assets ₹25,000 = loan ₹10,000 + owner’s equity ₹15,000.', 'संपत्तियाँ ₹25,000 = ऋण ₹10,000 + स्वामी-पूँजी ₹15,000।'), set: { statement: 'bs', cash: 6000, stock: 4000, machines: 15000, loan: 10000 } },
           { x: 52, y: 52, en: 'Borrow more, buy a machine', hi: 'अधिक ऋण, एक मशीन', detail: b('Assets and liabilities both rise; equity is unchanged.', 'संपत्तियाँ व देनदारियाँ दोनों बढ़ती हैं; स्वामी-पूँजी वही रहती है।'), set: { statement: 'bs', cash: 6000, stock: 4000, machines: 25000, loan: 20000 } },
@@ -103,7 +103,7 @@ export const pnl = {
     g += `<text class="txt b" x="8" y="${y + 17}">${esc(profit >= 0 ? P('PROFIT', 'लाभ') : P('LOSS', 'हानि'))}</text><rect class="${profit >= 0 ? 'bar-s' : 'bar-bad'}" x="${X(Math.min(0, profit)).toFixed(1)}" y="${y}" width="${Math.max(Math.abs(X(profit) - X(0)), 1).toFixed(1)}" height="26"/><text class="txt b" x="${(X(Math.max(0, profit)) + 6).toFixed(1)}" y="${y + 18}">${rs(Math.abs(profit))}</text><line x1="${X(0)}" x2="${X(0)}" y1="4" y2="${y + 34}" stroke="var(--ink)"/>`;
     return {
       plate: {
-        src: 'assets/images/plates/t15-ecosystem.jpg',
+        src: 'assets/images/plates/t15-ecosystem.webp',
         en: 'Small tailoring workshop waterfall — tap pins to simulate festival stitching orders, balanced months or overhead loss.',
         hi: 'लघु सिलाई कार्यशाला — त्योहारी ऑर्डर, सामान्य माह व धीमे माह की लाभ-हानि परखने हेतु पिन पर टैप करें।',
         spots: [
@@ -162,7 +162,7 @@ export const planBuilder = {
     g += `<rect x="20" y="194" width="600" height="32" rx="8" fill="${col}" fill-opacity=".14" stroke="${col}"/><text class="txt b" x="320" y="215" text-anchor="middle">${esc(P(`Readiness Score: ${res.score}/100 (${res.stage})`, `तैयारी स्कोर: ${res.score}/100`))}</text>`;
     return {
       plate: {
-        src: 'assets/images/plates/t15-startup.jpg',
+        src: 'assets/images/plates/t15-startup.webp',
         en: 'Craft-tech founders building bamboo water filters & solar lamps — tap pins to stress-test customer proof, margin & runway.',
         hi: 'बाँस फ़िल्टर व सौर लैंप प्रोटोटाइप — ग्राहक प्रमाण, लाभ-मार्जिन व पूंजी बफर परखने हेतु पिन पर टैप करें।',
         spots: [
@@ -233,7 +233,7 @@ export const ecosystemMap = {
     });
     return {
       plate: {
-        src: 'assets/images/plates/t15-ecosystem.jpg',
+        src: 'assets/images/plates/t15-ecosystem.webp',
         en: 'India’s enterprise ecosystem — tap EV/UPI startups, textile MSME workshop or rural artisan shipping hub.',
         hi: 'भारत का उद्यम पारिस्थितिकी तंत्र — EV/UPI स्टार्टअप, वस्त्र MSME कार्यशाला व कारीगर पैकिंग केंद्र पर टैप करें।',
         spots: [
@@ -298,7 +298,7 @@ export const creativeDestruction = {
     ch.text(10, res.output[10][1], P('total output', 'कुल उत्पादन'), 'lbl', 'end', -4, -8);
     return {
       plate: {
-        src: 'assets/images/plates/t15-ecosystem.jpg',
+        src: 'assets/images/plates/t15-ecosystem.webp',
         en: 'Creative destruction across traditional shops & EV/digital startups — tap pins to test disruption vs worker reskilling.',
         hi: 'सृजनात्मक विनाश व तकनीकी परिवर्तन — बिना प्रशिक्षण विस्थापन बनाम कौशल-उन्नयन की तुलना हेतु पिन पर टैप करें।',
         spots: [

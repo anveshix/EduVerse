@@ -150,7 +150,7 @@ test('all static assets, images, geodata, vendor bundles & sw.js precache files 
 });
 
 test('tools/serve.mjs serves static assets over HTTP on 0.0.0.0 without 404s', async () => {
-  const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+  const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
   const srv = http.createServer((req, res) => {
     const u = decodeURIComponent((req.url || '/').split('?')[0]);
     const rel = u === '/' ? 'index.html' : u.replace(/^\/+/, '');
@@ -174,9 +174,9 @@ test('tools/serve.mjs serves static assets over HTTP on 0.0.0.0 without 404s', a
       '/vendor/lucide/lucide-icons.esm.js',
       '/vendor/three/three.module.min.js',
       '/sw.js',
-      '/assets/images/hero.jpg',
-      ...Array.from({ length: 16 }, (_, i) => `/assets/images/t${String(i + 1).padStart(2, '0')}.jpg`),
-      ...fs.readdirSync(path.join(ROOT, 'assets/images/plates')).filter((f) => f.endsWith('.jpg')).map((f) => `/assets/images/plates/${f}`),
+      '/assets/images/hero.webp',
+      ...Array.from({ length: 16 }, (_, i) => `/assets/images/t${String(i + 1).padStart(2, '0')}.webp`),
+      ...fs.readdirSync(path.join(ROOT, 'assets/images/plates')).filter((f) => f.endsWith('.webp')).map((f) => `/assets/images/plates/${f}`),
     ];
     for (const u of urls) {
       const resp = await fetch(`http://127.0.0.1:${port}${u}`);

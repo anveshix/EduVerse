@@ -31,7 +31,7 @@ export const harvest = {
     ];
     return {
       plate: {
-        src: 'assets/images/plates/t11-grove.jpg',
+        src: 'assets/images/plates/t11-grove.webp',
         en: 'Forest stewardship: tap pins to compare three invented harvests in the model.',
         hi: 'वन प्रबंधन: मॉडल में तीन काल्पनिक कटाई विकल्पों की तुलना हेतु पिन चुनें।',
         spots: [
@@ -74,7 +74,7 @@ export const foodweb = {
     ];
     return {
       plate: {
-        src: 'assets/images/plates/t11-reserves.jpg',
+        src: 'assets/images/plates/t11-reserves.webp',
         en: 'Deer grazing beside forest stream & patrol edge — tap pins to simulate intact food webs vs predator removal.',
         hi: 'नदी किनारे हिरण व वन्य खाद्य-जाल — प्राकृतिक शिकारी संतुलन बनाम शिकारी हटाने का प्रभाव पिन से परखें।',
         spots: [
@@ -117,7 +117,7 @@ export const biomeMap = {
     const svg = worldMapSvg({ w: 640, h: 320, markers, aria: `World biome map highlighting ${match.en}` });
     return {
       plate: {
-        src: 'assets/images/plates/t11-biomes.jpg',
+        src: 'assets/images/plates/t11-biomes.webp',
         en: 'Earth’s contrasting biome belts — tap any ecosystem pin on the diorama to set matching temperature & rain.',
         hi: 'पृथ्वी के प्रमुख बायोम क्षेत्र — तापमान व वर्षा मिलाने हेतु किसी भी पारिस्थितिकी पिन पर टैप करें।',
         spots: [
@@ -193,7 +193,7 @@ export const reserveMap = {
         : b('Transition zone: an area for cooperation on livelihoods and conservation. Practices and participation differ between places.', 'संक्रमण क्षेत्र: आजीविका और संरक्षण के सहयोग का क्षेत्र। व्यवहार व भागीदारी अलग-अलग स्थानों पर भिन्न हैं।');
     return {
       plate: {
-        src: 'assets/images/plates/t11-reserves.jpg',
+        src: 'assets/images/plates/t11-reserves.webp',
         en: 'Indian biosphere reserve landscape: tap dense river Core forest, ranger Buffer station or terraced Transition village.',
         hi: 'भारतीय जैवमंडल क्षेत्र: नदी तटीय कोर वन, बफ़र रेंजर चौकी और संक्रमण क्षेत्र के गाँव पर टैप करें।',
         spots: [
@@ -259,7 +259,7 @@ export const firePlanner = {
     g += `<text class="txt b" x="445" y="122" text-anchor="middle" fill="${col}">${r.effectiveIndex}/100</text>`;
     return {
       plate: {
-        src: 'assets/images/plates/t11-reserves.jpg',
+        src: 'assets/images/plates/t11-reserves.webp',
         en: 'Schematic forest, break and village: tap pins to compare invented model conditions, not real danger or safety.',
         hi: 'योजनाबद्ध वन, विराम और गाँव: वास्तविक खतरे या सुरक्षा के बजाय काल्पनिक मॉडल परिस्थितियों की तुलना हेतु पिन चुनें।',
         spots: [
@@ -321,7 +321,7 @@ export const traditionalConservation = {
     const svg = `<svg viewBox="0 0 640 205" class="chart" role="img" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tr-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dcfce7"/><stop offset="100%" stop-color="#f0fdf4"/></linearGradient><radialGradient id="tr-leaf"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></radialGradient></defs><rect x="14" y="14" width="612" height="176" rx="14" fill="url(#tr-bg)" stroke="#15803d" stroke-width="2"/><path d="M14,160 Q160,128 320,148 T626,154 L626,190 L14,190 Z" fill="#86efac" opacity=".55"/><circle cx="92" cy="96" r="46" fill="url(#tr-leaf)"/><circle cx="72" cy="84" r="24" fill="#22c55e" opacity=".75"/><circle cx="114" cy="90" r="22" fill="#166534" opacity=".8"/><rect x="86" y="114" width="12" height="44" rx="4" fill="#6b4423"/><circle cx="566" cy="144" r="14" fill="#0ea5e9" opacity=".35"/><text class="txt b" x="164" y="66">${esc(P(it.en, it.hi))}</text><text class="txt sm" x="164" y="96">${esc(P(it.place.en, it.place.hi))}</text><text class="txt sm mut" x="164" y="128">${esc(P('Stewardship by shared cultural rules & local memory', 'साझा सांस्कृतिक नियमों व स्थानीय स्मृति द्वारा संरक्षण'))}</text></svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t11-grove.jpg',
+        src: 'assets/images/plates/t11-grove.webp',
         en: 'Community-protected sacred grove beside a village johad water tank — tap pins to explore India’s conservation traditions.',
         hi: 'ग्रामीण जोहड़ जल-कुंड व समुदाय-संरक्षित पवित्र उपवन — भारतीय परंपराओं की खोज हेतु पिन पर टैप करें।',
         spots: [

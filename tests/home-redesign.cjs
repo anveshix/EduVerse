@@ -201,7 +201,7 @@ async function projectedPoint(canvas, lat, lon, az = 0.5) {
     await seed(broken); const bp = await broken.newPage(), brokenErrors = []; let aborted = 0;
     bp.on('pageerror', (err) => brokenErrors.push(err.message));
     await bp.route('**/vendor/three/three.module.min.js', (route) => { aborted++; return route.abort(); });
-    await bp.route('**/assets/images/thumbs/t01.jpg', (route) => route.abort());
+    await bp.route('**/assets/images/thumbs/t01.webp', (route) => route.abort());
     await bp.goto(`${base}#/`); await bp.waitForSelector('.card');
     await bp.waitForFunction(() => !document.querySelector('.hero-gl') && !!document.querySelector('.hero-art img'), null, { timeout: 20000 });
     assert.equal(aborted, 1); assert.ok(await bp.locator('.hero-art img').isVisible());
@@ -238,7 +238,7 @@ async function projectedPoint(canvas, lat, lon, az = 0.5) {
     await op.goto(`${base}?nowebgl=1#/`); await op.waitForSelector('.card'); await op.evaluate(() => navigator.serviceWorker.ready);
     const cached = await op.evaluate(async () => {
       const cache = await caches.open((await caches.keys()).find((key) => key.startsWith('eduverse-')));
-      return Promise.all(['assets/images/hero.jpg', 'assets/images/globe-world.svg', 'assets/css/experience.css', 'assets/fonts/noto-sans-devanagari-400.woff2'].map(async (url) => !!(await cache.match(url))));
+      return Promise.all(['assets/images/hero.webp', 'assets/images/globe-world.svg', 'assets/css/experience.css', 'assets/fonts/noto-sans-devanagari-400.woff2'].map(async (url) => !!(await cache.match(url))));
     });
     assert.deepEqual(cached, [true, true, true, true]);
     await offline.setOffline(true); await op.reload(); await op.waitForSelector('.card', { timeout: 15000 });

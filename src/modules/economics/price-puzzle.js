@@ -172,7 +172,7 @@ export function mount(root, ctx) {
     const predEls = preds.map((p) => { const el = predict(p, { done: S.done, onDone: persist }); predBox.append(el); return el; });
 
     const mkPlate = createInteractivePlate(() => ({
-      src: 'assets/images/plates/t09-market.jpg',
+      src: 'assets/images/plates/t09-market.webp',
       en: 'Neighborhood produce & spice stall with brass balance scale — tap pins to create a Surplus, Shortage, Festival Demand Shift or Price Ceiling.',
       hi: 'स्थानीय सब्ज़ी व मसाला मंडी — अधिशेष, कमी, त्योहारी माँग या मूल्य सीमा तुरंत देखने हेतु पिन पर टैप करें।',
       spots: [
@@ -234,7 +234,7 @@ export function mount(root, ctx) {
       explain: () => { const r = M.externality({ kind: 'negative', x: 18 }); return { en: `The factory counts only its own cost, so it makes ${fmt(r.Qm, 0)} units. Counting the neighbours’ cost too, the best quantity is ${fmt(r.Qopt, 0)}. The ${fmt(r.Qm - r.Qopt, 0)} extra units cost society more than they are worth: a welfare loss of ₹${fmt(r.dwl, 0)} per day.`, hi: `कारखाना केवल अपनी लागत गिनता है, इसलिए ${fmt(r.Qm, 0)} इकाई बनाता है। पड़ोसियों की लागत भी जोड़ें तो सर्वश्रेष्ठ मात्रा ${fmt(r.Qopt, 0)} है। ये अतिरिक्त ${fmt(r.Qm - r.Qopt, 0)} इकाइयाँ समाज को अपने मूल्य से अधिक महँगी पड़ती हैं: प्रतिदिन ₹${fmt(r.dwl, 0)} की कल्याण-हानि।` }; } }, { done: S.done, onDone: persist });
     draw();
     const exPlate = createInteractivePlate(() => ({
-      src: 'assets/images/plates/t09-externality.jpg',
+      src: 'assets/images/plates/t09-externality.webp',
       en: 'Side-effects outside the price tag — tap pins to compare smoky factory over-production vs positive orchard/solar spillovers.',
       hi: 'कीमत से बाहर पड़ने वाले प्रभाव — धुआँ छोड़ते कारखाने के अति-उत्पादन बनाम हरित बाग़/सौर लाभ हेतु पिन पर टैप करें।',
       spots: [
@@ -322,7 +322,7 @@ export function mount(root, ctx) {
       explain: () => { const r = M.freeRider(5); return { en: `5 × ₹10 = ₹${fmt(r.collected, 0)}, less than the ₹60 needed, so the light stays off. Each household hopes the others will pay (free-riding), and if too many wait, nobody gets the light. At least ${r.needed} must pay, or the cost can be collected from everyone as a tax.`, hi: `5 × ₹10 = ₹${fmt(r.collected, 0)}, जो ज़रूरी ₹60 से कम है, इसलिए बत्ती बंद रहती है। हर परिवार आशा करता है कि दूसरे भुगतान करेंगे (फ्री-राइडिंग), और अधिक लोग रुकें तो किसी को बत्ती नहीं मिलती। कम से कम ${r.needed} को भुगतान करना होगा, या खर्च सबसे कर के रूप में वसूला जा सकता है।` }; } }, { done: S.done, onDone: persist });
     draw();
     const pgPlate = createInteractivePlate(() => ({
-      src: 'assets/images/plates/t09-publicgoods.jpg',
+      src: 'assets/images/plates/t09-publicgoods.webp',
       en: 'Glowing village streetlamp lighting all ten cottages equally — tap pins to see Free-Rider blackout vs Shared Tax funding.',
       hi: 'सभी दस घरों को रोशनी देता साझा स्ट्रीट-लैंप — मुफ़्तखोरी से अंधकार बनाम साझा कर से प्रकाश हेतु पिन पर टैप करें।',
       spots: [
@@ -365,7 +365,7 @@ export function mount(root, ctx) {
       explain: () => { const r = M.usedBikes(0.5, false); return { en: `Buyers can only offer the average value, ₹${fmt(r.offer, 0)}k, which is below the ₹60k that good-bike owners want. They withdraw, mostly poor bikes remain, and the market shrinks. Switch on “inspection report” to see trade return.`, hi: `खरीदार केवल औसत मूल्य ₹${fmt(r.offer, 0)} हज़ार दे सकते हैं, जो अच्छी बाइक के मालिकों के ₹60 हज़ार से कम है। वे बाइक हटा लेते हैं, ज़्यादातर खराब बाइकें बचती हैं और बाज़ार सिकुड़ जाता है। “निरीक्षण रिपोर्ट” चालू करके देखें कि व्यापार वापस आ जाता है।` }; } }, { done: S.done, onDone: persist });
     draw();
     const iaPlate = createInteractivePlate(() => ({
-      src: 'assets/images/plates/t09-lemons.jpg',
+      src: 'assets/images/plates/t09-lemons.webp',
       en: 'Used-bike repair courtyard — tap the glossy uninspected bike, mechanic’s inspection loupe or reliable commuter bike.',
       hi: 'पुरानी साइकिल मरम्मत कार्यशाला — बिना जाँची चमकदार साइकिल, मिस्त्री की जाँच व टिकाऊ साइकिल पर टैप करें।',
       spots: [

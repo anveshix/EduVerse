@@ -60,7 +60,7 @@ export const vedicDatedMap = {
     const svg = indiaMapSvg({ w: 640, h: 410, stateColors: e.states, markers, paths, aria: P(`Schematic modern map showing examples for ${e.en}`, `आधुनिक आधार मानचित्र पर ${e.hi} के उदाहरण`) });
     return {
       plate: {
-        src: 'assets/images/t05.jpg',
+        src: 'assets/images/t05.webp',
         en: 'An illustration of different periods; choose a pin to change the example on the map.',
         hi: 'अलग कालों का एक चित्र; मानचित्र का उदाहरण बदलने के लिए पिन चुनें।',
         spots: [
@@ -151,7 +151,7 @@ export const sourceRoom = {
     const svg = `<svg viewBox="0 0 640 150" class="chart" role="img" aria-label="${esc(P(`Source inquiry: ${it.en}`, `स्रोत जाँच: ${it.hi}`))}" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="14" width="604" height="122" rx="10" fill="var(--card)" stroke="${col}" stroke-width="3"/><text class="txt b" x="36" y="52">${esc(P('Source inquiry', 'स्रोत जाँच'))}</text><text class="txt sm" x="36" y="88">${esc(P(S.corroborate ? 'Comparison prompt shown' : 'Single source selected', S.corroborate ? 'तुलना का प्रश्न दिखा' : 'एक स्रोत चुना'))}</text></svg>`;
     const plate = S.src === 'inscription'
       ? {
-          src: 'assets/images/plates/t05-sources.jpg',
+          src: 'assets/images/plates/t05-sources.webp',
           en: 'Carved stone relief, palm-leaf manuscript and coin bowl — tap pins to inspect different evidence classes.',
           hi: 'तराशा गया पत्थर अभिलेख, ताड़पत्र पांडुलिपि व सिक्का-पात्र — साक्ष्य वर्ग बदलने हेतु पिन पर टैप करें।',
           spots: [
@@ -162,7 +162,7 @@ export const sourceRoom = {
         }
       : S.src === 'text'
         ? {
-            src: 'assets/images/plates/t05-knowledge.jpg',
+            src: 'assets/images/plates/t05-knowledge.webp',
             en: 'Bound palm-leaf manuscript and brick vihara archive — tap pins to test royal prashasti bias vs triangulation.',
             hi: 'ताड़पत्र पांडुलिपि और विहार अध्ययन कक्ष — राजप्रशस्ति व त्रिकोणीय जाँच परखने हेतु पिन पर टैप करें।',
             spots: [
@@ -171,7 +171,7 @@ export const sourceRoom = {
             ],
           }
         : {
-            src: 'assets/images/plates/t13-artefacts.jpg',
+            src: 'assets/images/plates/t13-artefacts.webp',
             en: 'Excavated coins, pottery shards and trade beads — tap pins to switch source classes.',
             hi: 'उत्खनित सिक्के, मृद्भांड व मनके — साक्ष्य वर्ग बदलने हेतु पिन पर टैप करें।',
             spots: [
@@ -243,7 +243,7 @@ export const empireAdmin = {
     const barSvg = `<svg viewBox="0 0 640 148" class="chart" role="img" aria-label="${esc(P('Five fictional model indicators, not the seven Saptanga parts', 'पाँच काल्पनिक मॉडल सूचक, सप्तांग के सात अंग नहीं'))}" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="632" height="140" rx="10" fill="var(--card)" stroke="var(--line)"/>${bars}</svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t05-saptanga.jpg',
+        src: 'assets/images/plates/t05-saptanga.webp',
         en: 'A teaching illustration. Choose a pin to change the fictional scenario; it is not an image of a particular historical administration.',
         hi: 'एक शिक्षण चित्र। काल्पनिक मॉडल बदलने के लिए पिन चुनें; यह किसी विशेष ऐतिहासिक प्रशासन का चित्र नहीं है।',
         spots: [
@@ -342,7 +342,7 @@ export const knowledgeGallery = {
     const svg = `<svg viewBox="0 0 640 190" class="chart" role="img" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="14" width="604" height="162" rx="12" fill="${S.compareAi ? '#eff6ff' : '#fef9c3'}" stroke="${S.compareAi ? '#0b5cad' : '#ca8a04'}" stroke-width="2.5"/><text class="txt b" x="320" y="64" text-anchor="middle">${esc(P(it.en, it.hi))}</text><rect x="64" y="88" width="512" height="40" rx="8" fill="var(--card)" stroke="var(--line)"/><text class="txt sm b" x="320" y="113" text-anchor="middle">${esc(P(badge, badgeHi))}</text><text class="txt sm mut" x="320" y="156" text-anchor="middle">${esc(P('Rule Systems · Debate (Shastrartha) · Cross-Cultural Exchange', 'नियम-प्रणाली · शास्त्रार्थ · वैश्विक ज्ञान आदान-प्रदान'))}</text></svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t05-knowledge.jpg',
+        src: 'assets/images/plates/t05-knowledge.webp',
         en: 'Palm-leaf grammar/astronomy manuscript, Ayurvedic mortar & brass armillary sphere — tap pins to explore each Indian Knowledge System.',
         hi: 'ताड़पत्र पांडुलिपि, आयुर्वेदिक खरल व पीतल खगोल यंत्र — प्रत्येक ज्ञान परंपरा देखने हेतु पिन पर टैप करें।',
         spots: [
@@ -415,7 +415,7 @@ export const guildTrade = {
     const svg = indiaMapSvg({ w: 640, h: 410, paths: [{ coords, stroke: ut ? '#b45309' : sea ? '#059669' : '#7c3aed', width: 4 }], markers, aria: `${S.route} trade corridor across India` });
     return {
       plate: {
-        src: 'assets/images/plates/t05-guilds.jpg',
+        src: 'assets/images/plates/t05-guilds.webp',
         en: 'Ancient merchant guild (shreni): tap spice sacks, silver coins or guild seal to switch overland & Bay of Bengal routes.',
         hi: 'प्राचीन श्रेणी (व्यापारी संघ): उत्तरापथ, दक्षिणापथ व बंगाल की खाड़ी मार्ग देखने हेतु पिन पर टैप करें।',
         spots: [
@@ -498,7 +498,7 @@ export const aiAuditLab = {
     const svg = `<svg viewBox="0 0 640 206" class="chart" role="img" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="12" width="612" height="182" rx="12" fill="var(--card)" stroke="${sim.status === 'debunked' ? '#16a34a' : '#d97706'}" stroke-width="3"/><text class="txt b" x="32" y="42">${esc(P(c.botTitle.en, c.botTitle.hi))}</text><text class="txt sm mut" x="32" y="64">${esc(P(`Exercise clues shown: ${sim.checksDone}/3 · Relevant clues: ${sim.caught}/${sim.totalFlaws}`, `दिखाए संकेत: ${sim.checksDone}/3 · उपयोगी संकेत: ${sim.caught}/${sim.totalFlaws}`))}</text>${pill(28, P(S.checkEpigraphy ? 'Inscription clue on' : 'Inscription clue off', S.checkEpigraphy ? 'अभिलेख संकेत चालू' : 'अभिलेख संकेत बंद'), S.checkEpigraphy, 'checkEpigraphy')}${pill(228, P(S.checkChronology ? 'Chronology clue on' : 'Chronology clue off', S.checkChronology ? 'काल संकेत चालू' : 'काल संकेत बंद'), S.checkChronology, 'checkChronology')}${pill(428, P(S.checkMaterial ? 'Material clue on' : 'Material clue off', S.checkMaterial ? 'वस्तु संकेत चालू' : 'वस्तु संकेत बंद'), S.checkMaterial, 'checkMaterial')}<rect x="28" y="148" width="584" height="30" rx="8" fill="${sim.status === 'debunked' ? '#dcfce7' : sim.status === 'partial' ? '#fef3c7' : '#fee2e2'}"/><text class="txt sm b" x="320" y="168" text-anchor="middle" fill="#1e293b">${esc(P(sim.status === 'debunked' ? 'Exercise clues revealed; check actual sources' : sim.status === 'partial' ? `Partial clues (${sim.caught}/${sim.totalFlaws}) — reveal another`  : 'Unchecked Bot Claim — Do NOT copy blindly!', sim.status === 'debunked' ? 'अभ्यास संकेत दिखे; वास्तविक स्रोत जाँचें' : sim.status === 'partial' ? 'कुछ संकेत दिखे — एक और संकेत देखें' : 'अप्रमाणित एआई दावा — बिना जाँचे न मानें!'))}</text></svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t05-chola-kudavolai.jpg',
+        src: 'assets/images/plates/t05-chola-kudavolai.webp',
         en: 'An illustration inspired by an inscription and a selection pot. Pins reveal preset practice clues; they do not inspect archives.',
         hi: 'अभिलेख और चयन घड़े से प्रेरित चित्र। पिन अभ्यास के संकेत दिखाते हैं; वे अभिलेखागार नहीं जाँचते।',
         spots: [

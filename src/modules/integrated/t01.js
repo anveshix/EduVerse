@@ -58,7 +58,7 @@ export const systemMap = {
     ];
     return {
       plate: {
-        src: 'assets/images/hero.jpg',
+        src: 'assets/images/hero.webp',
         en: 'One interconnected Indian landscape: rivers & hills (Geography), heritage (History), civic assembly (Politics) and bazaar (Economics).',
         hi: 'एक जुड़ा हुआ भारतीय परिदृश्य: नदियाँ व पहाड़ (भूगोल), धरोहर (इतिहास), ग्राम-सभा (राजनीति) और बाज़ार (अर्थशास्त्र)।',
         spots: [
@@ -175,7 +175,7 @@ export const lensExplorer = {
     const svg = indiaMapSvg({ w: 640, h: 430, stateColors, selectedState: p.state, markers, aria: `India map highlighting ${p.en} through the ${S.lens} lens` });
     return {
       plate: {
-        src: 'assets/images/plates/t01-lenses.jpg',
+        src: 'assets/images/plates/t01-lenses.webp',
         en: 'Four lenses at one place: river basin (Geography), heritage stone (History), civic hall (Politics), vibrant market (Economics).',
         hi: 'एक ही स्थान पर चार दृष्टिकोण: नदी-पहाड़ (भूगोल), धरोहर (इतिहास), ग्राम सभा (राजनीति), बाज़ार (अर्थशास्त्र)।',
         spots: [
@@ -263,7 +263,7 @@ export const questionSorter = {
     });
     return {
       plate: {
-        src: 'assets/images/plates/t01-lenses.jpg',
+        src: 'assets/images/plates/t01-lenses.webp',
         en: 'Tap any pin or click a coloured discipline circle below to test how real questions span multiple Social Science lenses.',
         hi: 'किसी भी पिन या नीचे रंगीन विषय-चक्र पर क्लिक कर परखें कि वास्तविक प्रश्न कैसे कई विषयों को जोड़ते हैं।',
         spots: [

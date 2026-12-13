@@ -7,7 +7,7 @@ const roots = ['index.html', 'assets', 'src', 'data', 'vendor/d3', 'vendor/lucid
 const walk = (p) => { for (const e of fs.readdirSync(p, { withFileTypes: true })) { const f = path.join(p, e.name); if (e.isDirectory()) walk(f); else if (!/\.(md|png|jpg|jpeg|webp|pdf)$/.test(e.name) && !e.name.startsWith('LICENSE')) files.push(f.replaceAll('\\', '/')); } };
 for (const r of roots) if (fs.existsSync(r)) fs.statSync(r).isDirectory() ? walk(r) : files.push(r);
 // Keep the non-WebGL home visual available even immediately after the first online visit.
-if (fs.existsSync('assets/images/hero.jpg')) files.push('assets/images/hero.jpg');
+if (fs.existsSync('assets/images/hero.webp')) files.push('assets/images/hero.webp');
 files.sort();
 // Hash paths and contents: a same-byte-length edit must still trigger a fresh offline cache.
 const digest = crypto.createHash('sha256');

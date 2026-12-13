@@ -56,7 +56,7 @@ export const democracyMap = {
     const cls = res.verdict === 'democratic' ? 'balanced' : res.verdict === 'flawed' ? 'warn' : 'warn';
     return {
       plate: {
-        src: 'assets/images/plates/t06-pillars.jpg',
+        src: 'assets/images/plates/t06-pillars.webp',
         en: 'Constitutional democracy in action — tap polling queue, court scales of justice or free press desk to stress-test all 4 pillars.',
         hi: 'संवैधानिक लोकतंत्र के स्तंभ — मतदान कतार, न्याय तराजू व स्वतंत्र प्रेस मेज़ पर टैप कर चारों मानदंड परखें।',
         spots: [
@@ -133,7 +133,7 @@ export const earlyTraditions = {
       + `<text class="txt sm mut" x="30" y="54">${esc(tr.place)} · ${esc(tr.src)}</text>${g}</svg>`;
     return {
       plate: {
-        src: 'assets/images/plates/t06-democracy.jpg',
+        src: 'assets/images/plates/t06-democracy.webp',
         en: S.trad === 'uttara'
           ? 'Chola stone mandapa inscriptions and Uttaramerur Kudavolai ballot pot — tap pins to inspect Vedic, Vajji and Chola rules.'
           : 'Early Indian deliberative stone mandapa — tap pins to compare Sabha-Samiti, Vajji Sangha and Uttaramerur.',
@@ -207,7 +207,7 @@ export const countryCompare = {
     });
     return {
       plate: {
-        src: 'assets/images/t06.jpg',
+        src: 'assets/images/t06.webp',
         en: 'Global constitutional systems: tap pins to compare India, USA, France and Canada on the world map.',
         hi: 'विश्व की संवैधानिक प्रणालियाँ: भारत, अमेरिका, फ़्रांस व कनाडा की तुलना हेतु पिन पर टैप करें।',
         spots: [
@@ -288,7 +288,7 @@ export const institutions = {
       : (lp.passes ? { en: 'In this toy one-chamber model a majority supports the executive; real lawmaking also depends on other procedures and institutions.', hi: 'इस एक-सदन मॉडल में बहुमत कार्यपालिका का समर्थन करता है; वास्तविक कानून प्रक्रिया अन्य नियमों और संस्थाओं पर भी निर्भर है।' } : { en: 'The legislature is controlled by others (divided government): laws may stall (gridlock), but the president stays in office.', hi: 'विधायिका पर अन्य का नियंत्रण है (विभाजित सरकार): कानून अटक सकते हैं (गतिरोध), पर राष्ट्रपति पद पर बना रहता है।', cls: 'warn' }));
     return {
       plate: {
-        src: 'assets/images/plates/t06-parliament.jpg',
+        src: 'assets/images/plates/t06-parliament.webp',
         en: 'India’s circular sandstone Parliament colonnade — tap pins to contrast parliamentary confidence vs presidential fixed terms.',
         hi: 'भारत का संसद भवन मंडप — संसदीय विश्वासमत बनाम अध्यक्षीय निश्चित कार्यकाल की तुलना हेतु पिन पर टैप करें।',
         spots: [

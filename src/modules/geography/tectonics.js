@@ -87,7 +87,7 @@ export function mount(root, ctx = {}) {
     }
     loadGeo().then((g) => { if (destroyed) return; plates = g.plates; draw(); showSelection(); }).catch(() => { if (!destroyed) box.innerHTML = `<p class="note" data-k="pm.err">${esc(t('pm.err'))}</p>`; });
     const mapPlate = createInteractivePlate(() => ({
-      src: 'assets/images/plates/t02-hazards.jpg',
+      src: 'assets/images/plates/t02-hazards.webp',
       en: 'An illustrated mountain scene, not a plate map. Use these pins to select plates on the map below.',
       hi: 'पर्वतीय दृश्य का चित्र, प्लेट मानचित्र नहीं। नीचे के मानचित्र पर प्लेट चुनने के लिए ये बिंदु उपयोग करें।',
       spots: [
@@ -180,7 +180,7 @@ export function mount(root, ctx = {}) {
     const ta = h('textarea', { class: 'reflect', rows: 3, 'data-k-aria': 'hz.aria', 'aria-label': t('hz.aria') }); ta.value = prog.hazard || '';
     ta.addEventListener('input', () => { prog.hazard = ta.value; store.saveProgress(); });
     const bxPlate = createInteractivePlate(() => ({
-      src: 'assets/images/plates/t02-boundaries.jpg',
+      src: 'assets/images/plates/t02-boundaries.webp',
       en: 'Tectonic landscapes: tap Himalayan fold peaks, deep ocean subduction trench or seafloor spreading rift.',
       hi: 'विवर्तनिक भू-दृश्य: हिमालयी वलित पर्वत, महासागरीय गर्त या अपसारी दरार पर टैप कर सीमा मॉडल बदलें।',
       spots: [
@@ -218,7 +218,7 @@ export function mount(root, ctx = {}) {
       return 0;
     }
     const intPlate = createInteractivePlate(() => ({
-      src: 'assets/images/plates/t02-interior.jpg',
+      src: 'assets/images/plates/t02-interior.webp',
       en: '3D layered cutaway: tap any depth pin on the globe to jump the seismic probe inside Earth.',
       hi: 'पृथ्वी की अनुप्रस्थ काट: किसी भी गहराई बिंदु पर टैप कर सीस्मिक प्रोब को सीधे उस परत में भेजें।',
       spots: [

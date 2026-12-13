@@ -33,7 +33,7 @@ function viewGradation(S) {
   ];
   return {
     plate: {
-      src: 'assets/images/plates/t02-landforms.jpg',
+      src: 'assets/images/plates/t02-landforms.webp',
       en: 'An illustrated mountain and river scene, not a map: tap a pin to compare surface processes with places in India.',
       hi: 'पर्वत और नदी का एक चित्र, मानचित्र नहीं: भारत के स्थानों की प्रक्रियाओं से तुलना करने के लिए बिंदु चुनें।',
       spots: [
@@ -139,7 +139,7 @@ export const landformGallery = {
     }
     return {
       plate: {
-        src: 'assets/images/plates/t02-landforms.jpg',
+        src: 'assets/images/plates/t02-landforms.webp',
         en: 'An illustrated mountain and river scene, not a map. The pins let you compare processes, including wind and waves elsewhere.',
         hi: 'पर्वत और नदी का एक चित्र, मानचित्र नहीं। बिंदुओं से अन्य जगहों की पवन और तरंग सहित प्रक्रियाओं की तुलना करें।',
         spots: [
@@ -235,7 +235,7 @@ export const hazardLab = {
     if (S.glof) g += `<text class="txt sm" x="480" y="146" text-anchor="middle">${esc(P('GLOF: separate hazard', 'GLOF: अलग खतरा'))}</text>`;
     return {
       plate: {
-        src: 'assets/images/plates/t02-hazards.jpg',
+        src: 'assets/images/plates/t02-hazards.webp',
         en: 'Illustrated mountain scene, not a map: use the pins to explore the slope model and a separate glacial-lake hazard.',
         hi: 'पर्वतीय दृश्य का चित्र, मानचित्र नहीं: बिंदुओं से ढलान मॉडल और हिमनद झील का अलग खतरा देखें।',
         spots: [
