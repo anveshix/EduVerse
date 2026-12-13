@@ -117,8 +117,9 @@ export const TEACHER = {
   T15: {
     flow: [
       b('Business Plan & Unit Economics (15 min): test problem validation and find break-even units on the chart.', 'व्यवसाय योजना व इकाई अर्थशास्त्र (15 मिनट): प्रोटोटाइप जांच और सम-विच्छेद बिंदु निकालें।'),
-      b('India Hubs, Creative Destruction & P&L (15 min): explore MSME clusters, worker reskilling curves, and shop profit/loss.', 'स्टार्टअप केंद्र, नवाचार व लाभ-हानि (15 मिनट): MSME क्लस्टर व बही-खाता देखें।'),
+      b('India Hubs, Creative Destruction, P&L and Balance Sheet (15 min): explore example clusters and the fictional Patna story, worker reskilling curves, then compare a shop’s profit-and-loss with its balance sheet.', 'स्टार्टअप केंद्र, नवाचार व लाभ-हानि (15 मिनट): MSME क्लस्टर व बही-खाता देखें।'),
     ],
+    misconceptions: [b('Profit and loss covers a period; a balance sheet is a snapshot on one day. Equity is what remains of assets after debts and can be negative. Break-even is not profit, a high readiness score is not a prediction, and creative-destruction curves are invented. Hub markers are examples, not rankings.', 'लाभ-हानि एक अवधि का होता है; तुलन-पत्र एक दिन की तस्वीर है। स्वामी-पूँजी ऋण के बाद बची संपत्ति है और ऋणात्मक हो सकती है। सम-विच्छेद लाभ नहीं है, उच्च तैयारी-अंक भविष्यवाणी नहीं है, और सृजनात्मक विनाश के वक्र कल्पित हैं। केंद्रों के चिह्न उदाहरण हैं, रैंकिंग नहीं।')],
   },
   T16: {
     flow: [
@@ -143,6 +144,6 @@ export const LIMITS = {
   T12: b('3D hill fort is a generic architectural composite with invented index weights, not a real fort or a siege predictor; regional polity boundaries varied considerably across 1000–1700 CE, and the L1 perspectives are imagined.', '3D पहाड़ी दुर्ग एक सामान्य स्थापत्य समग्र है जिसके सूचक-भार कल्पित हैं; यह वास्तविक दुर्ग या घेराबंदी-पूर्वानुमान नहीं है। 1000–1700 ई. में क्षेत्रीय सीमाएँ बदलती रहीं, और L1 के दृष्टिकोण काल्पनिक हैं।'),
   T13: b('Routes are schematic straight lines, dates are approximate spans, travel speeds are assumptions (30, 40 and 120 km/day) and artefact cards simplify debated finds; verify exact dates against textbook chronologies.', 'मार्ग योजनात्मक सीधी रेखाएँ हैं, तिथियाँ अनुमानित अवधियाँ हैं, यात्रा-गति अनुमान हैं (30, 40 व 120 किमी/दिन) और पुरावशेष कार्ड विवादित खोजों का सरलीकरण करते हैं; सटीक तिथियों के लिए पाठ्यपुस्तक देखें।'),
   T14: b('Sliders, percentages and grievance day-limits are invented teaching models, not data or legal timelines; the Arthashastra and Shukraniti describe rulers’ duties, not democracy; timeline entries are selected examples.', 'संवैधानिक जवाबदेही दर्शाने वाले अवधारणात्मक शासन सूचक और काल्पनिक शिकायत प्रक्रिया।'),
-  T15: b('Fictional small-business prices, simplified Schumpeterian transition curves, and illustrative startup hubs.', 'काल्पनिक व्यवसाय मूल्य, सरल नवाचार वक्र और प्रतिनिधि भारतीय स्टार्टअप केंद्र।'),
+  T15: b('Fictional prices, invented readiness scores and transition curves (not forecasts), six example hubs (not a ranking) and a simplified balance sheet; the source outcome “key components of a balance” is incomplete and is read here as a balance sheet pending teacher confirmation.', 'काल्पनिक व्यवसाय मूल्य, सरल नवाचार वक्र और प्रतिनिधि भारतीय स्टार्टअप केंद्र।'),
   T16: b('Hypothetical interest/inflation examples and strictly unitless tax-slab illustrations — never live statutory tax rates or financial advice.', 'काल्पनिक ब्याज/मुद्रास्फीति उदाहरण और इकाई-रहित कर-स्तर चित्रण — ये वास्तविक वैधानिक कर दरें या वित्तीय सलाह नहीं हैं।'),
 };

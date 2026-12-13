@@ -56,7 +56,7 @@
 | Step 12 — T12 Resistance | Multiple perspectives (ruler, farmer, trader, woman) | History with many voices | Done |
 | Step 13 — T13 India & World-I | Silk Road + maritime map lab, Patliputra trade | India connected to world | Done |
 | Step 14 — T14 Authority | School rules → Constitution, grievance timeline | Why rules are fair (or not) | Done |
-| Step 15 — T15 Startups | Local entrepreneur stories, balance-sheet builder (fix D9) | Idea → business |
+| Step 15 — T15 Startups | Local entrepreneur stories, balance-sheet builder (fix D9) | Idea → business | Done |
 | Step 16 — T16 Finance | UPI safety, savings, insurance, digital fraud shield | Money you can trust |
 | Step 17 — Polish | WebP images, PWA manifest, worksheet print, badges/levels, Hindi teacher review workflow | Installable, printable, shandaar |
 
@@ -327,6 +327,16 @@
 
 ### Verification
 - `npm run catalog && npm run sw && npm run verify`: 99/99 tests (new `tests/t14-step14.test.mjs`). T14 a11y, desktop and 360 px smoke: no errors or overflow. Hindi is draft pending subject-teacher review.
+## Step 15 — T15: From Ideas to Startups
+
+### Work completed
+- **Balance-sheet builder (L5, addresses D9):** the P&L lab now has a Statement switch. The balance sheet (cash, stock, machines vs loan and owner's equity) always balances because equity is assets − liabilities, flags negative equity, and contrasts a one-day snapshot with a period statement. New prediction `p2` (repaying a loan from cash leaves equity unchanged) and exit `e2`. The note states that the source outcome "key components of a balance" is incomplete and is read as a balance sheet pending teacher confirmation. Pure function `balanceSheet()` in `engines/domain/startup.js` ignores NaN/negative/Infinity input.
+- **Local story (L3):** a clearly fictional Patna makhana-maker case ties price (L2), machine and loan (L5) together and invites a real interview.
+- **Honesty fixes:** hub markers no longer say "Jaipur" or "Morbi" at Patna/Surat coordinates; hubs are labelled examples, not a ranking; the L1 readiness score and L4 creative-destruction curves are labelled invented, not predictions or forecasts; Schumpeter line and CBQ A/R on MSME employment qualified.
+- **Teacher/CBQ:** misconceptions added and flow updated.
+
+### Verification
+- `npm run catalog && npm run sw && npm run verify`: 103/103 tests (new `tests/t15-step15.test.mjs`). T15 a11y, desktop and 360 px smoke: no errors or overflow. Hindi is draft pending subject-teacher review.
 
 ---
 

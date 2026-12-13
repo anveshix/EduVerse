@@ -3509,11 +3509,51 @@
    "implementation": "src/modules/economics/t15-specs.js",
    "kit": "src/components/lab-kit.js",
    "objective": {
-    "en": "Read a simple profit-and-loss statement: income minus every cost gives profit or loss, and the order of subtraction shows where money goes.",
-    "hi": "सरल लाभ-हानि विवरण पढ़ें: आय में से हर लागत घटाने पर लाभ या हानि मिलती है, और घटाने का क्रम दिखाता है कि पैसा कहाँ जाता है।"
+    "en": "Read a simple profit-and-loss statement (income minus every cost) and a simple balance sheet (assets = liabilities + owner’s equity), and tell them apart.",
+    "hi": "सरल लाभ-हानि विवरण (आय − सभी लागतें) और सरल तुलन-पत्र (संपत्तियाँ = देनदारियाँ + स्वामी-पूँजी) पढ़ें और दोनों में अंतर बताएँ।"
    },
    "provenance": "fictional",
    "controls": [
+    {
+     "id": "statement",
+     "type": "chips",
+     "label": {
+      "en": "Statement",
+      "hi": "विवरण"
+     }
+    },
+    {
+     "id": "cash",
+     "type": "slider",
+     "label": {
+      "en": "Balance sheet: cash in hand and bank (₹)",
+      "hi": "तुलन-पत्र: हाथ व बैंक में नकद (₹)"
+     }
+    },
+    {
+     "id": "stock",
+     "type": "slider",
+     "label": {
+      "en": "Balance sheet: cloth stock (₹)",
+      "hi": "तुलन-पत्र: कपड़े का स्टॉक (₹)"
+     }
+    },
+    {
+     "id": "machines",
+     "type": "slider",
+     "label": {
+      "en": "Balance sheet: sewing machines (₹)",
+      "hi": "तुलन-पत्र: सिलाई मशीनें (₹)"
+     }
+    },
+    {
+     "id": "loan",
+     "type": "slider",
+     "label": {
+      "en": "Balance sheet: bank loan owed (₹)",
+      "hi": "तुलन-पत्र: बैंक का बकाया ऋण (₹)"
+     }
+    },
     {
      "id": "jobs",
      "type": "slider",
@@ -3556,8 +3596,8 @@
     }
    ],
    "guidedDiscoveryPrompts": 2,
-   "predictions": 1,
-   "exitQuestions": 1,
+   "predictions": 2,
+   "exitQuestions": 2,
    "hasReflection": true,
    "hasReset": true,
    "bilingual": true,

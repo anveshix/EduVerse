@@ -494,9 +494,9 @@ export const THEME_NEP = {
     ar: {
       id: 'cbq-t15-ar',
       assertion: b('Supporting MSMEs and unorganised-sector artisans with low-cost credit and digital payments strengthens inclusive economic growth.', 'सस्ते ऋण और डिजिटल भुगतान से MSME तथा असंगठित क्षेत्र के कारीगरों को सहारा देने से समावेशी विकास मज़बूत होता है।'),
-      reason: b('MSMEs and small enterprises employ far more workers per rupee of capital than mega automated factories.', 'बड़े स्वचालित कारखानों की तुलना में MSME और छोटे उद्यम प्रति रुपया निवेश पर कहीं अधिक रोज़गार पैदा करते हैं।'),
+      reason: b('Small enterprises are often more labour-intensive, so they can employ more workers per rupee of capital than highly automated factories, though this varies by sector.', 'छोटे उद्यम प्रायः अधिक श्रम-गहन होते हैं, इसलिए अत्यधिक स्वचालित कारखानों की तुलना में प्रति रुपया पूँजी अधिक लोगों को रोज़गार दे सकते हैं, यद्यपि यह क्षेत्र पर निर्भर है।'),
       correct: 'A',
-      explain: b('Both A and R are true and R explains A — core link between Class IX T15 and Class X Sectors of the Economy.', 'A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है — यह कक्षा IX व X अर्थशास्त्र की मुख्य कड़ी है।'),
+      explain: b('Both A and R are true and R helps explain A. Credit and payments are not enough alone: markets, skills and fair wages matter too. A thematic link to Class X Sectors of the Economy.', 'A और R दोनों सत्य हैं तथा R, A को समझाने में सहायक है। केवल ऋण व भुगतान पर्याप्त नहीं: बाज़ार, कौशल व उचित मज़दूरी भी मायने रखते हैं। कक्षा X के अर्थव्यवस्था के क्षेत्रक से विषयगत जुड़ाव।'),
     },
     caseQ: {
       id: 'cbq-t15-case',

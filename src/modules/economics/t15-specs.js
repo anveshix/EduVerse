@@ -57,17 +57,44 @@ export const unit = {
 // ------------------------------------------------------------------ T15.L5 profit and loss statement
 export const pnl = {
   id: 'T15.L5',
-  objective: b('Read a simple profit-and-loss statement: income minus every cost gives profit or loss, and the order of subtraction shows where money goes.', 'सरल लाभ-हानि विवरण पढ़ें: आय में से हर लागत घटाने पर लाभ या हानि मिलती है, और घटाने का क्रम दिखाता है कि पैसा कहाँ जाता है।'),
-  note: { kind: 'fictional', en: 'A fictional tailoring shop for one month; amounts are invented.', hi: 'एक महीने की काल्पनिक सिलाई की दुकान; राशियाँ गढ़ी गई हैं।' },
-  init: () => ({ jobs: 60, rate: 400, cloth: 8000, wages: 9000, rent: 4000 }),
+  objective: b('Read a simple profit-and-loss statement (income minus every cost) and a simple balance sheet (assets = liabilities + owner’s equity), and tell them apart.', 'सरल लाभ-हानि विवरण (आय − सभी लागतें) और सरल तुलन-पत्र (संपत्तियाँ = देनदारियाँ + स्वामी-पूँजी) पढ़ें और दोनों में अंतर बताएँ।'),
+  note: { kind: 'fictional', en: 'A fictional tailoring shop; amounts are invented. The curriculum outcome “key components of a balance” is incomplete in the source; this lab reads it as a balance sheet, so ask your teacher to confirm. Real accounts have more items (depreciation, tax, other liabilities).', hi: 'एक काल्पनिक सिलाई की दुकान; राशियाँ गढ़ी गई हैं। पाठ्यक्रम का परिणाम “key components of a balance” स्रोत में अधूरा है; यह प्रयोगशाला इसे तुलन-पत्र मानती है, अतः शिक्षक से पुष्टि करें। वास्तविक लेखों में और मद होते हैं (मूल्यह्रास, कर, अन्य देनदारियाँ)।' },
+  init: () => ({ statement: 'pnl', jobs: 60, rate: 400, cloth: 8000, wages: 9000, rent: 4000, cash: 6000, stock: 4000, machines: 15000, loan: 10000 }),
+  prepareState(S) { if (S.statement !== 'bs') S.statement = 'pnl'; },
   controls: [
+    { id: 'statement', type: 'chips', label: b('Statement', 'विवरण'), options: [opt('pnl', 'Profit & loss (a month)', 'लाभ-हानि (एक माह)'), opt('bs', 'Balance sheet (one day)', 'तुलन-पत्र (एक दिन)')] },
+    { id: 'cash', type: 'slider', label: b('Balance sheet: cash in hand and bank (₹)', 'तुलन-पत्र: हाथ व बैंक में नकद (₹)'), min: 0, max: 20000, step: 500, fmt: rs },
+    { id: 'stock', type: 'slider', label: b('Balance sheet: cloth stock (₹)', 'तुलन-पत्र: कपड़े का स्टॉक (₹)'), min: 0, max: 20000, step: 500, fmt: rs },
+    { id: 'machines', type: 'slider', label: b('Balance sheet: sewing machines (₹)', 'तुलन-पत्र: सिलाई मशीनें (₹)'), min: 0, max: 40000, step: 1000, fmt: rs },
+    { id: 'loan', type: 'slider', label: b('Balance sheet: bank loan owed (₹)', 'तुलन-पत्र: बैंक का बकाया ऋण (₹)'), min: 0, max: 40000, step: 1000, fmt: rs },
     { id: 'jobs', type: 'slider', label: b('Garments stitched', 'सिले गए कपड़े'), min: 0, max: 120, step: 5 },
     { id: 'rate', type: 'slider', label: b('Charge per garment (₹)', 'प्रति कपड़ा शुल्क (₹)'), min: 100, max: 800, step: 25, fmt: rs },
     { id: 'cloth', type: 'slider', label: b('Cloth and thread (₹)', 'कपड़ा और धागा (₹)'), min: 0, max: 20000, step: 500, fmt: rs },
     { id: 'wages', type: 'slider', label: b('Helper wages (₹)', 'सहायक की मज़दूरी (₹)'), min: 0, max: 20000, step: 500, fmt: rs },
     { id: 'rent', type: 'slider', label: b('Shop rent and electricity (₹)', 'दुकान किराया और बिजली (₹)'), min: 0, max: 10000, step: 500, fmt: rs },
   ],
-  view(S) {
+  view(S) { return S.statement === 'bs' ? pnl.bsView(S) : pnl.pnlView(S); },
+  bsView(S) {
+    const B = S_.balanceSheet(S), scale = Math.max(B.assets, B.liabilities, 1), X = (v) => 210 + (v / scale) * 360;
+    const row = (lab, v, y, cls) => `<text class="txt sm" x="8" y="${y + 17}">${esc(lab)}</text><rect class="${cls}" x="210" y="${y}" width="${Math.max(X(v) - 210, 1).toFixed(1)}" height="24"/><text class="txt sm b" x="${(X(v) + 6).toFixed(1)}" y="${y + 17}">${rs(v)}</text>`;
+    let g = `<text class="txt b" x="8" y="14">${esc(P('What the shop owns (assets)', 'दुकान के पास क्या है (संपत्तियाँ)'))}</text>`;
+    g += row(P('Cash', 'नकद'), S.cash, 22, 'bar-s') + row(P('Cloth stock', 'कपड़े का स्टॉक'), S.stock, 52, 'bar-s') + row(P('Machines', 'मशीनें'), S.machines, 82, 'bar-s') + row(P('TOTAL ASSETS', 'कुल संपत्तियाँ'), B.assets, 112, 'bar-s');
+    g += `<text class="txt b" x="8" y="158">${esc(P('Who has a claim on it (liabilities + equity)', 'उस पर किसका दावा (देनदारी + स्वामी-पूँजी)'))}</text>`;
+    g += row(P('Loan owed', 'ऋण बकाया'), B.liabilities, 166, 'bar-w') + row(P('Owner’s equity', 'स्वामी की पूँजी'), Math.max(B.equity, 0), 196, B.underwater ? 'bar-bad' : 'bar-s') + row(P('LIABILITIES + EQUITY', 'देनदारी + स्वामी-पूँजी'), Math.max(B.liabilities + Math.max(B.equity, 0), 0), 226, 'bar-w');
+    return {
+      plate: { src: 'assets/images/plates/t15-ecosystem.jpg', en: 'Small tailoring workshop — tap pins to see how a loan, cash and machines change the balance sheet.', hi: 'लघु सिलाई कार्यशाला — ऋण, नकद व मशीनों से तुलन-पत्र कैसे बदलता है, पिन पर टैप करके देखें।',
+        spots: [
+          { x: 24, y: 60, en: 'Balanced starting point', hi: 'संतुलित आरंभ', detail: b('Assets ₹25,000 = loan ₹10,000 + owner’s equity ₹15,000.', 'संपत्तियाँ ₹25,000 = ऋण ₹10,000 + स्वामी-पूँजी ₹15,000।'), set: { statement: 'bs', cash: 6000, stock: 4000, machines: 15000, loan: 10000 } },
+          { x: 52, y: 52, en: 'Borrow more, buy a machine', hi: 'अधिक ऋण, एक मशीन', detail: b('Assets and liabilities both rise; equity is unchanged.', 'संपत्तियाँ व देनदारियाँ दोनों बढ़ती हैं; स्वामी-पूँजी वही रहती है।'), set: { statement: 'bs', cash: 6000, stock: 4000, machines: 25000, loan: 20000 } },
+          { x: 82, y: 62, en: 'Owing more than owned', hi: 'संपत्ति से अधिक देनदारी', detail: b('When the loan exceeds assets, equity is negative: the shop owes more than it owns.', 'ऋण संपत्तियों से अधिक हो तो स्वामी-पूँजी ऋणात्मक है: दुकान के पास से अधिक देनदारी है।'), set: { statement: 'bs', cash: 2000, stock: 2000, machines: 10000, loan: 20000 } },
+        ] },
+      svg: `<svg viewBox="0 0 640 266" class="chart" role="img" xmlns="http://www.w3.org/2000/svg">${g}</svg>`, aria: `Assets ${B.assets}, liabilities ${B.liabilities}, owner's equity ${B.equity}.`,
+      lines: [
+        { en: `Assets ${rs(B.assets)} = liabilities ${rs(B.liabilities)} + owner’s equity ${rs(B.equity)}. The two sides always balance because equity is what is left of the assets after the debts.`, hi: `संपत्तियाँ ${rs(B.assets)} = देनदारियाँ ${rs(B.liabilities)} + स्वामी-पूँजी ${rs(B.equity)}। दोनों पक्ष सदा बराबर रहते हैं क्योंकि स्वामी-पूँजी ऋण चुकाने के बाद बची संपत्ति है।`, cls: B.underwater ? 'warn' : 'balanced' },
+        { en: B.underwater ? 'Liabilities are larger than assets, so equity is negative. The shop owes more than it owns.' : 'A balance sheet is a snapshot on one day. The profit-and-loss statement covers a period of time, so the two answer different questions.', hi: B.underwater ? 'देनदारियाँ संपत्तियों से अधिक हैं, इसलिए स्वामी-पूँजी ऋणात्मक है। दुकान के पास से अधिक उसकी देनदारी है।' : 'तुलन-पत्र एक दिन की तस्वीर है। लाभ-हानि विवरण एक अवधि को दर्शाता है, इसलिए दोनों अलग प्रश्नों के उत्तर देते हैं।', cls: 'note' },
+      ] };
+  },
+  pnlView(S) {
     const income = S.jobs * S.rate, costs = [[P('Cloth & thread', 'कपड़ा और धागा'), S.cloth], [P('Wages', 'मज़दूरी'), S.wages], [P('Rent & power', 'किराया और बिजली')]];
     const rows = [[P('Income (sales)', 'आय (बिक्री)'), income, 'bar-s'], [P('Cloth & thread', 'कपड़ा और धागा'), -S.cloth, 'bar-w'], [P('Wages', 'मज़दूरी'), -S.wages, 'bar-w'], [P('Rent & power', 'किराया और बिजली'), -S.rent, 'bar-w']];
     const profit = income - S.cloth - S.wages - S.rent, scale = Math.max(income, S.cloth + S.wages + S.rent, 1); let y = 14, run = 0, g = '';
@@ -80,9 +107,9 @@ export const pnl = {
         en: 'Small tailoring workshop waterfall — tap pins to simulate festival stitching orders, balanced months or overhead loss.',
         hi: 'लघु सिलाई कार्यशाला — त्योहारी ऑर्डर, सामान्य माह व धीमे माह की लाभ-हानि परखने हेतु पिन पर टैप करें।',
         spots: [
-          { x: 48, y: 64, en: 'Festival Rush (90 Garments)', hi: 'त्योहारी भीड़ (90 कपड़े)', detail: b('High garment orders lift total income far above cloth, wages & shop rent.', 'अधिक ऑर्डर से आय कपड़ा, मज़दूरी व किराए से कहीं ऊपर निकल जाती है।'), set: { jobs: 90, rate: 400, rent: 4000 } },
-          { x: 20, y: 68, en: 'Balanced Normal Month (60 Garments)', hi: 'सामान्य संतुलित माह (60 कपड़े)', detail: b('Modest profit covers owner’s household margin after paying helpers.', 'सहायक की मज़दूरी व किराए के बाद मालिक के लिए ₹3,000 शुद्ध लाभ।'), set: { jobs: 60, rate: 400, cloth: 8000, wages: 9000, rent: 4000 } },
-          { x: 88, y: 56, en: 'Slow Month Loss (30 Garments)', hi: 'मंदा माह हानि (30 कपड़े)', detail: b('Rent and wages keep running even when orders fall, creating a monthly loss.', 'ऑर्डर घटने पर भी किराया व मज़दूरी चलती रहती है, जिससे हानि होती है।'), set: { jobs: 30, rate: 400, cloth: 5000, wages: 9000, rent: 6000 } },
+          { x: 48, y: 64, en: 'Festival Rush (90 Garments)', hi: 'त्योहारी भीड़ (90 कपड़े)', detail: b('High garment orders lift total income far above cloth, wages & shop rent.', 'अधिक ऑर्डर से आय कपड़ा, मज़दूरी व किराए से कहीं ऊपर निकल जाती है।'), set: { statement: 'pnl', jobs: 90, rate: 400, rent: 4000 } },
+          { x: 20, y: 68, en: 'Balanced Normal Month (60 Garments)', hi: 'सामान्य संतुलित माह (60 कपड़े)', detail: b('Modest profit covers owner’s household margin after paying helpers.', 'सहायक की मज़दूरी व किराए के बाद मालिक के लिए ₹3,000 शुद्ध लाभ।'), set: { statement: 'pnl', jobs: 60, rate: 400, cloth: 8000, wages: 9000, rent: 4000 } },
+          { x: 88, y: 56, en: 'Slow Month Loss (30 Garments)', hi: 'मंदा माह हानि (30 कपड़े)', detail: b('Rent and wages keep running even when orders fall, creating a monthly loss.', 'ऑर्डर घटने पर भी किराया व मज़दूरी चलती रहती है, जिससे हानि होती है।'), set: { statement: 'pnl', jobs: 30, rate: 400, cloth: 5000, wages: 9000, rent: 6000 } },
         ],
       },
       svg: `<svg viewBox="0 0 640 ${y + 44}" class="chart" role="img" xmlns="http://www.w3.org/2000/svg">${g}</svg>`, aria: `Income ${income}, profit ${profit}.`, lines: [
@@ -91,10 +118,16 @@ export const pnl = {
   },
   discover: [b('Find the smallest number of garments that gives zero profit.', 'सबसे कम कपड़ों की वह संख्या खोजें जिस पर लाभ शून्य हो।'), b('Which cost could the owner cut most easily? Which could she not?', 'मालिक कौन-सी लागत सबसे आसानी से घटा सकती है? कौन-सी नहीं?')],
   predictions: [{ id: 'p1', stem: b('Income is ₹24,000 and total costs are ₹21,000. The shop makes…', 'आय ₹24,000 और कुल लागत ₹21,000 है। दुकान…'), options: [opt('profit', 'A profit of ₹3,000', '₹3,000 का लाभ कमाती है'), opt('loss', 'A loss of ₹3,000', '₹3,000 की हानि उठाती है')],
-    run: (S) => { S.jobs = 60; S.rate = 400; S.cloth = 8000; S.wages = 9000; S.rent = 4000; return S.jobs * S.rate - S.cloth - S.wages - S.rent > 0 ? 'profit' : 'loss'; }, explain: () => ({ en: '₹24,000 − ₹21,000 = ₹3,000 profit: income is larger than all costs together.', hi: '₹24,000 − ₹21,000 = ₹3,000 लाभ: आय सभी लागतों के योग से अधिक है।' }) }],
+    run: (S) => { S.jobs = 60; S.rate = 400; S.cloth = 8000; S.wages = 9000; S.rent = 4000; return S.jobs * S.rate - S.cloth - S.wages - S.rent > 0 ? 'profit' : 'loss'; }, explain: () => ({ en: '₹24,000 − ₹21,000 = ₹3,000 profit: income is larger than all costs together.', hi: '₹24,000 − ₹21,000 = ₹3,000 लाभ: आय सभी लागतों के योग से अधिक है।' }) },
+    { id: 'p2', stem: b('The shop uses ₹5,000 of its cash to repay ₹5,000 of its loan. What happens to the owner’s equity?', 'दुकान अपने ₹5,000 नकद से ₹5,000 का ऋण चुकाती है। स्वामी-पूँजी का क्या होता है?'), options: [opt('same', 'It stays the same', 'वही रहती है'), opt('up', 'It rises by ₹5,000', '₹5,000 बढ़ती है'), opt('down', 'It falls by ₹5,000', '₹5,000 घटती है')],
+      run: (S) => { S.statement = 'bs'; const a = S_.balanceSheet(S).equity; S.cash = Math.max(0, S.cash - 5000); S.loan = Math.max(0, S.loan - 5000); const c = S_.balanceSheet(S).equity; return c === a ? 'same' : c > a ? 'up' : 'down'; },
+      explain: () => ({ en: 'Assets fall by ₹5,000 (less cash) and liabilities fall by ₹5,000 (less loan), so equity, the difference, is unchanged.', hi: 'संपत्तियाँ ₹5,000 घटती हैं (कम नकद) और देनदारियाँ ₹5,000 घटती हैं (कम ऋण), इसलिए अंतर यानी स्वामी-पूँजी वही रहती है।' }) }],
   exit: [{ id: 'e1', stem: b('Profit is…', 'लाभ है…'), correct: 'a', options: [
     { id: 'a', ...b('Income minus all the costs of running the business.', 'आय में से व्यवसाय चलाने की सभी लागतें घटाने पर जो बचे।') }, { id: 'b', ...b('The same as income.', 'आय के समान।'), why: b('Income is the money coming in; profit is what is left after costs.', 'आय आने वाला पैसा है; लाभ लागत के बाद बचा पैसा है।') }],
-    explain: b('Profit = income − costs.', 'लाभ = आय − लागत।'), hint: b('Follow the bars from left to right.', 'पट्टियों को बाएँ से दाएँ देखें।') }],
+    explain: b('Profit = income − costs.', 'लाभ = आय − लागत।'), hint: b('Follow the bars from left to right.', 'पट्टियों को बाएँ से दाएँ देखें।') },
+    { id: 'e2', stem: b('A shop has assets of ₹25,000 and owes a bank loan of ₹10,000. What is the owner’s equity?', 'एक दुकान की संपत्तियाँ ₹25,000 हैं और बैंक का ऋण ₹10,000 बकाया है। स्वामी-पूँजी कितनी है?'), correct: 'a', options: [
+      { id: 'a', ...b('₹15,000 (assets minus liabilities)', '₹15,000 (संपत्तियाँ − देनदारियाँ)') }, { id: 'b', ...b('₹35,000 (assets plus liabilities)', '₹35,000 (संपत्तियाँ + देनदारियाँ)'), why: b('Liabilities are claims on the assets, so they are subtracted to find what belongs to the owner.', 'देनदारियाँ संपत्तियों पर दावे हैं, इसलिए स्वामी का हिस्सा जानने के लिए उन्हें घटाया जाता है।') }],
+      explain: b('Assets = liabilities + equity, so equity = assets − liabilities.', 'संपत्तियाँ = देनदारियाँ + स्वामी-पूँजी, अतः स्वामी-पूँजी = संपत्तियाँ − देनदारियाँ।'), hint: b('Switch the statement to Balance sheet and read the last two bars.', 'विवरण को तुलन-पत्र पर बदलें और अंतिम दो पट्टियाँ पढ़ें।') }],
   reflect: b('Pick a small business in your neighbourhood and list its likely income and costs.', 'अपने मोहल्ले का कोई छोटा व्यवसाय चुनें और उसकी संभावित आय और लागतें लिखें।'),
 };
 
@@ -102,7 +135,7 @@ export const pnl = {
 export const planBuilder = {
   id: 'T15.L1',
   objective: b('Walk through the stages of turning an everyday problem into a viable enterprise using a business plan.', 'दैनिक जीवन की समस्या से व्यवसाय-योजना (बिज़नेस प्लान) के चरणों द्वारा एक सक्षम उद्यम बनाने की प्रक्रिया समझें।'),
-  note: { kind: 'fictional', en: 'Illustrative venture-readiness checklist scoring idea clarity, customer proof, unit margins, and working capital.', hi: 'समस्या स्पष्टता, ग्राहक प्रमाण, इकाई मार्जिन और कार्यशील पूंजी की जांच करने वाला काल्पनिक उद्यम मॉडल।' },
+  note: { kind: 'fictional', en: 'An invented classroom checklist (scores and cut-offs are not research-based) that helps you ask questions about clarity, customer proof, margins and cash. A high score does not predict that a real venture will succeed.', hi: 'समस्या स्पष्टता, ग्राहक प्रमाण, इकाई मार्जिन और कार्यशील पूंजी की जांच करने वाला काल्पनिक उद्यम मॉडल।' },
   init: () => ({ problemClarity: 4, customerProof: 3, unitMarginOk: true, capitalBufferMonths: 4 }),
   controls: [
     { id: 'problemClarity', type: 'slider', label: b('1. Problem & solution clarity (1–5)', '1. समस्या व समाधान स्पष्टता (1–5)'), min: 1, max: 5, step: 1 },
@@ -180,7 +213,7 @@ const ECO_GALLERY = [
 export const ecosystemMap = {
   id: 'T15.L3',
   objective: b('Locate India’s diverse startup & MSME clusters and compare how Startup India, Make in India, Digital India, MSMEs, and the unorganised sector create jobs.', 'भारत के स्टार्टअप व एमएसएमई केंद्रों को मानचित्र पर देखें और समझें कि स्टार्टअप इंडिया, मेक इन इंडिया, एमएसएमई व असंगठित क्षेत्र रोज़गार कैसे रचते हैं।'),
-  note: { kind: 'documented', en: 'Representative Indian startup & MSME clusters alongside documented policy pillars (Startup India, Make in India, Digital India).', hi: 'भारत के प्रतिनिधि स्टार्टअप व एमएसएमई क्लस्टर तथा प्रलेखित नीति स्तंभ (स्टार्टअप इंडिया, मेक इन इंडिया, डिजिटल इंडिया)।' },
+  note: { kind: 'documented', en: 'Six example clusters, not a ranking and not a complete list: many other towns and states have startups and MSMEs. The Patna story card is fictional. Policy names (Startup India, Make in India, Digital India) are government initiatives; check official sources for current figures.', hi: 'छह उदाहरण क्लस्टर, कोई रैंकिंग या पूरी सूची नहीं: अनेक अन्य नगरों व राज्यों में भी स्टार्टअप व एमएसएमई हैं। पटना की कहानी काल्पनिक है। नीतियों के नाम (स्टार्टअप इंडिया, मेक इन इंडिया, डिजिटल इंडिया) सरकारी पहल हैं; वर्तमान आँकड़ों हेतु आधिकारिक स्रोत देखें।' },
   init: () => ({ focus: 'hubs', hubIdx: 0 }),
   controls: [
     { id: 'focus', type: 'chips', label: b('Sector lens', 'क्षेत्र दृष्टिकोण'), options: ECO_GALLERY.map((g) => opt(g.id, g.en, g.hi)) },
@@ -214,11 +247,12 @@ export const ecosystemMap = {
       lines: [
         { en: `Cluster: ${cur.en} (${cur.state}).`, hi: `क्लस्टर: ${cur.hi} (${cur.state})।`, cls: 'balanced' },
         { en: `${info.en}: ${info.descEn}`, hi: `${info.hi}: ${info.descHi}`, cls: 'note' },
+        ...(cur.id === 'patna' ? [{ en: 'Local story (fictional): Meena roasts and packs makhana (fox nuts), a product Bihar is known for. She must set a price (L2), buy a roasting machine and decide whether to borrow (L5 balance sheet). Interview a real local entrepreneur and compare what they say with her case.', hi: 'स्थानीय कहानी (काल्पनिक): मीना मखाना भूनकर पैक करती है, जिसके लिए बिहार प्रसिद्ध है। उसे कीमत तय करनी है (L2), भूनने की मशीन खरीदनी है और उधार लेना है या नहीं, यह तय करना है (L5 तुलन-पत्र)। किसी वास्तविक स्थानीय उद्यमी से बात करें और उनके अनुभव की तुलना मीना के उदाहरण से करें।', cls: 'note' }] : []),
       ],
     };
   },
   discover: [
-    b('Step across all 6 hubs on the India map — notice how MSMEs in Surat and agri-craft in Patna/Jaipur complement metro tech hubs.', 'मानचित्र पर सभी 6 केंद्र देखें — सूरत के एमएसएमई और पटना/जयपुर के कृषि-शिल्प उद्यम महानगरों के टेक केंद्रों के पूरक हैं।'),
+    b('Step across all 6 hubs on the India map — compare how MSMEs in Surat and agri-craft enterprises in Patna differ from metro tech hubs. What might each need to grow?', 'मानचित्र पर सभी 6 केंद्र देखें — सूरत के एमएसएमई और पटना के कृषि-शिल्प उद्यम महानगरों के टेक केंद्रों के पूरक हो सकते हैं।'),
     b('Compare MSMEs with the unorganised sector: how does formal registration help an enterprise get bank credit?', 'एमएसएमई की तुलना असंगठित क्षेत्र से करें: औपचारिक पंजीकरण से उद्यम को बैंक ऋण मिलने में कैसे मदद होती है?'),
   ],
   predictions: [{
@@ -246,7 +280,7 @@ export const ecosystemMap = {
 export const creativeDestruction = {
   id: 'T15.L4',
   objective: b('Model "creative destruction": see how new innovations displace older industries while creating new jobs and higher productivity — and how worker retraining softens disruption.', '“सृजनात्मक विनाश” का मॉडल देखें: नई तकनीक पुराने उद्योगों को विस्थापित करते हुए नए रोज़गार व उत्पादकता कैसे लाती है, और कौशल-पुनर्प्रशिक्षण संक्रमण को कैसे आसान बनाता है।'),
-  note: { kind: 'fictional', en: 'Illustrative 10-year Schumpeterian innovation curve (e.g. hand-type setting → digital publishing, or horse carts → EV/logistics).', hi: '10-वर्षीय नवाचार वक्र का काल्पनिक मॉडल (जैसे पुरानी मुद्रण प्रणाली → डिजिटल प्रकाशन)।' },
+  note: { kind: 'fictional', en: 'Invented 10-year curves inspired by Schumpeter’s idea (for example hand-type setting → digital publishing). They are not forecasts: real job losses and gains differ by place, and some workers are not helped by retraining.', hi: '10-वर्षीय नवाचार वक्र का काल्पनिक मॉडल (जैसे पुरानी मुद्रण प्रणाली → डिजिटल प्रकाशन)।' },
   init: () => ({ techSpeed: 60, retrainSupport: 50 }),
   controls: [
     { id: 'techSpeed', type: 'slider', label: b('Speed of new technology adoption (%)', 'नई तकनीक अपनाने की गति (%)'), min: 20, max: 100, step: 10, fmt: (v) => `${v}%` },
@@ -277,7 +311,7 @@ export const creativeDestruction = {
       aria: `Final combined jobs index ${res.finalNetJobs}, displaced peak ${res.displacedPeak}`,
       lines: [
         { en: `Year 10 combined jobs index: ${res.finalNetJobs} (starting 100), while transition displacement stress peaks around ${res.displacedPeak}%.`, hi: `10वें वर्ष में कुल रोज़गार सूचकांक: ${res.finalNetJobs} (प्रारंभ 100), जबकि संक्रमण काल में विस्थापन दबाव ~${res.displacedPeak}% तक जाता है।`, cls: res.displacedPeak > 45 ? 'warn' : 'balanced' },
-        { en: 'Joseph Schumpeter’s insight: innovation destroys outdated firms/jobs (“destruction”) even as it lifts living standards and opens new industries (“creation”) — making reskilling vital.', hi: 'नवाचार पुरानी पद्धतियों को बदलकर (“विनाश”) अधिक उत्पादकता व नए उद्योग (“सृजन”) लाता है — इसलिए श्रमिकों का कौशल-उन्नयन आवश्यक है।', cls: 'note' },
+        { en: 'Joseph Schumpeter’s insight: innovation can destroy outdated firms and jobs (“destruction”) while opening new industries and often raising productivity (“creation”). Who bears the cost, and how reskilling helps, are policy questions.', hi: 'नवाचार पुरानी पद्धतियों व रोज़गारों को समाप्त कर सकता है (“विनाश”) और नए उद्योग व प्रायः अधिक उत्पादकता लाता है (“सृजन”)। इसकी कीमत कौन चुकाए और कौशल-उन्नयन कैसे मदद करे, ये नीतिगत प्रश्न हैं।', cls: 'note' },
       ],
     };
   },
@@ -290,7 +324,7 @@ export const creativeDestruction = {
     stem: b('When a faster new technology displaces an old craft, what raises the number of workers successfully moving into new jobs?', 'जब नई तकनीक पुराने कौशल को विस्थापित करती है, तो अधिक श्रमिकों को नए रोज़गारों से जोड़ने में क्या मदद करता है?'),
     options: [opt('skill', 'Active reskilling, vocational training, and transition support', 'सक्रिय पुनर्प्रशिक्षण, व्यावसायिक शिक्षा और संक्रमण सहायता'), opt('hide', 'Pretending the new technology does not exist', 'यह मान लेना कि नई तकनीक आई ही नहीं')],
     run: (S) => { S.retrainSupport = 90; return 'skill'; },
-    explain: () => b('Upskilling raises the new-jobs curve (green) so productivity gains are broadly shared.', 'कौशल-उन्नयन नए रोज़गार वक्र (हरा) को ऊपर उठाता है ताकि प्रगति का लाभ सभी को मिले।'),
+    explain: () => b('In this model, upskilling raises the new-jobs curve (green), so more workers share the gains. Real transitions can still be hard.', 'इस मॉडल में कौशल-उन्नयन नए रोज़गार वक्र (हरा) को ऊपर उठाता है, इसलिए अधिक श्रमिकों को लाभ मिलता है। वास्तविक संक्रमण फिर भी कठिन हो सकते हैं।'),
   }],
   exit: [{
     id: 'e1',

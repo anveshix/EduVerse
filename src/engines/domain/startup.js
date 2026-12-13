@@ -17,13 +17,20 @@ export function planReadiness({ problemClarity = 4, customerProof = 3, unitMargi
 }
 
 /** T15.L3 Representative Indian startup hubs & MSME cluster hubs (schematic coordinates). */
+/** T15.L5 companion: a simple balance sheet. Assets = liabilities + owner's equity (equity is the balancing figure and can be negative). */
+export function balanceSheet({ cash = 0, stock = 0, machines = 0, loan = 0 }) {
+  const n = (v) => (Number.isFinite(v) && v > 0 ? v : 0);
+  const assets = n(cash) + n(stock) + n(machines), liabilities = n(loan), equity = assets - liabilities;
+  return { assets, liabilities, equity, balanced: assets === liabilities + equity, underwater: equity < 0 };
+}
+
 export const STARTUP_HUBS = [
   { id: 'bengaluru', lon: 77.6, lat: 13.0, state: 'Karnataka', en: 'Bengaluru (Tech & DeepTech)', hi: 'बेंगलुरु (तकनीक)' },
   { id: 'ncr', lon: 77.2, lat: 28.6, state: 'Delhi', en: 'Delhi-NCR (Commerce & Logistics)', hi: 'दिल्ली-एनसीआर (वाणिज्य)' },
   { id: 'mumbai', lon: 72.9, lat: 19.1, state: 'Maharashtra', en: 'Mumbai-Pune (FinTech & SaaS)', hi: 'मुंबई-पुणे (फ़िनटेक)' },
   { id: 'hyderabad', lon: 78.5, lat: 17.4, state: 'Telangana', en: 'Hyderabad (BioTech & T-Hub)', hi: 'हैदराबाद (बायोटेक)' },
-  { id: 'surat', lon: 72.8, lat: 21.2, state: 'Gujarat', en: 'Surat / Morbi (MSME Textiles & Ceramics)', hi: 'सूरत (एमएसएमई वस्त्र)' },
-  { id: 'patna', lon: 85.1, lat: 25.6, state: 'Bihar', en: 'Patna / Jaipur (Agri & Craft Startups)', hi: 'पटना / जयपुर (कृषि-शिल्प)' },
+  { id: 'surat', lon: 72.8, lat: 21.2, state: 'Gujarat', en: 'Surat (MSME textiles)', hi: 'सूरत (एमएसएमई वस्त्र)' },
+  { id: 'patna', lon: 85.1, lat: 25.6, state: 'Bihar', en: 'Patna (agri & craft enterprises)', hi: 'पटना (कृषि-शिल्प उद्यम)' },
 ];
 
 /** T15.L4 Creative destruction trade-off: old vs new technology over 10 years. */
