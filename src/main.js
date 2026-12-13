@@ -284,12 +284,20 @@ function home() {
       h('div', { class: 'hero-stats' }, heroStat(String(CUR.themes.length).padStart(2, '0'), 'home.hero.stat.themes'), heroStat(String(totalLOs), 'home.hero.stat.goals'), heroStat('02', 'home.hero.stat.lang'))),
     heroArt);
 
+  const levelChip = h('span', { class: 'level-chip', hidden: true });
+  import('./core/levels.js').then(({ levelFor, chapterBadges }) => {
+    const lv = levelFor(solvedLOs, totalLOs), earned = chapterBadges(CUR.themes, loSolved).filter((b) => b.earned);
+    levelChip.title = earned.map((b) => b.id).join(' ');
+    levelChip.append(h('span', { 'data-title': JSON.stringify(lv.level.name) }, i18n.pair(lv.level.name.en, lv.level.name.hi)), ` · ${earned.length}/${CUR.themes.length} `, h('span', { 'data-k': 'home.badges' }, t('home.badges')));
+    levelChip.hidden = false;
+  });
   const continueBar = h('section', { class: 'continue-bar', 'data-k-aria': 'home.continue', 'aria-label': t('home.continue') },
     h('span', { class: 'continue-icon', 'aria-hidden': 'true' }, iconEl('Play', { size: 20 })),
     h('div', { class: 'continue-content' },
       h('div', { class: 'continue-txt' }, h('span', { 'data-k': nxt.mode === 'resume' ? 'home.continue.resume' : 'home.continue.next' }, t(nxt.mode === 'resume' ? 'home.continue.resume' : 'home.continue.next')), titleEl('strong', nxt.th.title)),
       h('div', { class: 'path-progress', role: 'progressbar', 'aria-valuenow': String(pathPct), 'aria-valuemin': '0', 'aria-valuemax': '100', 'data-k-aria': 'home.path', 'aria-label': t('home.path') }, h('span', { class: 'path-progress-fill', style: `width:${pathPct}%` })),
-      h('span', { class: 'path-txt' }, `${stats.visitedCount}/${CUR.themes.length} `, h('span', { 'data-k': 'home.path.themes' }, t('home.path.themes')), ` · ${solvedLOs}/${totalLOs} `, h('span', { 'data-k': 'home.path.los' }, t('home.path.los')))),
+      h('span', { class: 'path-txt' }, `${stats.visitedCount}/${CUR.themes.length} `, h('span', { 'data-k': 'home.path.themes' }, t('home.path.themes')), ` · ${solvedLOs}/${totalLOs} `, h('span', { 'data-k': 'home.path.los' }, t('home.path.los'))),
+      levelChip),
     h('a', { class: 'continue-btn', href: `#/theme/${nxt.th.id}` }, h('span', { 'data-k': 'home.journey.action' }, t('home.journey.action')), ' ', iconEl('ArrowRight', { size: 16 })));
   const surpriseBtn = h('button', { type: 'button', class: 'journey-link', 'data-k': 'home.surprise', onclick: () => { playTap(); const pick = CUR.themes[Math.floor(Math.random() * CUR.themes.length)]; location.hash = `#/theme/${pick.id}`; } }, t('home.surprise'));
   const journey = h('section', { class: 'journey-section', 'aria-labelledby': 'journey-heading' },

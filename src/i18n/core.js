@@ -464,6 +464,10 @@ export const UI_CORE = {
     "en": "themes explored",
     "hi": "विषय खोजे गए"
   },
+  "home.badges": {
+    "en": "chapter badges",
+    "hi": "अध्याय बैज"
+  },
   "home.path.los": {
     "en": "LOs with a correct exit answer",
     "hi": "LO में सही निकास उत्तर"
