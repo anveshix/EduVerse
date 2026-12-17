@@ -265,3 +265,10 @@ html.low-g .catalog-section .card{display:flex}
 .site-nav a[aria-current=page]{color:var(--pri);font-weight:700}
 @media (prefers-reduced-motion:reduce){.settings-panel .tool::after{transition:none}}
 .globe-label{font-size:.78rem;letter-spacing:.01em}
+
+/* ── Theme page & lab controls: touch targets and type floor ── */
+.badge{font-size:max(.8em,.78rem)}
+.goal-pill summary,.lab-dock summary{min-height:44px;display:flex;align-items:center}
+.nep-chip{min-height:44px;padding:.4rem .85rem}
+.plate-spot::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.hi-line{color:color-mix(in srgb,currentColor 82%,transparent)}
