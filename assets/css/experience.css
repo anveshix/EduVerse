@@ -274,3 +274,13 @@ html.low-g .catalog-section .card{display:flex}
 .hi-line{color:color-mix(in srgb,currentColor 82%,transparent)}
 [class$="-kicker"]{font-size:max(.78em,.8rem);letter-spacing:.01em}
 .opt{min-width:44px}
+
+/* ── 3D stage: one-line scrollable camera/VR presets on phones, readable labels ── */
+@media (max-width:720px){
+  .gl-presets{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.4rem;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:1.5rem}
+  .gl-presets>.btn{flex:none;white-space:nowrap;scroll-snap-align:start}
+}
+.gl-lbl{font-size:12.5px;max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis}
+.gl-presets{max-width:100%;min-width:0}
+.gl-presets,.gl-presets+*{min-width:0}
+.lab-grid>*,.lab-main{min-width:0}
