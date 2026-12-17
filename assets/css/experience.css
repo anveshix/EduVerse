@@ -264,3 +264,4 @@ html.low-g .catalog-section .card{display:flex}
 .mobile-nav-links a[aria-current=page]{background:var(--surface-soft);color:var(--pri);box-shadow:inset 3px 0 0 var(--pri)}
 .site-nav a[aria-current=page]{color:var(--pri);font-weight:700}
 @media (prefers-reduced-motion:reduce){.settings-panel .tool::after{transition:none}}
+.globe-label{font-size:.78rem;letter-spacing:.01em}
