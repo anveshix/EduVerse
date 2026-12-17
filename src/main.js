@@ -110,6 +110,13 @@ function renderBar() {
     if (open) { open.open = false; open.querySelector('summary')?.focus(); }
   });
   document.addEventListener('click', (event) => { if (!bar.contains(event.target)) [settings, mobileNav].forEach((menu) => { menu.open = false; }); });
+  // Mark the current page in both nav lists (screen readers + visual state).
+  const markNav = () => {
+    const hash = location.hash || '#/';
+    bar.querySelectorAll('nav a[href^="#/"]').forEach((a) => { if (a.getAttribute('href') === hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  };
+  markNav();
+  window.addEventListener('hashchange', markNav);
 }
 function renderFoot() {
   foot.replaceChildren(

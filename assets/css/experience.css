@@ -253,3 +253,14 @@ html.low-g .catalog-section .card{display:flex}
 .predict-tag,.nep-kicker,.continue-txt>span,.card-topline,.globe-label,.hero-art figcaption{text-transform:none;letter-spacing:.01em}
 .continue-txt>span{font-size:.8rem}.card-topline{font-size:.76rem}.nep-kicker{font-size:.84rem}
 @media (prefers-reduced-motion:reduce){#module>.tabs>.tabbar{scroll-behavior:auto}.card,.gloss-card{transition:none}.card:hover,.gloss-card:hover{transform:none}}
+
+/* ── Settings & Menu popovers ── */
+.settings-panel strong{font-size:.9rem;line-height:1.35;margin:.2rem .25rem .5rem}
+.settings-panel .tool{display:flex;align-items:center;justify-content:space-between;gap:.75rem;font-size:.92rem;font-weight:600;background:var(--card);color:var(--ink);border-color:var(--line)}
+.settings-panel .tool[aria-pressed=true]{background:var(--surface-soft);color:var(--ink);border-color:var(--pri)}
+.settings-panel .tool[aria-pressed]::after,.settings-panel .tool[aria-pressed=true]::after{content:"";float:none;flex:none;width:36px;height:20px;border-radius:99px;border:1px solid var(--mut);background:radial-gradient(circle at 9px 50%,var(--mut) 0 6px,transparent 6.5px) var(--card);transition:background-color .15s ease,border-color .15s ease}
+.settings-panel .tool[aria-pressed=true]::after{border-color:var(--pri);background:radial-gradient(circle at 25px 50%,#fff 0 6px,transparent 6.5px) var(--pri)}
+.mobile-nav-links a,.mobile-nav-links button{font-size:.95rem;font-weight:600;padding:.6rem .75rem}
+.mobile-nav-links a[aria-current=page]{background:var(--surface-soft);color:var(--pri);box-shadow:inset 3px 0 0 var(--pri)}
+.site-nav a[aria-current=page]{color:var(--pri);font-weight:700}
+@media (prefers-reduced-motion:reduce){.settings-panel .tool::after{transition:none}}
