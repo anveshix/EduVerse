@@ -272,3 +272,5 @@ html.low-g .catalog-section .card{display:flex}
 .nep-chip{min-height:44px;padding:.4rem .85rem}
 .plate-spot::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 .hi-line{color:color-mix(in srgb,currentColor 82%,transparent)}
+[class$="-kicker"]{font-size:max(.78em,.8rem);letter-spacing:.01em}
+.opt{min-width:44px}
