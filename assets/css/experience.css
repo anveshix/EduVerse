@@ -227,3 +227,29 @@ html.low-g .catalog-section .card{display:flex}
 }
 @media(prefers-reduced-motion:reduce){.catalog-section .card,.catalog-section .card-media img,.howto summary>svg:last-child{transition:none}}
 @media print{.topbar,.footer-links,.hero-art{display:none}.hero-shell{grid-template-columns:1fr}}
+
+/* ── UX audit polish (readability floor, tab affordance, icon buttons, hero measure) ── */
+/* Type floor: nothing below ~12.5px; no all-caps tracked labels */
+.brand-wordmark small{font-size:.7rem;letter-spacing:.01em;font-weight:600;max-width:200px;line-height:1.3}
+.seg-b{font-size:.8rem}
+.hud-chip{font-size:.8rem}
+.eyebrow{font-size:.8rem;letter-spacing:.02em}
+.opening h2{font-size:.88rem;text-transform:none;letter-spacing:.01em}
+.catalog-section .badge{font-size:.74rem}
+.badge{white-space:nowrap}
+/* Hero headline: allow a readable measure instead of 5 short lines */
+.hero-copy h1{max-width:16ch}
+/* Lab tabs: wrap on wide screens so every label is fully readable; scroll with edge fade on narrow */
+#module>.tabs>.tabbar .tab{font-size:.86rem}
+@media (min-width:900px){#module>.tabs>.tabbar{flex-wrap:wrap;overflow:visible;gap:.5rem}}
+@media (max-width:899px){
+  #module>.tabs>.tabbar{scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:1.5rem}
+  #module>.tabs>.tabbar .tab{scroll-snap-align:start}
+}
+/* Listen button: vector icon replaces duplicated emoji */
+.narrate-btn{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+.narrate-btn::before{content:"";width:1.1em;height:1.1em;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
+.narrate-btn[aria-pressed=true]::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3C/svg%3E")}
+.predict-tag,.nep-kicker,.continue-txt>span,.card-topline,.globe-label,.hero-art figcaption{text-transform:none;letter-spacing:.01em}
+.continue-txt>span{font-size:.8rem}.card-topline{font-size:.76rem}.nep-kicker{font-size:.84rem}
+@media (prefers-reduced-motion:reduce){#module>.tabs>.tabbar{scroll-behavior:auto}.card,.gloss-card{transition:none}.card:hover,.gloss-card:hover{transform:none}}

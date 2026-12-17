@@ -501,12 +501,12 @@ export const UI_CORE = {
     "hi": "{k}/{n} LO में सही निकास उत्तर"
   },
   "th.listen": {
-    "en": "🔊 Listen",
-    "hi": "🔊 सुनें"
+    "en": "Listen",
+    "hi": "सुनें"
   },
   "th.stop": {
-    "en": "⏹ Stop",
-    "hi": "⏹ रोकें"
+    "en": "Stop",
+    "hi": "रोकें"
   },
   "th.complete": {
     "en": "🏆 Chapter exit check complete — a correct answer for every learning object!",

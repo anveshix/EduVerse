@@ -352,7 +352,7 @@ async function themePage(id, isCurrent) {
   const opening = OPENINGS[id];
   const lpNow = loSolved(th);
   const chapterDone = h('p', { class: 'chapter-done', 'data-k': 'th.complete', role: 'status', hidden: !lpNow.done }, t('th.complete'));
-  // 🔊 Listen: Web Speech API read-aloud for the Opening question (no backend, graceful fallback).
+  // Listen: Web Speech API read-aloud for the Opening question (no backend, graceful fallback).
   let speaking = false;
   const listenBtn = h('button', {
     type: 'button', class: 'btn ghost narrate-btn', 'data-k': 'th.listen', 'aria-pressed': 'false',
