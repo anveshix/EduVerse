@@ -110,6 +110,13 @@ function renderBar() {
     if (open) { open.open = false; open.querySelector('summary')?.focus(); }
   });
   document.addEventListener('click', (event) => { if (!bar.contains(event.target)) [settings, mobileNav].forEach((menu) => { menu.open = false; }); });
+  // Mark the current page in both nav lists (screen readers + visual state).
+  const markNav = () => {
+    const hash = location.hash || '#/';
+    bar.querySelectorAll('nav a[href^="#/"]').forEach((a) => { if (a.getAttribute('href') === hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  };
+  markNav();
+  window.addEventListener('hashchange', markNav);
 }
 function renderFoot() {
   foot.replaceChildren(
@@ -352,7 +359,7 @@ async function themePage(id, isCurrent) {
   const opening = OPENINGS[id];
   const lpNow = loSolved(th);
   const chapterDone = h('p', { class: 'chapter-done', 'data-k': 'th.complete', role: 'status', hidden: !lpNow.done }, t('th.complete'));
-  // 🔊 Listen: Web Speech API read-aloud for the Opening question (no backend, graceful fallback).
+  // Listen: Web Speech API read-aloud for the Opening question (no backend, graceful fallback).
   let speaking = false;
   const listenBtn = h('button', {
     type: 'button', class: 'btn ghost narrate-btn', 'data-k': 'th.listen', 'aria-pressed': 'false',

@@ -227,3 +227,60 @@ html.low-g .catalog-section .card{display:flex}
 }
 @media(prefers-reduced-motion:reduce){.catalog-section .card,.catalog-section .card-media img,.howto summary>svg:last-child{transition:none}}
 @media print{.topbar,.footer-links,.hero-art{display:none}.hero-shell{grid-template-columns:1fr}}
+
+/* ── UX audit polish (readability floor, tab affordance, icon buttons, hero measure) ── */
+/* Type floor: nothing below ~12.5px; no all-caps tracked labels */
+.brand-wordmark small{font-size:.7rem;letter-spacing:.01em;font-weight:600;max-width:200px;line-height:1.3}
+.seg-b{font-size:.8rem}
+.hud-chip{font-size:.8rem}
+.eyebrow{font-size:.8rem;letter-spacing:.02em}
+.opening h2{font-size:.88rem;text-transform:none;letter-spacing:.01em}
+.catalog-section .badge{font-size:.74rem}
+.badge{white-space:nowrap}
+/* Hero headline: allow a readable measure instead of 5 short lines */
+.hero-copy h1{max-width:16ch}
+/* Lab tabs: wrap on wide screens so every label is fully readable; scroll with edge fade on narrow */
+#module>.tabs>.tabbar .tab{font-size:.86rem}
+@media (min-width:900px){#module>.tabs>.tabbar{flex-wrap:wrap;overflow:visible;gap:.5rem}}
+@media (max-width:899px){
+  #module>.tabs>.tabbar{scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:1.5rem}
+  #module>.tabs>.tabbar .tab{scroll-snap-align:start}
+}
+/* Listen button: vector icon replaces duplicated emoji */
+.narrate-btn{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+.narrate-btn::before{content:"";width:1.1em;height:1.1em;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
+.narrate-btn[aria-pressed=true]::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3C/svg%3E")}
+.predict-tag,.nep-kicker,.continue-txt>span,.card-topline,.globe-label,.hero-art figcaption{text-transform:none;letter-spacing:.01em}
+.continue-txt>span{font-size:.8rem}.card-topline{font-size:.76rem}.nep-kicker{font-size:.84rem}
+@media (prefers-reduced-motion:reduce){#module>.tabs>.tabbar{scroll-behavior:auto}.card,.gloss-card{transition:none}.card:hover,.gloss-card:hover{transform:none}}
+
+/* ── Settings & Menu popovers ── */
+.settings-panel strong{font-size:.9rem;line-height:1.35;margin:.2rem .25rem .5rem}
+.settings-panel .tool{display:flex;align-items:center;justify-content:space-between;gap:.75rem;font-size:.92rem;font-weight:600;background:var(--card);color:var(--ink);border-color:var(--line)}
+.settings-panel .tool[aria-pressed=true]{background:var(--surface-soft);color:var(--ink);border-color:var(--pri)}
+.settings-panel .tool[aria-pressed]::after,.settings-panel .tool[aria-pressed=true]::after{content:"";float:none;flex:none;width:36px;height:20px;border-radius:99px;border:1px solid var(--mut);background:radial-gradient(circle at 9px 50%,var(--mut) 0 6px,transparent 6.5px) var(--card);transition:background-color .15s ease,border-color .15s ease}
+.settings-panel .tool[aria-pressed=true]::after{border-color:var(--pri);background:radial-gradient(circle at 25px 50%,#fff 0 6px,transparent 6.5px) var(--pri)}
+.mobile-nav-links a,.mobile-nav-links button{font-size:.95rem;font-weight:600;padding:.6rem .75rem}
+.mobile-nav-links a[aria-current=page]{background:var(--surface-soft);color:var(--pri);box-shadow:inset 3px 0 0 var(--pri)}
+.site-nav a[aria-current=page]{color:var(--pri);font-weight:700}
+@media (prefers-reduced-motion:reduce){.settings-panel .tool::after{transition:none}}
+.globe-label{font-size:.78rem;letter-spacing:.01em}
+
+/* ── Theme page & lab controls: touch targets and type floor ── */
+.badge{font-size:max(.8em,.78rem)}
+.goal-pill summary,.lab-dock summary{min-height:44px;display:flex;align-items:center}
+.nep-chip{min-height:44px;padding:.4rem .85rem}
+.plate-spot::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.hi-line{color:color-mix(in srgb,currentColor 82%,transparent)}
+[class$="-kicker"]{font-size:max(.78em,.8rem);letter-spacing:.01em}
+.opt{min-width:44px}
+
+/* ── 3D stage: one-line scrollable camera/VR presets on phones, readable labels ── */
+@media (max-width:720px){
+  .gl-presets{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.4rem;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:1.5rem}
+  .gl-presets>.btn{flex:none;white-space:nowrap;scroll-snap-align:start}
+}
+.gl-lbl{font-size:12.5px;max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis}
+.gl-presets{max-width:100%;min-width:0}
+.gl-presets,.gl-presets+*{min-width:0}
+.lab-grid>*,.lab-main{min-width:0}

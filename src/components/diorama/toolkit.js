@@ -58,11 +58,19 @@ export function makeToolkit(api, labelHost) {
   function place(showLabels = true) {
     for (const l of labels) {
       const q = api.project(l.v);
-      l.el.style.transform = `translate(${q.x.toFixed(0)}px,${q.y.toFixed(0)}px) translate(-50%,-50%)`;
+      // Keep labels fully inside the stage (they used to be cut at the canvas edge on phones).
+      let x = q.x;
+      const W = labelHost.clientWidth;
+      if (W && q.visible) {
+        l.w = l.w || l.el.offsetWidth;
+        const half = Math.min(l.w, W - 8) / 2 + 4;
+        x = Math.max(half, Math.min(W - half, x));
+      }
+      l.el.style.transform = `translate(${x.toFixed(0)}px,${q.y.toFixed(0)}px) translate(-50%,-50%)`;
       l.el.hidden = !showLabels || !q.visible;
     }
   }
-  const relabel = () => labels.forEach((l) => { l.el.textContent = i18n.pair(l.en, l.hi); });
+  const relabel = () => labels.forEach((l) => { l.el.textContent = i18n.pair(l.en, l.hi); l.w = 0; });
   const pick = (mesh, en, hi, extra = {}) => api.markPickable?.(mesh, { en, hi, ...extra });
 
   function addPlinth(topCol = 0x6ba368, rimCol = 0x6e533e, w = 15, d = 10) {
