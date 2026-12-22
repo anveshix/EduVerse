@@ -24,8 +24,8 @@ export const E = (cx, cy, rx, ry, fill, extra = '') => `<ellipse cx="${f(cx)}" c
 export const G = (layer, body, extra = '') => `<g data-layer="${layer}" ${extra}>${body}</g>`;
 /** Dashed outline = reconstructed (not surviving) structure. */
 export const RECON = 'stroke-dasharray="5 3" fill-opacity=".72"';
-/** Flame / hot glow. */
-export const FLAME = (x, y, s = 1) => `<path d="M${f(x)} ${f(y)}q${f(-0.5 * s)} ${f(-1 * s)} 0 ${f(-2 * s)}q${f(0.2 * s)} ${f(0.6 * s)} ${f(0.5 * s)} ${f(0.9 * s)}q${f(0.2 * s)} ${f(0.6 * s)} ${f(-0.5 * s)} ${f(1.1 * s)}z" fill="#f08a24" stroke="#c4501b" stroke-width=".8" vector-effect="non-scaling-stroke"/>`;
+/** Flame / hot glow with gentle living flicker. */
+export const FLAME = (x, y, s = 1) => `<g class="cut-anim-flame" style="transform-box:fill-box;transform-origin:50% 100%"><path d="M${f(x)} ${f(y)}q${f(-0.5 * s)} ${f(-1 * s)} 0 ${f(-2 * s)}q${f(0.2 * s)} ${f(0.6 * s)} ${f(0.5 * s)} ${f(0.9 * s)}q${f(0.2 * s)} ${f(0.6 * s)} ${f(-0.5 * s)} ${f(1.1 * s)}z" fill="#f08a24" stroke="#c4501b" stroke-width=".8" vector-effect="non-scaling-stroke"/></g>`;
 /** A bullock (zebu) in side view, ~1.4 m at the hump. */
 export const OX = (x, y, dir = 1, col = '#e8e0cf') => `<g transform="translate(${f(x)} ${f(y)}) scale(${dir} 1)">${E(0, -1.0, 1.1, .55, col)}${C(1.25, -1.35, .3, col)}${E(-.15, -1.62, .35, .28, col)}<path d="M-.8 -.6V0M-.35 -.6V0M.5 -.6V0M.95 -.6V0" stroke="${INK}" stroke-width=".13"/><path d="M1.5 -1.5l.3 -.3" stroke="${INK}" stroke-width=".09"/></g>`;
 /** Solid-disc cart wheel and bed (terracotta-model type). */

@@ -93,9 +93,11 @@ export const TEACHER = {
   },
   T12: {
     flow: [
-      b('Regional Polities & 3D Hill Fort (15 min): inspect Chola, Rajput, Vijayanagara, Maratha, and Ahom centres; rotate the 3D hill fort cutaway.', 'क्षेत्रीय राज्य व 3D पहाड़ी दुर्ग (15 मिनट): मानचित्र पर राज्य और 3D दुर्ग रक्षा रचना देखें।'),
-      b('Heritage, Bhakti Map & Continuity Timeline (15 min): trace Bhakti poets across regions and track economic-cultural resilience (1000–1700 CE).', 'विरासत, भक्ति मानचित्र व समय-रेखा (15 मिनट): 1000–1700 ई. की निरंतरता परखें।'),
+      b('Regional Polities, Living Cutaways & 3D Hill Fort (15 min): inspect Chola, Rajput, Vijayanagara, Maratha, and Ahom centres; explore the animated hill-fort & Persian-wheel cutaways and rotate the 3D fort.', 'क्षेत्रीय राज्य, जीवंत काट-चित्र व 3D दुर्ग (15 मिनट): मानचित्र पर राज्य, पहाड़ी दुर्ग व रहट काट-चित्र और 3D दुर्ग रचना देखें।'),
+      b('Heritage, Bhakti Network & Continuity Timeline (15 min): compare regional movements without treating them as one single route, and track economic-cultural continuity and change (1000–1700 CE).', 'विरासत, भक्ति परंपरा व समय-रेखा (15 मिनट): क्षेत्रीय आंदोलनों की तुलना करें और 1000–1700 ई. की निरंतरता व परिवर्तन परखें।'),
     ],
+    prompts: [b('Compare how a ruler, cultivator, trader and woman craftsperson could read the same fort or tax record differently. What evidence is missing?', 'एक शासक, किसान, व्यापारी और महिला शिल्पी एक ही दुर्ग या कर-अभिलेख को अलग ढंग से कैसे पढ़ सकते हैं? कौन-सा प्रमाण अनुपस्थित है?')],
+    misconceptions: [b('Bhakti movements did not spread along one straight road, and the toy fort score does not predict real sieges. Modern state outlines on maps are not historical borders.', 'भक्ति आंदोलन किसी एक सीधी सड़क से नहीं फैले, और काल्पनिक दुर्ग स्कोर वास्तविक घेराबंदी परिणाम नहीं बताता। मानचित्र पर आधुनिक राज्य सीमाएँ ऐतिहासिक सीमाएँ नहीं हैं।')],
   },
   T13: {
     flow: [

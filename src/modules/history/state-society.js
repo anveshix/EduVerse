@@ -1,11 +1,15 @@
 // T05 — State and Society (upto 1000 CE): L1 Historical Map, L2 Source Corroboration, L3 Saptanga Admin, L4 IKS & AI Parallels, L5 Guilds & Sea Trade, L6 AI Audit Studio.
+import * as store from '../../core/store.js';
 import { mountLabs } from '../../components/lab-kit.js';
 import { loadGeoAll } from '../../engines/viz.js';
 import { vedicDatedMap, sourceRoom, empireAdmin, knowledgeGallery, guildTrade, aiAuditLab } from './t05-specs.js';
 import { createHistoryTimeline } from './timeline-chunks.js';
 import { createSaptangaBuilder } from './saptanga-builder.js';
+import { createT05Cutaway } from './cutaway-t05.js';
 
 export function mount(root) {
+  const ui = store.simState('T05.ui', { tab: 'T05-L1' });
+  const cutTab = createT05Cutaway(ui, () => store.saveSim());
   const res = mountLabs(
     root,
     'T05',
@@ -18,6 +22,7 @@ export function mount(root) {
       { en: 'Guilds & sea (L5)', hi: 'श्रेणी व समुद्र (L5)' },
       { en: 'AI Audit (L6)', hi: 'एआई तथ्य-जाँच (L6)' },
     ],
+    { extraTabs: [cutTab] },
   );
   const map = res.lab('T05.L1');
   const admin = res.lab('T05.L3');

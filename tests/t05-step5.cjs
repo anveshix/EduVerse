@@ -42,7 +42,7 @@ const recordErrors = (page, errors) => {
     await page.goto(`${base}?nowebgl=1#/theme/T05`);
     await page.waitForSelector('.history-timeline', { timeout: 15000 });
     const map = page.locator('#lab-T05-L1'), timeline = map.locator('.history-timeline');
-    assert.equal(await page.locator('#module > .tabs > .tabbar > [role=tab]').count(), 6, 'all six existing tabs remain');
+    assert.equal(await page.locator('#module > .tabs > .tabbar > [role=tab]').count(), 7, 'all six existing tabs plus Living cutaway remain');
     assert.equal(await timeline.locator('[data-t05-era]').count(), 3);
     assert.match(await timeline.locator('[data-t05-timeline-detail]').innerText(), /earlier period/i);
     for (const id of ['maurya', 'gupta', 'chola1000']) {

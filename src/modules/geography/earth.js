@@ -7,6 +7,8 @@ import * as i18n from '../../core/i18n.js';
 import * as tectonics from './tectonics.js';
 import { gradation, landformGallery, hazardLab } from './labs-earth.js';
 import { createIndiaAtlas } from './india-atlas.js';
+import { createT02Cutaway } from './cutaway-t02.js';
+import * as store from '../../core/store.js';
 import { tabs } from '../../components/widgets.js';
 
 export function mount(root, ctx) {
@@ -16,6 +18,8 @@ export function mount(root, ctx) {
   let atlas;
   const lab5 = createThreeLab(landformGallery, 'T02', createLandform3d, { onDraw: (state) => atlas?.setGalleryAgent(state.agent) });
   const lab6 = createLab(hazardLab, 'T02');
+  const ui = store.simState('T02.ui', { cut: {} });
+  const cutTab = createT02Cutaway(ui, () => store.saveSim());
   atlas = createIndiaAtlas({ onSelect: (region) => lab5.setState({ agent: region.agent }) });
   atlas.setGalleryAgent(lab5.state.agent);
   lab5.el.prepend(atlas.el);
@@ -28,9 +32,13 @@ export function mount(root, ctx) {
 
   const tb = tabs({
     active: 'L4',
-    onChange: (id) => { if (id === 'L5') { atlas.enable(); lab5.enable(); } else lab5.disable(); },
+    onChange: (id) => {
+      if (id === 'L5') { atlas.enable(); lab5.enable(); } else lab5.disable();
+      if (id === 'cutaway') cutTab.enable(); else cutTab.disable();
+    },
     tabs: [
       { id: 'L4', key: 'T02.more.L4', el: lab4.el },
+      { id: 'cutaway', key: 'T02.tab.cutaway', el: cutTab.el },
       { id: 'L5', key: 'T02.more.L5', el: lab5.el },
       { id: 'L6', key: 'T02.more.L6', el: lab6.el },
     ],
@@ -44,8 +52,8 @@ export function mount(root, ctx) {
   i18n.apply(root);
 
   return {
-    relabel() { base.relabel?.(); lab4.relabel(); lab5.relabel(); lab6.relabel(); atlas.relabel(); i18n.apply(root); },
-    destroy() { base.destroy?.(); atlas.destroy(); lab4.destroy(); lab5.destroy(); lab6.destroy(); },
-    debug: () => ({ ...base.debug?.(), gradation: lab4.debug(), landforms: lab5.debug(), hazard: lab6.debug() }),
+    relabel() { base.relabel?.(); lab4.relabel(); lab5.relabel(); lab6.relabel(); cutTab.relabel(); atlas.relabel(); i18n.apply(root); },
+    destroy() { base.destroy?.(); atlas.destroy(); cutTab.destroy(); lab4.destroy(); lab5.destroy(); lab6.destroy(); },
+    debug: () => ({ ...base.debug?.(), gradation: lab4.debug(), cutaway: cutTab.debug(), landforms: lab5.debug(), hazard: lab6.debug() }),
   };
 }

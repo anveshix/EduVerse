@@ -332,6 +332,7 @@ ol.try{padding-left:1.3rem}ol.try li{margin:.35rem 0}.ctl-label{margin-top:.6rem
 .cut-scenebtn strong{display:block}.cut-scenebtn small{display:block;color:var(--mut);font-size:.8em}
 .cut-sceneno{font-weight:800;font-size:1.1em;color:var(--pri);min-width:1.6rem}
 .cut-main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(16rem,1fr);gap:1rem;align-items:start}
+@media (min-width:951px){.cut-stagewrap{position:sticky;top:5.5rem}}
 @media (max-width:950px){.cut-main{grid-template-columns:minmax(0,1fr)}}
 .cut-stage{position:relative;aspect-ratio:var(--cut-aspect,2.2);max-height:72vh;width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f3ead3;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 @media (max-width:640px){.cut-stage{aspect-ratio:1/1}}
@@ -370,3 +371,41 @@ ol.try{padding-left:1.3rem}ol.try li{margin:.35rem 0}.ctl-label{margin-top:.6rem
 .cut-sec.pins .cut-chips{max-height:15rem;overflow:auto}
 @media (max-width:640px),(pointer:coarse){.cut-pin{width:44px;height:44px;font-size:1rem}}
 @media (prefers-reduced-motion:reduce){.cut-art [data-layer]{transition:none}}
+/* Living-book ambient SVG animations (compositor-friendly, zero JS frame overhead, disabled on reduced-motion/low-g/pause) */
+@keyframes cutFlame{0%,100%{transform:scaleY(1) skewX(0deg)}35%{transform:scaleY(1.13) skewX(-3deg)}68%{transform:scaleY(.92) skewX(2.5deg)}}
+@keyframes cutSmoke{0%{transform:translateY(0) translateX(0);opacity:.48}50%{transform:translateY(-2.4px) translateX(1.2px);opacity:.26}100%{transform:translateY(-4.8px) translateX(-.6px);opacity:.04}}
+@keyframes cutDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+@keyframes cutBob{0%,100%{transform:translateY(0) rotate(0deg)}35%{transform:translateY(-.55px) rotate(-1.2deg)}75%{transform:translateY(.35px) rotate(1.1deg)}}
+@keyframes cutSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2.2deg)}}
+@keyframes cutFlag{0%,100%{transform:scaleX(1) skewY(0deg)}50%{transform:scaleX(.86) skewY(-4deg)}}
+@keyframes cutWheel{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes cutFlow{from{stroke-dashoffset:14}to{stroke-dashoffset:0}}
+@keyframes cutRain{0%{transform:translate(0,-3px);opacity:.72}100%{transform:translate(-5px,18px);opacity:0}}
+@keyframes cutWalk{0%,100%{transform:translateY(0)}50%{transform:translateY(-.28px)}}
+@keyframes cutHalo{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.18);opacity:.45}}
+@keyframes cutEnter{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.cut-anim-flame{animation:cutFlame 1.7s ease-in-out infinite}
+.cut-anim-smoke{animation:cutSmoke 4.6s ease-in-out infinite}
+.cut-anim-drift{animation:cutDrift 22s ease-in-out infinite}
+.cut-anim-bob{animation:cutBob 4.2s ease-in-out infinite}
+.cut-anim-sway{animation:cutSway 5.4s ease-in-out infinite}
+.cut-anim-flag{animation:cutFlag 1.9s ease-in-out infinite}
+.cut-anim-wheel{animation:cutWheel 16s linear infinite}
+.cut-anim-flow{animation:cutFlow 1.6s linear infinite}
+.cut-anim-rain{animation:cutRain .95s linear infinite}
+.cut-person.walking .fig{animation:cutWalk .42s ease-in-out infinite}
+.cut-person.on .halo{transform-box:fill-box;transform-origin:50% 50%;animation:cutHalo 2s ease-in-out infinite}
+.cut-pin.on{box-shadow:0 0 0 4px #146c2e33,0 3px 10px #0006}
+.cut-enter{animation:cutEnter .28s ease-out}
+.cut-progress-wrap{display:flex;align-items:center;gap:.55rem;margin:.45rem 0}
+.cut-progress-bar{flex:1;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.cut-progress-fill{height:100%;background:var(--pri);border-radius:99px;transition:width .35s ease}
+.cut-btn[aria-pressed=true]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.cut-stage.cut-paused .cut-art *,.cut-stage.cut-paused .cut-pin,.cut-paused .cut-art *,html.low-g .cut-art *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.cut-art *,.cut-person .fig,.cut-person .halo,.cut-enter,.cut-progress-fill{animation:none!important;transition:none!important}}
+/* Ensure subtle compact controls in stage stay >=44px and never crowd on narrow phones */
+@media (max-width:520px){.cut-hud{display:none}}
+/* Clean printable living-book worksheet layout */
+@media print{.cut-zoom,.cut-hint,.cut-scenes,.cut-tourbtn,.skip{display:none!important}.cut-main{display:block}.cut-stagewrap{position:static!important;margin-bottom:1rem;page-break-inside:avoid}.cut-stage{border:1px solid #888;max-height:none}.cut-info,.cut-sec{break-inside:avoid;border-color:#bbb}.cut-art *{animation:none!important;transition:none!important}}
+
+
