@@ -7,6 +7,7 @@ import { tabs as mkTabs } from '../../components/widgets.js';
 import { tides, tsunami, oceanRelief, fisheries, maritimeCoop } from './t10-specs.js';
 import { createFisheryConnections, createHazardConnections } from './ocean-connections.js';
 import { createOceanMotion } from './ocean-motion.js';
+import { createT10Cutaway } from './cutaway-t10.js';
 
 export function mount(root) {
   const lab1 = createThreeLab(oceanRelief, 'T10', createOcean3d);
@@ -15,6 +16,8 @@ export function mount(root) {
   const lab4 = createLab(tsunami, 'T10');
   const lab5 = createLab(maritimeCoop, 'T10');
   const labs = [lab1, lab2, lab3, lab4, lab5];
+  const ui = store.simState('T10.ui', { tab: 'L1' });
+  const cutTab = createT10Cutaway(ui, () => store.saveSim());
   const oceanMotion = createOceanMotion();
   const fisheryConnections = createFisheryConnections(lab3);
   const hazardConnections = createHazardConnections();
@@ -30,16 +33,18 @@ export function mount(root) {
     'T10.tab.L5': { en: 'Maritime law (L5)', hi: 'समुद्री सहयोग (L5)' },
   });
 
-  const ui = store.simState('T10.ui', { tab: 'L1' });
+  if (!['L1', 'cutaway', 'L2', 'L3', 'L4', 'L5'].includes(ui.tab)) ui.tab = 'L1';
   const tb = mkTabs({
     active: ui.tab,
     onChange: (id) => {
       ui.tab = id; store.saveSim();
       if (id === 'L1') lab1.enable(); else lab1.disable();
       if (id === 'L2') oceanMotion.enable();
+      if (id === 'cutaway') cutTab.enable(); else cutTab.disable();
     },
     tabs: [
       { id: 'L1', key: 'T10.tab.L1', el: lab1.el },
+      { id: 'cutaway', key: 'T10.tab.cutaway', el: cutTab.el },
       { id: 'L2', key: 'T10.tab.L2', el: lab2.el },
       { id: 'L3', key: 'T10.tab.L3', el: lab3.el },
       { id: 'L4', key: 'T10.tab.L4', el: lab4.el },
@@ -50,10 +55,11 @@ export function mount(root) {
   i18n.apply(root);
   if ((ui.tab || 'L1') === 'L1') lab1.enable();
   if (ui.tab === 'L2') oceanMotion.enable();
+  if (ui.tab === 'cutaway') cutTab.enable();
 
   return {
-    relabel() { labs.forEach((l) => l.relabel()); oceanMotion.relabel(); fisheryConnections.relabel(); hazardConnections.relabel(); i18n.apply(root); },
-    destroy() { oceanMotion.destroy(); fisheryConnections.destroy(); hazardConnections.destroy(); labs.forEach((l) => l.destroy?.()); },
-    debug: () => ({ L1: lab1.debug(), L2: lab2.debug(), L3: lab3.debug(), L4: lab4.debug(), L5: lab5.debug() }),
+    relabel() { labs.forEach((l) => l.relabel()); cutTab.relabel(); oceanMotion.relabel(); fisheryConnections.relabel(); hazardConnections.relabel(); i18n.apply(root); },
+    destroy() { oceanMotion.destroy(); cutTab.destroy(); fisheryConnections.destroy(); hazardConnections.destroy(); labs.forEach((l) => l.destroy?.()); },
+    debug: () => ({ L1: lab1.debug(), cutaway: cutTab.debug(), L2: lab2.debug(), L3: lab3.debug(), L4: lab4.debug(), L5: lab5.debug() }),
   };
 }

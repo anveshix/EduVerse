@@ -332,7 +332,7 @@ ol.try{padding-left:1.3rem}ol.try li{margin:.35rem 0}.ctl-label{margin-top:.6rem
 .cut-scenebtn strong{display:block}.cut-scenebtn small{display:block;color:var(--mut);font-size:.8em}
 .cut-sceneno{font-weight:800;font-size:1.1em;color:var(--pri);min-width:1.6rem}
 .cut-main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(16rem,1fr);gap:1rem;align-items:start}
-@media (min-width:951px){.cut-stagewrap{position:sticky;top:1rem}}
+@media (min-width:951px){.cut-stagewrap{position:sticky;top:5.5rem}}
 @media (max-width:950px){.cut-main{grid-template-columns:minmax(0,1fr)}}
 .cut-stage{position:relative;aspect-ratio:var(--cut-aspect,2.2);max-height:72vh;width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f3ead3;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 @media (max-width:640px){.cut-stage{aspect-ratio:1/1}}
@@ -405,4 +405,7 @@ ol.try{padding-left:1.3rem}ol.try li{margin:.35rem 0}.ctl-label{margin-top:.6rem
 @media (prefers-reduced-motion:reduce){.cut-art *,.cut-person .fig,.cut-person .halo,.cut-enter,.cut-progress-fill{animation:none!important;transition:none!important}}
 /* Ensure subtle compact controls in stage stay >=44px and never crowd on narrow phones */
 @media (max-width:520px){.cut-hud{display:none}}
+/* Clean printable living-book worksheet layout */
+@media print{.cut-zoom,.cut-hint,.cut-scenes,.cut-tourbtn,.skip{display:none!important}.cut-main{display:block}.cut-stagewrap{position:static!important;margin-bottom:1rem;page-break-inside:avoid}.cut-stage{border:1px solid #888;max-height:none}.cut-info,.cut-sec{break-inside:avoid;border-color:#bbb}.cut-art *{animation:none!important;transition:none!important}}
+
 

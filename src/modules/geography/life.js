@@ -1,12 +1,16 @@
 // T11 — Life on Earth: L1 World Biomes, L2 India Biosphere Reserves, L3 Forest Harvest & Food Web, L4 Fire Planner, L5 Traditional Conservation.
+import * as store from '../../core/store.js';
 import { mountLabs } from '../../components/lab-kit.js';
 import { loadGeoAll } from '../../engines/viz.js';
 import { harvest, foodweb, biomeMap, reserveMap, firePlanner, traditionalConservation } from './t11-specs.js';
 import { createHabitatInquiry, createTourismPlanner, createFireInquiry, createForestKnowledge } from './habitat-inquiry.js';
+import { createT11Cutaway } from './cutaway-t11.js';
 import { h } from '../../core/dom.js';
 import { bi } from '../../components/widgets.js';
 
 export function mount(root) {
+  const ui = store.simState('T11.ui', { tab: 'T11-L1' });
+  const cutTab = createT11Cutaway(ui, () => store.saveSim());
   const res = mountLabs(
     root,
     'T11',
@@ -19,6 +23,7 @@ export function mount(root) {
       { en: 'Fire prevention (L4)', hi: 'वनाग्नि सुरक्षा (L4)' },
       { en: 'Sacred groves (L5)', hi: 'पारंपरिक संरक्षण (L5)' },
     ],
+    { extraTabs: [cutTab] },
   );
   const habitat = createHabitatInquiry(res.lab('T11.L1'));
   const tourism = createTourismPlanner();

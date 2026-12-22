@@ -1,10 +1,12 @@
 // T01 — Understanding Social Science (integrated):
 // T01.L1 Society system map (d3-force), T01.L2 Four-lens India explorer (d3-geo), T01.L3 Discipline question sorter.
+import * as store from '../../core/store.js';
 import { mountLabs } from '../../components/lab-kit.js';
 import * as i18n from '../../core/i18n.js';
 import { pair as P } from '../../core/i18n.js';
 import { esc } from '../../core/dom.js';
 import { forceGraphSvg, indiaMapSvg, loadGeoAll } from '../../engines/viz.js';
+import { createT01Cutaway } from './cutaway-t01.js';
 
 const b = (en, hi) => ({ en, hi });
 const opt = (id, en, hi) => ({ id, en, hi });
@@ -320,7 +322,7 @@ export function mount(root) {
     b('Society system map', 'समाज प्रणाली मानचित्र'),
     b('4-lens India explorer', 'चार-लेंस भारत मानचित्र'),
     b('Question sorter', 'प्रश्न वर्गीकरण'),
-  ]);
+  ], { extraTabs: [createT01Cutaway(store.simState('T01.ui', { tab: 'T01-L1' }), () => store.saveSim())] });
   let alive = true;
   loadGeoAll().then(() => { if (alive) res.relabel(); });
   return { ...res, destroy() { alive = false; res.destroy?.(); } };
