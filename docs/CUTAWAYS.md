@@ -28,3 +28,18 @@ Mesopotamia / Egypt / China (C8, O7) are the next batch.
 | 06 China: a Shang city at Anyang | `src/modules/history/cutaway-egypt-china.js` | C8, O3, O5, O6 |
 
 The T04 tab now holds six scenes and nine checks (`T04.L4.cut-c1`..`c9`). Pins are spread into a sky rail with leader lines while the view is wider than 55% of the world, and snap onto their features when zoomed in.
+
+## Batch 3 — Living Book Engine & Chapters T12–T16
+
+Shared animated SVG primitives live in `src/components/cutaway-art.js` (flames, smoke curls, drifting clouds/birds, fluttering flags, rotating Persian wheels, flowing pipes/winds, rain, bobbing boats, swaying trees). All ambient CSS animations live in `assets/css/app.css` and are disabled automatically under `prefers-reduced-motion: reduce`, `html.low-g`, or the stage's **Pause/Play motion** toggle (`[data-motion-toggle]`).
+
+| Theme | Scene | File | Syllabus links |
+|---|---|---|---|
+| T12 | 01 An Indian hill fort in section | `src/modules/history/cutaway-t12.js` | O1, O2, O3 |
+| T12 | 02 Artisan town & Persian wheel | `src/modules/history/cutaway-t12.js` | O3, O4, O5 |
+| T13 | 01 Indian Ocean monsoon port | `src/modules/history/cutaway-t13.js` | O1, O2, O4 |
+| T13 | 02 Caravan pass & Nalanda-type monastery | `src/modules/history/cutaway-t13.js` | O1, O2, O3 |
+| T14 | 01 Authority in a living street | `src/modules/politics/cutaway-t14.js` | O3, O4, O5 |
+| T15 | 01 Inside a school-fair juice stall | `src/modules/economics/cutaway-t15.js` | O1, O2, O5 |
+| T16 | 01 Household financial house | `src/modules/economics/cutaway-t16.js` | O1, O2, O3, O4 |
+

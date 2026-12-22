@@ -26,6 +26,8 @@ i18n.register({
   'cut.section': b('Drawing', 'चित्र'), 'cut.scale': b('Scale bar (metres)', 'पैमाना (मीटर)'), 'cut.zoomNow': b('View width {w} m', 'दृश्य की चौड़ाई {w} मी.'),
   'cut.syllabus': b('Syllabus links', 'पाठ्यक्रम से जुड़ाव'), 'cut.intro': b('Choose a pin, a person or a set piece.', 'कोई पिन, व्यक्ति या विशेष दृश्य चुनें।'),
   'cut.pinSel': b('Pin {n}', 'पिन {n}'),
+  'cut.motion.pause': b('Pause motion', 'एनीमेशन रोकें'),
+  'cut.motion.play': b('Play motion', 'एनीमेशन चलाएँ'),
 });
 
 const REDUCED = () => !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -69,7 +71,7 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
   state.read ??= {};
   let scene, world, cam, camTo = null, anim = null, active = false, rafId = 0, alive = true, lastTs = 0;
   let layerOn = {}, moves = {}, sel = null, follow = null, tour = null, act = null, dragFollowOff = false;
-  let persons = [];
+  let persons = [], paused = false;
   let stageW = 800, stageH = 450, camDirty = true;
 
   const root = h('section', { class: 'cut', 'data-cutaway': '' });
@@ -81,7 +83,22 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
   leaders.setAttribute('class', 'cut-leaders'); leaders.setAttribute('viewBox', '0 0 100 100'); leaders.setAttribute('preserveAspectRatio', 'none'); leaders.setAttribute('aria-hidden', 'true');
   const hud = h('div', { class: 'cut-hud' });
   const scaleEl = h('div', { class: 'cut-scale', 'aria-hidden': 'true' });
+  const motionBtn = h('button', {
+    type: 'button', class: 'cut-btn cut-motion-btn', 'data-motion-toggle': '',
+    'aria-pressed': 'false', 'data-k-aria': 'cut.motion.pause', 'data-k-title': 'cut.motion.pause',
+    onclick: () => { playTap(); setPaused(!paused); },
+  }, '⏸');
+  function setPaused(v) {
+    paused = !!v;
+    stage.classList.toggle('cut-paused', paused);
+    motionBtn.textContent = paused ? '▶' : '⏸';
+    motionBtn.setAttribute('aria-pressed', String(paused));
+    const k = paused ? 'cut.motion.play' : 'cut.motion.pause';
+    motionBtn.dataset.kAria = k; motionBtn.dataset.kTitle = k;
+    motionBtn.setAttribute('aria-label', t(k)); motionBtn.setAttribute('title', t(k));
+  }
   const zoom = h('div', { class: 'cut-zoom' },
+    motionBtn,
     ...[['cut.zoomIn', '+', () => zoomBy(0.6)], ['cut.zoomOut', '−', () => zoomBy(1 / 0.6)], ['cut.fit', '⤢', () => fit(true)]].map(([k, g, f]) => h('button', { type: 'button', class: 'cut-btn', 'data-k-aria': k, 'data-k-title': k, onclick: () => { playTap(); f(); } }, g)));
   stage.append(svgHost, leaders, pinLayer, hud, scaleEl, zoom);
   const hint = h('p', { class: 'cut-hint note', 'data-k': 'cut.hint' });
@@ -223,9 +240,12 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
       html = '';
     } else {
       const read = Object.keys(state.read[scene.id] || {}).length;
+      const pct = Math.round((read / Math.max(1, scene.pins.length)) * 100);
       html = `<h3>${bi(scene.title, false)}</h3><p class="cut-kick">${bi(scene.kicker, false)}</p><div class="cut-text">${bi(scene.blurb)}</div>
         <p class="note cut-prov"><strong>${esc(t(`cut.prov.${scene.provenance}`))}.</strong> ${bi(scene.note, false)}</p>
-        <p class="cut-lo">${esc(t('cut.syllabus'))}: ${esc(scene.syllabus.join(' · '))}</p><p class="cut-progress">${esc(t('cut.read', { n: read, m: scene.pins.length }))}</p><p class="note">${esc(t('cut.intro'))}</p>`;
+        <p class="cut-lo">${esc(t('cut.syllabus'))}: ${esc(scene.syllabus.join(' · '))}</p>
+        <div class="cut-progress-wrap"><div class="cut-progress-bar" aria-hidden="true"><div class="cut-progress-fill" style="width:${pct}%"></div></div><span class="cut-progress">${esc(t('cut.read', { n: read, m: scene.pins.length }))}</span></div>
+        <p class="note">${esc(t('cut.intro'))}</p>`;
     }
     if (tour) {
       const p = scene.pins.find((q) => q.id === scene.tour[tour.i]);
@@ -233,6 +253,7 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
         <div class="row"><button type="button" class="btn" data-act="tourPrev">${esc(t('cut.prev'))}</button><button type="button" class="btn" data-act="tourNext">${esc(t('cut.next'))}</button><button type="button" class="btn" data-act="tourStop">${esc(t('cut.tour.stop'))}</button></div>`;
     }
     info.innerHTML = html;
+    if (!REDUCED() && !paused) { info.classList.remove('cut-enter'); void info.offsetWidth; info.classList.add('cut-enter'); }
   }
   info.addEventListener('click', (e) => {
     const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return; playTap();
@@ -281,10 +302,15 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
 
   // ---------------------------------------------------------------- people motion
   function positionPersons() {
-    persons.forEach((p) => { p.el.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`); p.el.querySelector('.fig').setAttribute('transform', `scale(${p.face} 1)`); p.el.classList.toggle('on', follow === p.def.id); });
+    persons.forEach((p) => {
+      p.el.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`);
+      p.el.querySelector('.fig').setAttribute('transform', `scale(${p.face} 1)`);
+      p.el.classList.toggle('on', follow === p.def.id);
+      p.el.classList.toggle('walking', p.phase === 'walk' && !paused && !REDUCED());
+    });
   }
   function tickPersons(now) {
-    if (REDUCED()) return;
+    if (REDUCED() || paused) return;
     for (const p of persons) {
       const stops = p.def.stops; if (stops.length < 2) continue;
       if (p.phase === 'dwell') { if (now - p.t0 > (p.def.dwell || 3600)) { const nx = stops[(p.i + 1) % stops.length]; p.from = { x: p.x, y: p.y }; p.to = nx; p.t0 = now; p.phase = 'walk'; p.dur = Math.max(1200, (Math.hypot(nx.x - p.x, nx.y - p.y) / (p.def.speed || 7)) * 1000); p.face = nx.x >= p.x ? 1 : -1; } }
@@ -302,8 +328,8 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
     tickPersons(now);
     if (camTo) { const k = clamp((now - camTo.t0) / camTo.ms, 0, 1), e = 1 - (1 - k) ** 3; cam.cx = camTo.from.cx + (camTo.to.cx - camTo.from.cx) * e; cam.cy = camTo.from.cy + (camTo.to.cy - camTo.from.cy) * e; cam.w = camTo.from.w + (camTo.to.w - camTo.from.w) * e; camDirty = true; if (k >= 1) camTo = null; }
     else if (follow) { const p = persons.find((q) => q.def.id === follow); if (p) { cam.cx += (p.x - cam.cx) * 0.14; cam.cy += (p.y - 1 - cam.cy) * 0.14; camDirty = true; } }
-    if (tour && !REDUCED() && now > tour.due) tourGo(tour.i + 1);
-    if (act && !REDUCED() && now > act.due && act.i < scene.actions.find((q) => q.id === act.id).steps.length - 1) gotoStep(act.i + 1);
+    if (tour && !REDUCED() && !paused && now > tour.due) tourGo(tour.i + 1);
+    if (act && !REDUCED() && !paused && now > act.due && act.i < scene.actions.find((q) => q.id === act.id).steps.length - 1) gotoStep(act.i + 1);
     if (camDirty) applyCam();
     rafId = raf(tick);
   }
@@ -351,7 +377,7 @@ export function createCutaway({ scenes, state, onChange = () => {}, loId = '' })
     relabel() { renderScenes(); renderLists(); renderInfo(); i18n.apply(root); stage.setAttribute('aria-label', t('cut.stage.aria')); placePins(view()); pinLayer.querySelectorAll('[data-pin]').forEach((el) => { const p = scene.pins.find((q) => q.id === el.dataset.pin); el.setAttribute('aria-label', `${t('cut.pinSel', { n: p.n })}: ${i18n.pair(p.title.en, p.title.hi)}`); }); applyCam(); },
     destroy() { alive = false; active = false; if (rafId) caf(rafId); ro?.disconnect(); },
     // test / automation hooks (no DOM timing needed)
-    api: { selectPin, startFollow, startAction, gotoStep, startTour, tourGo, stopTour, endAction, flyTo, zoomBy, fit, loadScene, stepPerson: (id, d) => stepPerson(persons.find((q) => q.def.id === id), d), setLayer(id, on) { layerOn[id] = on; applyLayers(); } },
-    debug: () => ({ scene: scene.id, cam: { ...cam }, view: view(), layers: { ...layerOn }, moves: { ...moves }, sel, follow, tour: tour && { ...tour }, act: act && { ...act }, read: { ...(state.read[scene.id] || {}) }, people: persons.map((p) => ({ id: p.def.id, i: p.i, x: p.x, y: p.y })) }),
+    api: { selectPin, startFollow, startAction, gotoStep, startTour, tourGo, stopTour, endAction, flyTo, zoomBy, fit, loadScene, setPaused, stepPerson: (id, d) => stepPerson(persons.find((q) => q.def.id === id), d), setLayer(id, on) { layerOn[id] = on; applyLayers(); } },
+    debug: () => ({ scene: scene.id, paused, cam: { ...cam }, view: view(), layers: { ...layerOn }, moves: { ...moves }, sel, follow, tour: tour && { ...tour }, act: act && { ...act }, read: { ...(state.read[scene.id] || {}) }, people: persons.map((p) => ({ id: p.def.id, i: p.i, x: p.x, y: p.y })) }),
   };
 }

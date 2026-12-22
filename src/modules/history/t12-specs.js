@@ -96,11 +96,11 @@ export const regionalPolitiesMap = {
 export const fortBuilder = {
   id: 'T12.L2',
   objective: b('Design an Indian hill fort balancing bastions, bent defensive gates, double walls, rainwater cisterns and grain storage against long sieges.', 'लंबे घेरे से बचने के लिए बुर्ज, टेढ़े द्वार, दोहरी प्राचीर, वर्षा-जल कुंड व अन्न भंडार के साथ भारतीय पहाड़ी दुर्ग का डिज़ाइन बनाएँ।'),
-  note: { kind: 'reconstruction', en: 'Inspired by Chittorgarh, Kumbhalgarh, Raigad and Golconda fort engineering; paired with 3D model.', hi: 'चित्तौड़गढ़, कुंभलगढ़, रायगढ़ व गोलकोंडा के दुर्ग अभियांत्रिकी से प्रेरित; 3D मॉडल सहित।' },
+  note: { kind: 'reconstruction', en: 'Simplified schematic inspired by Chittorgarh, Kumbhalgarh, Raigad and Golconda fort engineering. Scores are invented teaching indices, not historical siege probabilities.', hi: 'चित्तौड़गढ़, कुंभलगढ़, रायगढ़ व गोलकोंडा से प्रेरित सरल रेखाचित्र। स्कोर काल्पनिक शिक्षण सूचक हैं, वास्तविक घेराबंदी संभावना नहीं।' },
   init: () => ({ bastions: 4, bentGate: true, cisterns: 3, granaryMonths: 8, doubleWall: true }),
   controls: [
     { id: 'bastions', type: 'slider', label: b('Corner/flank bastions (burj)', 'बुर्ज संख्या'), min: 2, max: 8, step: 1 },
-    { id: 'bentGate', type: 'toggle', label: b('Zig-zag bent gate (stops elephant charges)', 'टेढ़ा मुख्य द्वार (हाथी हमले रोकने हेतु)') },
+    { id: 'bentGate', type: 'toggle', label: b('Zig-zag bent gate (slows charges)', 'टेढ़ा मुख्य द्वार (सीधे हमले धीमे करे)') },
     { id: 'doubleWall', type: 'toggle', label: b('Double concentric inner rampart', 'दोहरी भीतरी प्राचीर') },
     { id: 'cisterns', type: 'slider', label: b('Rock-cut rainwater cisterns (baori/tanka)', 'वर्षा जल कुंड / बावड़ी'), min: 0, max: 5, step: 1 },
     { id: 'granaryMonths', type: 'slider', label: b('Stored grain supply (months)', 'अन्न भंडार (महीने)'), min: 2, max: 14, step: 2 },
@@ -119,11 +119,11 @@ export const fortBuilder = {
     if (S.bentGate) g += `<path d="M210,218 L210,235 L252,235" fill="none" stroke="#1e293b" stroke-width="6"/><text class="txt sm b" x="230" y="210" text-anchor="middle">${esc(P('Bent gate', 'टेढ़ा द्वार'))}</text>`;
     for (let i = 0; i < S.cisterns; i++) g += `<rect x="${145 + i * 32}" y="135" width="22" height="22" rx="3" fill="#0284c7" stroke="#fff"/>`;
     g += `<rect x="180" y="84" width="100" height="34" rx="4" fill="#a16207"/><text class="txt sm b" x="230" y="105" text-anchor="middle" fill="#fff">${esc(P('Granary', 'अन्नागार'))}</text>`;
-    // Score readouts on right
+    // Score readouts on right (explicitly toy indices)
     const col = f.overall >= 75 ? '#146c2e' : f.overall >= 50 ? '#d97706' : '#c0392b';
-    g += `<text class="txt b" x="505" y="68" text-anchor="middle">${esc(P('Defence', 'रक्षा'))}: ${f.defence}%</text>`;
-    g += `<text class="txt b" x="505" y="108" text-anchor="middle">${esc(P('Siege endurance', 'घेराबंदी सहन'))}: ${f.siegeEndurance}%</text>`;
-    g += `<text class="txt b" x="505" y="158" text-anchor="middle" fill="${col}">${esc(P('Overall fort score', 'कुल दुर्ग स्कोर'))}: ${f.overall}%</text>`;
+    g += `<text class="txt b" x="505" y="68" text-anchor="middle">${esc(P('Defence index', 'रक्षा सूचक'))}: ${f.defence}</text>`;
+    g += `<text class="txt b" x="505" y="108" text-anchor="middle">${esc(P('Supply index', 'आपूर्ति सूचक'))}: ${f.siegeEndurance}</text>`;
+    g += `<text class="txt b" x="505" y="158" text-anchor="middle" fill="${col}">${esc(P('Model score (toy)', 'मॉडल स्कोर (काल्पनिक)'))}: ${f.overall}</text>`;
     return {
       plate: {
         src: 'assets/images/plates/t12-fort.jpg',
@@ -131,15 +131,15 @@ export const fortBuilder = {
         hi: 'पहाड़ी दुर्ग रक्षा-व्यवस्था: गोलाकार बुर्ज, टेढ़े हाथीपोल द्वार व सीढ़ीदार जल बावड़ी पर टैप करें।',
         spots: [
           { x: 16, y: 64, en: '8 Flank Bastions + Double Rampart', hi: '8 बुर्ज व दोहरी प्राचीर', detail: b('Layered circular bastions give defenders cross-fire coverage.', 'गोलाकार बुर्ज व दोहरी दीवारें चारों ओर से रक्षकों को सुरक्षित कोण देती हैं।'), set: { bastions: 8, doubleWall: true } },
-          { x: 56, y: 44, en: 'Zig-Zag Bent Gate (Hathipol)', hi: 'टेढ़ा द्वार (हाथीपोल)', detail: b('Sharp 90° turn breaks war-elephant ramming charges instantly.', '90° का मोड़ भारी दरवाज़ों पर हाथी के सीधे प्रहार का वेग तोड़ देता है।'), set: { bentGate: true } },
-          { x: 82, y: 78, en: '5 Baori Cisterns + 12-Mo Granary', hi: '5 जल बावड़ी व 12 माह अन्न', detail: b('Captured monsoon rock cisterns beside vaulted granary outlast dry-season sieges.', 'चट्टानी वर्षा-जल कुंड व अन्न भंडार लंबी घेराबंदी में भी जीवन बचाते हैं।'), set: { cisterns: 5, granaryMonths: 12 } },
+          { x: 56, y: 44, en: 'Zig-Zag Bent Gate (Hathipol)', hi: 'टेढ़ा द्वार (हाथीपोल)', detail: b('Sharp 90° turn breaks war-elephant ramming momentum.', '90° का मोड़ भारी दरवाज़ों पर हाथी के सीधे प्रहार का वेग कम करता है।'), set: { bentGate: true } },
+          { x: 82, y: 78, en: '5 Baori Cisterns + 12-Mo Granary', hi: '5 जल बावड़ी व 12 माह अन्न', detail: b('Captured monsoon rock cisterns beside vaulted granary support longer defence.', 'चट्टानी वर्षा-जल कुंड व अन्न भंडार लंबी घेराबंदी में सहारा देते हैं।'), set: { cisterns: 5, granaryMonths: 12 } },
         ],
       },
       svg: `<svg viewBox="0 0 640 250" class="chart" role="img" xmlns="http://www.w3.org/2000/svg">${g}</svg>`,
-      aria: `Fort design score ${f.overall}%: defence ${f.defence}%, endurance ${f.siegeEndurance}%`,
+      aria: `Illustrative fort index ${f.overall}: defence ${f.defence}, supply ${f.siegeEndurance}`,
       lines: [
-        { en: `Fort readiness ${f.overall}% (Wall defence ${f.defence}%, Water & grain siege survival ${f.siegeEndurance}%).`, hi: `दुर्ग तत्परता ${f.overall}% (प्राचीर रक्षा ${f.defence}%, जल व अन्न सहनशक्ति ${f.siegeEndurance}%)।`, cls: f.overall >= 75 ? 'balanced' : 'warn' },
-        b('Forts rarely fell to direct wall assault—most sieges hinged on whether cisterns and granaries lasted until monsoon.', 'अधिकतर दुर्ग सीधी दीवार टूटने से नहीं, बल्कि जल और अन्न समाप्त होने पर ही घिरते थे।'),
+        { en: `Toy model index: ${f.overall}/100 (Wall defence ${f.defence}, Water & grain ${f.siegeEndurance}). These invented weights illustrate design trade-offs, not real siege outcomes.`, hi: `काल्पनिक मॉडल सूचक: ${f.overall}/100 (प्राचीर रक्षा ${f.defence}, जल व अन्न ${f.siegeEndurance})। ये काल्पनिक भार डिज़ाइन संतुलन दिखाते हैं, वास्तविक युद्ध परिणाम नहीं।`, cls: f.overall >= 75 ? 'balanced' : 'warn' },
+        b('Real sieges also depended on alliances, leadership, relief armies, disease and treason — water and grain were critical, though not the only factors.', 'वास्तविक घेराबंदी गठबंधन, नेतृत्व, सहायक सेना, बीमारी और राजनीति पर भी निर्भर करती थी — जल व अन्न महत्त्वपूर्ण थे, पर अकेले कारक नहीं।'),
       ],
     };
   },
@@ -248,13 +248,14 @@ const BHAKTI_SAINTS = [
 export const bhaktiNetwork = {
   id: 'T12.L4',
   objective: b('Map how Bhakti and Sufi traditions travelled across regions from South to North and East India, challenging caste/ritual barriers through vernacular devotion.', 'मानचित्र पर देखें कि भक्ति व सूफी परंपराएँ दक्षिण से उत्तर व पूर्व भारत में कैसे फैलीं और लोकभाषा द्वारा समता का संदेश दिया।'),
-  note: { kind: 'documented', en: 'Approximate centres mapped on datta07/INDIAN-SHAPEFILES; dates span 7th to 17th centuries CE.', hi: '7वीं से 17वीं सदी ई. तक के प्रमुख केंद्र मानचित्र पर दर्शाए गए हैं।' },
+  note: { kind: 'documented', en: 'Approximate centres mapped on modern state outlines; traditions spanned roughly the 6th to 17th centuries CE. Dashed spokes show broad cultural links, not one single travel route.', hi: 'आधुनिक राज्य रूपरेखा पर अनुमानित केंद्र; परंपराएँ लगभग 6वीं से 17वीं सदी ई. तक फैलीं। बिंदुकित रेखाएँ व्यापक सांस्कृतिक संवाद दिखाती हैं, कोई एक यात्रा-मार्ग नहीं।' },
   init: () => ({ focus: 'warkari' }),
   controls: [{ id: 'focus', type: 'chips', label: b('Saint / movement', 'संत / परंपरा चुनें'), options: BHAKTI_SAINTS.map((s) => ({ id: s.id, en: s.en.split(' (')[0], hi: s.hi.split(' (')[0] })) }],
   view(S) {
     const cur = BHAKTI_SAINTS.find((x) => x.id === S.focus) || BHAKTI_SAINTS[0];
-    const paths = [{ coords: BHAKTI_SAINTS.map((x) => [x.lon, x.lat]), stroke: '#c026d3', width: 2.8, dash: '6 4' }];
-    const markers = BHAKTI_SAINTS.map((x) => ({ lon: x.lon, lat: x.lat, r: x.id === S.focus ? 9.5 : 5.5, fill: x.id === S.focus ? '#9333ea' : '#64748b', pulse: x.id === S.focus, label: x.id === S.focus ? { en: x.en.split(' (')[0], hi: x.hi.split(' (')[0] } : null }));
+    // Connect the selected centre loosely to others as dialogue links rather than implying one chronological straight road.
+    const paths = BHAKTI_SAINTS.filter((x) => x.id !== cur.id).map((x) => ({ coords: [[cur.lon, cur.lat], [x.lon, x.lat]], stroke: '#c026d3', width: 1.5, dash: '5 5' }));
+    const markers = BHAKTI_SAINTS.map((x) => ({ lon: x.lon, lat: x.lat, r: x.id === S.focus ? 9.5 : 5.8, fill: x.id === S.focus ? '#9333ea' : '#64748b', pulse: x.id === S.focus, label: x.id === S.focus ? { en: x.en.split(' (')[0], hi: x.hi.split(' (')[0] } : null }));
     const svg = indiaMapSvg({ w: 640, h: 410, paths, markers, aria: `Bhakti network map highlighting ${cur.en}` });
     return {
       plate: {
@@ -262,20 +263,20 @@ export const bhaktiNetwork = {
         en: 'Bhakti community gathering in spoken vernaculars — tap pins to spotlight Warkari, Kabir/Ravidas or Guru Nanak traditions.',
         hi: 'लोकभाषा में भक्ति कीर्तन समागम — वारकरी, कबीर/रविदास व गुरु नानक परंपरा देखने हेतु पिन पर टैप करें।',
         spots: [
-          { x: 26, y: 54, en: 'Maharashtra Warkari Abhangs', hi: 'महाराष्ट्र वारकरी अभंग', detail: b('Jnaneshwar, Tukaram & Janabai carried Marathi verse to pilgrims across castes.', 'ज्ञानेश्वर, तुकाराम व जनाबाई ने मराठी अभंगों से समता का संदेश दिया।'), set: { focus: 'warkari' } },
+          { x: 26, y: 54, en: 'Maharashtra Warkari Abhangs', hi: 'महाराष्ट्र वारकरी अभंग', detail: b('Jnaneshwar, Tukaram & Janabai carried Marathi verse to pilgrims across communities.', 'ज्ञानेश्वर, तुकाराम व जनाबाई ने मराठी अभंगों से समता का संदेश दिया।'), set: { focus: 'warkari' } },
           { x: 54, y: 48, en: 'Varanasi Nirguna Verse (Kabir/Ravidas)', hi: 'कबीर व रविदास (वाराणसी)', detail: b('Artisan-poets challenged empty ritual and caste division in sharp couplets.', 'बुनकर व चर्मकार संतों ने दोहों से आडंबर व जाति-भेद को चुनौती दी।'), set: { focus: 'kabir' } },
-          { x: 80, y: 60, en: 'Punjab Langar Equality (Guru Nanak)', hi: 'गुरु नानक व लंगर (पंजाब)', detail: b('Shared community meals made social equality everyday lived practice.', 'साझा लंगर ने समानता को कविता से दैनिक जीवन में उतारा।'), set: { focus: 'nanak' } },
+          { x: 80, y: 60, en: 'Punjab Langar Equality (Guru Nanak)', hi: 'गुरु नानक व लंगर (पंजाब)', detail: b('Shared community meals made social equality everyday practice.', 'साझा लंगर ने समानता को कविता से दैनिक जीवन में उतारा।'), set: { focus: 'nanak' } },
         ],
       },
       svg,
       aria: cur.en,
       lines: [
         { en: cur.en, hi: cur.hi, cls: 'balanced' },
-        b('Common thread across every centre: devotion open to all castes and women, sung in everyday spoken languages, shared via pilgrims, Langars & Namghars.', 'सभी केंद्रों का साझा सूत्र: हर जाति व महिला के लिए खुली भक्ति, लोकभाषा में गीत, व लंगर/नामघर जैसे साझा मंच।'),
+        b('Many Bhakti and Sufi traditions questioned caste or ritual barriers and composed in spoken languages. However, practices varied by place and period, and social inequalities did not vanish everywhere.', 'कई भक्ति व सूफी परंपराओं ने जाति व कर्मकांड की सीमाओं पर प्रश्न उठाए और लोकभाषा में रचना की। किंतु व्यवहार स्थान और समय के साथ अलग था, और असमानता हर जगह समाप्त नहीं हुई।'),
       ],
     };
   },
-  discover: [b('Trace the dashed route from Tamil Nadu → Karnataka → Maharashtra → Rajasthan/UP/Punjab → Assam.', 'तमिलनाडु से कर्नाटक, महाराष्ट्र, उत्तर भारत और असम तक जाती बिंदुकित रेखा देखें।')],
+  discover: [b('Switch across Tamil Nadu, Karnataka, Maharashtra, Varanasi, Punjab and Assam. Notice why these centres are shown as a web of regional dialogues rather than one single line.', 'तमिलनाडु, कर्नाटक, महाराष्ट्र, वाराणसी, पंजाब व असम चुनें। देखें कि इन्हें एक सीधी रेखा के बजाय क्षेत्रीय संवाद के जाल के रूप में क्यों दिखाया गया है।')],
   predictions: [
     {
       id: 'p1',
@@ -305,16 +306,16 @@ export const bhaktiNetwork = {
 export const continuityTimeline = {
   id: 'T12.L5',
   objective: b('Distinguish continuities from changes in economy, agriculture, currency and state governance across 1000–1700 CE.', '1000–1700 ई. में अर्थव्यवस्था, कृषि, मुद्रा और राज्य शासन में निरंतरता तथा परिवर्तन की पहचान करें।'),
-  note: { kind: 'documented', en: 'Key economic and institutional shifts across seven centuries.', hi: 'सात शताब्दियों के प्रमुख आर्थिक व संस्थागत बदलाव।' },
+  note: { kind: 'documented', en: 'Overlapping themes across 1000–1700 CE. Labels show domains of continuity and change, not abrupt switches in a single year.', hi: '1000–1700 ई. में परस्पर जुड़ते विषय। लेबल निरंतरता व परिवर्तन के क्षेत्र दिखाते हैं, किसी एक वर्ष में अचानक बदलाव नहीं।' },
   init: () => ({ area: 'agri' }),
   controls: [{ id: 'area', type: 'chips', label: b('Domain of change', 'क्षेत्र चुनें'), options: [opt('agri', 'Agriculture & irrigation', 'कृषि व सिंचाई'), opt('money', 'Coins, Hundis & trade', 'मुद्रा, हुंडी व व्यापार'), opt('state', 'Village council vs state', 'ग्राम समाज व राज्य')] }],
   view(S) {
     const info = {
-      agri: { c: b('Continuity: Monsoon farming, village ploughs & traditional tanks.', 'निरंतरता: मानसूनी खेती, हल व पारंपरिक तालाब।'), ch: b('Change: Persian wheel (rahat) lifted well water deeper; New-World crops (potato, chilli, maize) arrived in 16th–17th c.', 'परिवर्तन: रहट (पर्शियन व्हील) से गहरे कुओं से सिंचाई; 16वीं–17वीं सदी में आलू, मिर्च, मक्का जैसी नई फसलें आईं।') },
-      money: { c: b('Continuity: Indian spices, cotton textiles & coastal ports remained prized globally.', 'निरंतरता: भारतीय मसाले, सूती वस्त्र व तटीय बंदरगाह विश्व-प्रसिद्ध बने रहे।'), ch: b('Change: Standard silver tanka/rupaiya coins + Hundi (paper bills of exchange) linked Surat, Agra & Dhaka banks.', 'परिवर्तन: मानक चाँदी का टंका/रुपया और हुंडी (कागज़ी विनिमय पत्र) ने सूरत, आगरा व ढाका के व्यापार को जोड़ा।') },
-      state: { c: b('Continuity: Village panchayats & caste/craft guilds settled most daily local disputes.', 'निरंतरता: ग्राम पंचायतें व शिल्पी संघ रोज़मर्रा के स्थानीय विवाद सुलझाते रहे।'), ch: b('Change: Written land-revenue registers (zabt / Todar Mal surveys), gun-powder artillery & mansab/jagirdari ranks.', 'परिवर्तन: लिखित भूमि-राजस्व पंजिका (ज़ब्त प्रणाली), बारूद तोपखाना व मनसबदारी व्यवस्था आई।') },
+      agri: { c: b('Continuity: Monsoon farming, village ploughs & traditional tanks.', 'निरंतरता: मानसूनी खेती, हल व पारंपरिक तालाब।'), ch: b('Change: Persian wheel (rahat) expanded deeper well irrigation; New-World crops (potato, chilli, maize) spread from the 16th–17th c.', 'परिवर्तन: रहट (पर्शियन व्हील) से गहरे कुओं से सिंचाई बढ़ी; 16वीं–17वीं सदी से आलू, मिर्च, मक्का जैसी नई फसलें फैलीं।') },
+      money: { c: b('Continuity: Indian spices, cotton textiles & coastal ports remained active across regions.', 'निरंतरता: भारतीय मसाले, सूती वस्त्र व तटीय बंदरगाह सक्रिय बने रहे।'), ch: b('Change: Standardised silver tanka/rupaiya coins and Hundi (credit bills) widened links across Surat, Agra, Patna & Dhaka.', 'परिवर्तन: मानक चाँदी का टंका/रुपया व हुंडी (साख-पत्र) ने सूरत, आगरा, पटना व ढाका के व्यापार को जोड़ा।') },
+      state: { c: b('Continuity: Village assemblies & craft guilds handled many everyday local disputes.', 'निरंतरता: ग्राम सभाएँ व शिल्पी संघ अनेक स्थानीय विवाद सुलझाते रहे।'), ch: b('Change: Written land-revenue registers (zabt / surveys), artillery and mansab/jagirdari systems spread unevenly across regions.', 'परिवर्तन: लिखित भूमि-राजस्व पंजिका (ज़ब्त प्रणाली), तोपखाना व मनसबदारी व्यवस्था अलग क्षेत्रों में अलग ढंग से फैली।') },
     }[S.area];
-    const svg = `<svg viewBox="0 0 640 190" class="chart" role="img" xmlns="http://www.w3.org/2000/svg"><line x1="50" y1="95" x2="590" y2="95" stroke="var(--pri)" stroke-width="5"/><g data-set='{"area":"agri"}' role="button" tabindex="0"><circle cx="90" cy="95" r="${S.area === 'agri' ? 14 : 10}" fill="var(--pri)"/><text class="txt sm b" x="90" y="68" text-anchor="middle">1000 CE · ${esc(P('Farms & Rahat', 'कृषि व रहट'))}</text></g><g data-set='{"area":"money"}' role="button" tabindex="0"><circle cx="320" cy="95" r="${S.area === 'money' ? 14 : 10}" fill="var(--pri)"/><text class="txt sm b" x="320" y="68" text-anchor="middle">1350 CE · ${esc(P('Coins & Hundi', 'मुद्रा व हुंडी'))}</text></g><g data-set='{"area":"state"}' role="button" tabindex="0"><circle cx="550" cy="95" r="${S.area === 'state' ? 14 : 10}" fill="var(--pri)"/><text class="txt sm b" x="550" y="68" text-anchor="middle">1700 CE · ${esc(P('Panchayat & Zabt', 'पंचायत व ज़ब्त'))}</text></g><text class="txt b" x="320" y="148" text-anchor="middle">${esc(P('Both enduring village roots & accelerating innovations', 'ग्रामीण निरंतरता और तेज़ नवाचार दोनों एक साथ'))}</text></svg>`;
+    const svg = `<svg viewBox="0 0 640 190" class="chart" role="img" xmlns="http://www.w3.org/2000/svg"><line x1="50" y1="95" x2="590" y2="95" stroke="var(--pri)" stroke-width="5"/><g data-set='{"area":"agri"}' role="button" tabindex="0"><circle cx="110" cy="95" r="${S.area === 'agri' ? 14 : 10}" fill="var(--pri)"/><text class="txt sm b" x="110" y="68" text-anchor="middle">${esc(P('Farms & Rahat', 'कृषि व रहट'))}</text></g><g data-set='{"area":"money"}' role="button" tabindex="0"><circle cx="320" cy="95" r="${S.area === 'money' ? 14 : 10}" fill="var(--pri)"/><text class="txt sm b" x="320" y="68" text-anchor="middle">${esc(P('Coins & Hundi', 'मुद्रा व हुंडी'))}</text></g><g data-set='{"area":"state"}' role="button" tabindex="0"><circle cx="530" cy="95" r="${S.area === 'state' ? 14 : 10}" fill="var(--pri)"/><text class="txt sm b" x="530" y="68" text-anchor="middle">${esc(P('Panchayat & Zabt', 'पंचायत व ज़ब्त'))}</text></g><text class="txt sm mut" x="50" y="122">1000 CE</text><text class="txt sm mut" x="590" y="122" text-anchor="end">1700 CE</text><text class="txt b" x="320" y="154" text-anchor="middle">${esc(P('Continuity and change across seven centuries', 'सात शताब्दियों में निरंतरता और परिवर्तन'))}</text></svg>`;
     return {
       plate: {
         src: 'assets/images/plates/t12-heritage.jpg',

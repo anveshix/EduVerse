@@ -249,29 +249,41 @@ export function createLab(spec, themeId, { onDraw, onSpot, skipAuto3d = false } 
 }
 
 /** Tabbed module made of several labs; attaches lazy single-context 3D Diorama switching across tabs. */
-export function mountLabs(root, themeId, defs, tabs) {
+export function mountLabs(root, themeId, defs, tabs, { extraTabs = [] } = {}) {
   const labs = defs.map((d) => createLab(d, themeId));
   const dict = {}; defs.forEach((d, i) => { dict[`${themeId}.tab.${d.id}`] = tabs[i]; }); i18n.register(dict);
-  const ui = store.simState(`${themeId}.ui`, { tab: defs[0].id.replace(/\./g, '-') });
-  const sync3dTab = (tabId) => {
+  const allTabs = [
+    ...defs.map((d, i) => ({ id: d.id.replace(/\./g, '-'), key: `${themeId}.tab.${d.id}`, el: labs[i].el })),
+    ...extraTabs.map((t) => ({ id: t.id, key: t.key, el: t.el })),
+  ];
+  const ui = store.simState(`${themeId}.ui`, { tab: allTabs[0].id });
+  if (!allTabs.some((t) => t.id === ui.tab)) ui.tab = allTabs[0].id;
+  const syncTabs = (tabId) => {
     labs.forEach((l, idx) => {
       if (defs[idx].id.replace(/\./g, '-') === tabId) l.enable3d?.();
       else l.disable3d?.();
     });
+    extraTabs.forEach((t) => {
+      if (t.id === tabId) t.enable?.();
+      else t.disable?.();
+    });
   };
   const tb = mkTabs({
     active: ui.tab,
-    onChange: (id) => { ui.tab = id; store.saveSim(); sync3dTab(id); },
-    tabs: defs.map((d, i) => ({ id: d.id.replace(/\./g, '-'), key: `${themeId}.tab.${d.id}`, el: labs[i].el })),
+    onChange: (id) => { ui.tab = id; store.saveSim(); syncTabs(id); },
+    tabs: allTabs,
   });
   root.append(tb.root); i18n.apply(root);
-  sync3dTab(ui.tab);
+  syncTabs(ui.tab);
   return {
     // Keep the existing tab/lab lifecycle while allowing a theme to attach companions to a specific LO.
     lab(id) { const index = defs.findIndex((d) => d.id === id); return index < 0 ? null : labs[index]; },
-    relabel() { labs.forEach((l) => l.relabel()); i18n.apply(root); },
-    destroy() { labs.forEach((l) => l.destroy?.()); },
-    debug: () => Object.fromEntries(labs.map((l, i) => [defs[i].id, l.debug()])),
+    relabel() { labs.forEach((l) => l.relabel()); extraTabs.forEach((t) => t.relabel?.()); i18n.apply(root); },
+    destroy() { labs.forEach((l) => l.destroy?.()); extraTabs.forEach((t) => t.destroy?.()); },
+    debug: () => ({
+      ...Object.fromEntries(labs.map((l, i) => [defs[i].id, l.debug()])),
+      ...Object.fromEntries(extraTabs.filter((t) => t.debug).map((t) => [t.id, t.debug()])),
+    }),
   };
 }
 

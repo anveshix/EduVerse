@@ -2660,8 +2660,8 @@
      "id": "bentGate",
      "type": "toggle",
      "label": {
-      "en": "Zig-zag bent gate (stops elephant charges)",
-      "hi": "टेढ़ा मुख्य द्वार (हाथी हमले रोकने हेतु)"
+      "en": "Zig-zag bent gate (slows charges)",
+      "hi": "टेढ़ा मुख्य द्वार (सीधे हमले धीमे करे)"
      }
     },
     {
