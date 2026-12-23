@@ -308,6 +308,10 @@ export const UI_CORE = {
     "en": "Spin 3D",
     "hi": "3D घुमाएँ"
   },
+  "pb.btn.labels": {
+    "en": "Labels",
+    "hi": "लेबल"
+  },
   "bar.sound": {
     "en": "Sound",
     "hi": "ध्वनि"
