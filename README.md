@@ -1,5 +1,7 @@
 # EduVerse: Class IX Social Science visualiser (CBSE 087, 2026-27)
 
+**[▶ Open Live Site — https://anveshix.github.io/EduVerse/](https://anveshix.github.io/EduVerse/)**
+
 Interactive, bilingual (English / हिन्दी / English + हिन्दी) learning labs bound to the CBSE Class IX Social Science syllabus. Static ES modules, no bundler, no backend, no login, no ads, no tracking. Works on GitHub Pages or any static host, and offline after the first visit.
 
 ## Run

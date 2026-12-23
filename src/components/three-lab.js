@@ -37,6 +37,20 @@ export function attachThreeStage(labEl, getState, create3dView, { ariaKey = 'pb.
     },
   }, t('pb.btn.spin'));
 
+  const labelsBtn = h('button', {
+    type: 'button',
+    class: 'btn ghost vr-btn',
+    'data-k': 'pb.btn.labels',
+    'aria-pressed': 'true',
+    onclick: () => {
+      playTap();
+      if (!api) return;
+      const next = api.setShowLabels(!api.isShowLabels());
+      labelsBtn.setAttribute('aria-pressed', String(next));
+      view3dObj?.place?.(!api.isStereo() && next);
+    },
+  }, t('pb.btn.labels'));
+
   const stereoBtn = h('button', {
     type: 'button',
     class: 'btn ghost vr-btn',
@@ -91,6 +105,7 @@ export function attachThreeStage(labEl, getState, create3dView, { ariaKey = 'pb.
       api?.preset(p);
     }, 'btn ghost')),
     spinBtn,
+    labelsBtn,
     tourBtn,
     stereoBtn,
     xrBtn);
@@ -133,7 +148,7 @@ export function attachThreeStage(labEl, getState, create3dView, { ariaKey = 'pb.
     inspectPill.hidden = true; tourPill.hidden = true;
     view3d.classList.remove('gl-stereo');
     delete view3d.dataset.tourFocus;
-    stereoBtn.setAttribute('aria-pressed', 'false'); spinBtn.setAttribute('aria-pressed', 'false');
+    stereoBtn.setAttribute('aria-pressed', 'false'); spinBtn.setAttribute('aria-pressed', 'false'); labelsBtn.setAttribute('aria-pressed', 'true');
     view3d.hidden = true; presets.hidden = true;
   }
 
@@ -154,7 +169,7 @@ export function attachThreeStage(labEl, getState, create3dView, { ariaKey = 'pb.
           reducedMotion: store.get().reducedMotion,
           vrStage: true,
           onTick: (now) => view3dObj?.tick?.(now),
-          onAfterRender: (stereoOn) => view3dObj?.place?.(!stereoOn),
+          onAfterRender: (stereoOn, showLabels = true) => view3dObj?.place?.(!stereoOn && showLabels),
           onPick: (info) => { showInspect(info); onInspect?.(info); },
         });
         if (stale()) { sceneApi.dispose(); return; }
