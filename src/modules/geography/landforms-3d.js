@@ -117,7 +117,7 @@ export function createLandform3d(api, labelHost) {
         return enableShadow(g);
       };
       group.add(makeBarchan(-2.8, -0.9, 1.08), makeBarchan(2.2, 1.4, 0.9), makeBarchan(3.2, -2.3, 0.72));
-      addLabel(new THREE.Vector3(-2.6, 0.4 + stage * 0.8, -0.9), 'Barchan Sand Dune', 'बरखान बालू-टिब्बा', true);
+      addLabel(new THREE.Vector3(-2.6, 0.4 + stage * 0.8, -0.9), 'Barchan sand dune', 'बरखान बालू-टिब्बा', true);
     } else if (agent === 'glacier') {
       const rockMat = pbrMat(THREE, 'granite', { color: 0x8e8d88, fallback: 0x6f6e6a, rough: 0.92, repeat: [2, 2], bump: 0.08 });
       const iceMat = pbrMat(THREE, 'ice', { color: 0xd8f3ff, fallback: 0xc2ebff, rough: 0.22, metal: 0.1, repeat: [2, 3], bump: 0.05 });
@@ -135,8 +135,8 @@ export function createLandform3d(api, labelHost) {
       const moraine = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.45, 10, 20, Math.PI), rockMat);
       moraine.rotation.x = Math.PI / 2; moraine.position.set(0, -2.05, 4.1);
       group.add(glacier, moraine);
-      addLabel(new THREE.Vector3(0, 0.7, 0), 'U-Shaped Glacier Valley', 'U-आकार की हिमनद घाटी', true);
-      addLabel(new THREE.Vector3(0, -1.25, 4.1), 'Terminal Moraine', 'अंतिम हिमोढ़');
+      addLabel(new THREE.Vector3(0, 0.7, 0), 'U-shaped glacier valley', 'U-आकार की हिमनद घाटी', true);
+      addLabel(new THREE.Vector3(0, -1.25, 4.1), 'Terminal moraine', 'अंतिम हिमोढ़');
     } else {
       // Groundwater / Karst Limestone Cavern with stalactites, stalagmites & underground blue river
       const limeMat = pbrMat(THREE, 'limestone', { color: 0xd8d2c3, fallback: 0xbcb8ad, rough: 0.9, transparent: true, opacity: 0.52, depthWrite: false });
