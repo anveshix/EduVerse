@@ -111,9 +111,11 @@ export function createHarappan3d(api, labelHost) {
         const h = 1.05 + ((r + c) % 2) * 0.35;
         const house = box(1.85, h, 1.92, brick, x, -2.2 + h / 2, z);
         // Flat Indus roof parapet rim + recessed doorway
-        box(1.92, 0.14, 1.98, darkBrick, x, -2.2 + h + 0.05, z);
-        box(0.38, 0.58, 0.08, woodMat, x, -1.9, z + 0.96);
+        const parapet = box(1.92, 0.14, 1.98, darkBrick, x, -2.2 + h + 0.05, z);
+        const door = box(0.38, 0.58, 0.08, woodMat, x, -1.9, z + 0.96);
         pick(house, 'streets', 'Schematic neighbourhood block', 'योजनाबद्ध मोहल्ला खंड');
+        pick(parapet, 'streets', 'Schematic neighbourhood block', 'योजनाबद्ध मोहल्ला खंड');
+        pick(door, 'streets', 'Schematic neighbourhood block', 'योजनाबद्ध मोहल्ला खंड');
 
         for (let w = 0; w < plan.wells; w++) {
           const wx = x - 0.55 + w * 0.55, wz = z + 1.18;

@@ -10,8 +10,8 @@ export async function createScene(host, { lowGraphics = false, reducedMotion = f
   if (THREE.ACESFilmicToneMapping) { R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.08; }
   if (!lowGraphics && R.shadowMap) { R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; }
   const el = R.domElement; el.className = 'gl'; el.tabIndex = 0; el.style.cssText = 'cursor:grab;touch-action:none'; host.append(el);
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, 0.1, 260), stereo = new THREE.StereoCamera(); stereo.aspect = 0.5; stereo.eyeSep = 0.064;
-  const d0 = new THREE.Vector3(0, -0.55, 0), target = d0.clone(), gT = d0.clone(), iA = iv?.az ?? 0.58, iP = iv?.pol ?? 1.12, iR = iv?.r ?? 20.5;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.1, 260), stereo = new THREE.StereoCamera(); stereo.aspect = 0.5; stereo.eyeSep = 0.064;
+  const d0 = new THREE.Vector3(0, -0.6, 0), target = d0.clone(), gT = d0.clone(), iA = iv?.az ?? 0.58, iP = iv?.pol ?? 1.15, iR = iv?.r ?? 21;
   const v = { az: iA, pol: iP, r: iR }, g = { az: iA, pol: iP, r: iR };
   let raf = 0, dirty = true, tw = null, dead = false, lost = false, rot = autoRotate && !reducedMotion, stOn = false, xr = null, gB = null, gOn = false, drag = false, hov = 0, sL = true, rig = null, aM = atmosphere || (vrStage ? 'daylight' : 'transparent');
   const own = [], pks = [], rc = new THREE.Raycaster(), ptr = new THREE.Vector2(), sz = () => [host.clientWidth || 600, host.clientHeight || 380];
