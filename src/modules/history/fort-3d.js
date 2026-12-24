@@ -1,6 +1,6 @@
-// T12.L2 3D Indian Hill Fort Cutaway — Authentic Deccan/Rajput/Maratha Fortification:
-// Basalt hill plateau, crenellated merlon ramparts (kangura), domed chhatri bastions (burj),
-// arched bent Hatipol gateway, stepped rock-cut baori cisterns, pillared Darbar & fluttering banners.
+// T12.L2 composite visual for a fictional hill-fort design exercise.
+// Geometry, materials, gate, stores, roof forms and vegetation are illustrative props,
+// not a reconstruction of one named fort, region or period.
 import * as i18n from '../../core/i18n.js';
 import { pbrMat, enableShadow } from '../../components/diorama/materials.js';
 import { buildDetailedTree, buildWaterPlane, buildPillar, placeLabelsSmart } from '../../components/diorama/props.js';
@@ -43,14 +43,14 @@ export function createFort3d(api, labelHost) {
     const woodMat = pbrMat(THREE, 'wood', { color: 0x6d3b1c, fallback: 0x552e16, rough: 0.88 });
     const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.86, roughness: 0.24 });
 
-    // Sculpted rocky basalt hill plateau + grassy fortress terrace
+    // Schematic rocky hill and terrace; not a surveyed site or evidence of a specific geology.
     const hill = new THREE.Mesh(new THREE.CylinderGeometry(6.3, 8.6, 2.7, 10), hillMat);
     hill.position.set(0, -1.78, 0); hill.receiveShadow = true; hill.castShadow = true;
     const terrace = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.3, 0.22, 10), plateauMat);
     terrace.position.set(0, -0.35, 0); terrace.receiveShadow = true;
     group.add(hill, terrace);
 
-    // Outer fort rampart walls + crenellated merlons (kangura)
+    // Illustrative perimeter walls and battlements; their arrangement is invented.
     const wallSpecs = [
       [0, 4.4, 9.6, 0.6, true], [0, -4.4, 9.6, 0.6, true],
       [-4.8, 0, 0.6, 8.8, false], [4.8, 0, 0.6, 8.8, false],
@@ -69,7 +69,7 @@ export function createFort3d(api, labelHost) {
       }
     }
 
-    // Optional inner double concentric defensive wall
+    // Optional inner wall; a design choice in this schematic model.
     if (S.doubleWall) {
       for (const [x, z, w, d] of [[0, 2.8, 5.8, 0.44], [0, -2.8, 5.8, 0.44], [-2.9, 0, 0.44, 5.6], [2.9, 0, 0.44, 5.6]]) {
         const m = new THREE.Mesh(new THREE.BoxGeometry(w, 1.85, d), darkStone);
@@ -78,7 +78,7 @@ export function createFort3d(api, labelHost) {
       }
     }
 
-    // Round corner & flank bastions (burj) crowned with Rajput/Deccan domed chhatri pavilions
+    // Schematic corner / flank bastions with decorative roof forms; not a regional type.
     const bCount = Math.min(8, Math.max(2, S.bastions || 4));
     for (let i = 0; i < bCount; i++) {
       const ang = (i / bCount) * Math.PI * 2 + Math.PI / 4;
@@ -98,7 +98,7 @@ export function createFort3d(api, labelHost) {
       }
     }
 
-    // Bent defensive gateway (Hatipol) with arched portal & studded timber double doors
+    // One illustrative bent entrance; not based on a specific named gate.
     if (S.bentGate) {
       const baffle = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.65, 0.56), darkStone);
       baffle.position.set(0, 0.5, 5.45); baffle.castShadow = true;
@@ -107,22 +107,22 @@ export function createFort3d(api, labelHost) {
       const door = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.15, 0.6), woodMat);
       door.position.set(0, 0.26, 5.45);
       group.add(baffle, lintel, door);
-      api.markPickable?.(baffle, { en: 'Bent Gateway (Hatipol Defence)', hi: 'टेढ़ा मुख्य द्वार (हाथीपोल सुरक्षा)' });
-      addLabel(new THREE.Vector3(0, 1.95, 5.45), 'Bent Defensive Gate', 'टेढ़ा मुख्य द्वार', true);
+      api.markPickable?.(baffle, { en: 'Illustrative bent entrance (schematic)', hi: 'उदाहरणात्मक टेढ़ा प्रवेश (योजनाबद्ध)' });
+      addLabel(new THREE.Vector3(0, 1.95, 5.45), 'One possible bent entrance', 'एक संभावित टेढ़ा प्रवेश', true);
     }
 
-    // Stepped rock-cut water cisterns / baoris inside fort
-    const cisCount = Math.max(0, Math.min(4, S.cisterns ?? 2));
+    // Generic illustrative water-store props; count and construction are not site evidence.
+    const cisCount = Math.max(0, Math.min(5, S.cisterns ?? 0));
     for (let i = 0; i < cisCount; i++) {
       const cx = -1.6 + i * 1.45;
       const rim = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.22, 1.22), stoneMat);
       rim.position.set(cx, -0.22, 1.35);
       const water = buildWaterPlane(THREE, 0.98, 0.98, { color: 0x0ea5e9, opacity: 0.92, y: -0.09, x: cx, z: 1.35, repeat: [1, 1] });
       group.add(rim, water);
-      api.markPickable?.(water, { en: 'Rain-Fed Rock Cistern (Baori)', hi: 'चट्टानी वर्षा जल कुंड' });
+      api.markPickable?.(water, { en: 'Illustrative water-store feature', hi: 'उदाहरण जल-भंडार विशेषता' });
     }
 
-    // Pillared Citadel Darbar Palace & Granary with carved chhajja eaves & fluttering saffron banner
+    // Schematic central block and decorative props; not an identified palace, granary or historical standard.
     const hall = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.35, 2.0), stoneMat);
     hall.position.set(0, 0.42, -1.15); hall.castShadow = true; hall.receiveShadow = true;
     const eave = new THREE.Mesh(new THREE.BoxGeometry(3.55, 0.14, 2.35), darkStone);
@@ -141,18 +141,18 @@ export function createFort3d(api, labelHost) {
     for (const px of [-1.2, -0.4, 0.4, 1.2]) {
       group.add(buildPillar(THREE, px, -0.25, -0.05, 1.1, 0.08, 'sandstone', 0xf0d2a8));
     }
-    api.markPickable?.(hall, { en: 'Citadel Darbar & Granary', hi: 'मुख्य गढ़ व अन्नागार' });
+    api.markPickable?.(hall, { en: 'Schematic central block; not a surveyed granary', hi: 'योजनाबद्ध केंद्रीय भवन; सर्वेक्षित अन्नागार नहीं' });
 
-    // Hill fort scrub & neem trees
+    // Generic illustrative vegetation props.
     group.add(buildDetailedTree(THREE, -3.5, -0.25, 2.2, { s: 0.68, kind: 'sal' }));
     group.add(buildDetailedTree(THREE, 3.6, -0.25, -2.5, { s: 0.72, kind: 'sal' }));
 
     enableShadow(group, { cast: true, receive: true });
     api.setPlaying?.(true);
 
-    addLabel(new THREE.Vector3(4.85, 2.1, 0), 'Bastioned Ramparts', 'बुर्ज व प्राचीर');
-    if (cisCount > 0) addLabel(new THREE.Vector3(-0.6, 0.55, 1.35), 'Rock-Cut Baoris', 'वर्षा जल कुंड');
-    addLabel(new THREE.Vector3(0, 2.6, -1.15), 'Citadel & Granary', 'मुख्य गढ़ व अन्नागार');
+    addLabel(new THREE.Vector3(4.85, 2.1, 0), 'Illustrative wall and bastions', 'उदाहरण दीवार व बुर्ज');
+    if (cisCount > 0) addLabel(new THREE.Vector3(-0.6, 0.55, 1.35), 'Illustrative water stores', 'उदाहरण जल-भंडार');
+    addLabel(new THREE.Vector3(0, 2.6, -1.15), 'Schematic central block', 'योजनाबद्ध केंद्रीय भवन');
     api.invalidate();
   }
 

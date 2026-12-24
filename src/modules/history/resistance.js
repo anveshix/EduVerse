@@ -27,7 +27,10 @@ export function mount(root) {
     source('https://tourism.bihar.gov.in/en/destinations/bhagalpur/ruins-of-vikramshila', 'Bihar Tourism: Vikramshila ruins (internet required)', 'बिहार पर्यटन: विक्रमशिला अवशेष (इंटरनेट आवश्यक)'),
     source('https://gmda.assam.gov.in/portlet-sub-innerpage/saraighat-war-memorial-park-agyathuri', 'Assam: Saraighat memorial (internet required)', 'असम: सरायघाट स्मारक (इंटरनेट आवश्यक)'));
   lab2.el.querySelector('.lab-grid').before(source('https://whc.unesco.org/en/list/247/', 'UNESCO: Hill Forts of Rajasthan (internet required)', 'यूनेस्को: राजस्थान के पहाड़ी दुर्ग (इंटरनेट आवश्यक)'));
-  lab4.el.querySelector('.lab-grid').before(source('https://ncert.nic.in/textbook/pdf/gess106.pdf', 'NCERT: Devotional Paths to the Divine (internet required)', 'NCERT: ईश्वर से अनुराग (इंटरनेट आवश्यक)'));
+  lab4.el.querySelector('.lab-grid').before(source('https://ncert.nic.in/textbook/pdf/gess108.pdf', 'NCERT: Devotional Paths to the Divine (internet required)', 'NCERT: ईश्वर से अनुराग (इंटरनेट आवश्यक)'));
+  lab5.el.querySelector('.lab-grid').before(
+    source('https://ncert.nic.in/textbook/pdf/gess104.pdf', 'NCERT: The Mughal Empire — administration and revenue (internet required)', 'NCERT: मुगल साम्राज्य — प्रशासन और राजस्व (इंटरनेट आवश्यक)'),
+    source('https://ncert.nic.in/textbook/pdf/gess106.pdf', 'NCERT: Towns, Traders and Craftspersons — trade context (internet required)', 'NCERT: नगर, व्यापारी और शिल्पी — व्यापार संदर्भ (इंटरनेट आवश्यक)'));
 
   i18n.register({
     'T12.tab.L1': { en: 'Regional polities (L1)', hi: 'क्षेत्रीय राज्य (L1)' },

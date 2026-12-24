@@ -141,6 +141,7 @@ html.low-g .card:hover{box-shadow:none}
 .chart .layer-t{fill:#cfe3f5}.chart .layer-s{fill:#d9d0f0}.chart .layer-m{fill:#f0d9e8}.chart .layer-h{fill:#f6e6c8}.chart .land-fill{fill:#c8d8b4;stroke:#6a7f55;stroke-width:.6}.chart .sea-fill{fill:#dff0fa}.chart .sunmoon{fill:#f2b705}.chart .moon{fill:#8c97a3}.chart .earth{fill:#2a6fb0}
 .chart .box{fill:var(--card);stroke:var(--ink);stroke-width:2}.chart .box.on{stroke:var(--pri);stroke-width:4}.chart .box.bad{stroke:var(--bad);stroke-width:4}.chart .edge{stroke:var(--mut);stroke-width:2.2;fill:none}.chart .edge.x{stroke:var(--bad);stroke-dasharray:6 5}.chart .route{fill:none;stroke-width:3.2;stroke-linecap:round}.chart .stop{fill:var(--card);stroke:var(--ink);stroke-width:2}
 .chart .bar-n{fill:#5b8bd0}.chart .bar-w{fill:#d99a3c}.chart .bar-s{fill:#4fa36a}.chart .bar-bad{fill:var(--bad)}.chart .txt{fill:var(--ink);font-size:13px}.chart .txt.sm{font-size:11px}.chart .txt.mut{fill:var(--mut)}.chart .txt.b{font-weight:700}
+.chart .tsunami-depth-plot .txt,.chart .tsunami-depth-plot .tick,.chart .tsunami-depth-plot .axis-title{font-size:18px}.chart .tsunami-depth-plot .axis-title.y-axis-title{font-size:14px}
 .lab-note.fictional{border-left:4px solid var(--warn);padding-left:.6rem}.lab-note.documented{border-left:4px solid var(--ok);padding-left:.6rem}.lab-note.reconstruction{border-left:4px solid #7b3fa0;padding-left:.6rem}.lab-note.schematic{border-left:4px solid var(--pri);padding-left:.6rem}
 ol.try{padding-left:1.3rem}ol.try li{margin:.35rem 0}.ctl-label{margin-top:.6rem}.objective{margin:.4rem 0 .6rem}.module-sep{margin:2rem 0 .6rem;padding-top:1rem;border-top:2px solid var(--line)}
 /* VR Stereo / Spatial Tour / NEP 2020 Bridge / CBQ / Class X Bridge & Portfolio */
@@ -407,5 +408,3 @@ ol.try{padding-left:1.3rem}ol.try li{margin:.35rem 0}.ctl-label{margin-top:.6rem
 @media (max-width:520px){.cut-hud{display:none}}
 /* Clean printable living-book worksheet layout */
 @media print{.cut-zoom,.cut-hint,.cut-scenes,.cut-tourbtn,.skip{display:none!important}.cut-main{display:block}.cut-stagewrap{position:static!important;margin-bottom:1rem;page-break-inside:avoid}.cut-stage{border:1px solid #888;max-height:none}.cut-info,.cut-sec{break-inside:avoid;border-color:#bbb}.cut-art *{animation:none!important;transition:none!important}}
-
-

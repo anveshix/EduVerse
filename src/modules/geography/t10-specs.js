@@ -54,23 +54,49 @@ export const tides = {
   reflect: b('Name one activity near the coast that depends on knowing the tide table.', 'तट के पास की एक ऐसी गतिविधि बताएँ जो ज्वार-सारणी जानने पर निर्भर है।'),
 };
 // ---------------------------------------------------------------- T10.L4 tsunami
+const TSUNAMI_MAX_DEPTH_M = 6000;
+const TSUNAMI_GRAPH_MAX_SPEED_KMH = 900;
+function tsunamiDepthGraph(depthM, speedKmh) {
+  const left = 72, right = 618, top = 260, bottom = 358;
+  const x = (depth) => left + (depth / TSUNAMI_MAX_DEPTH_M) * (right - left);
+  const y = (speed) => bottom - (speed / TSUNAMI_GRAPH_MAX_SPEED_KMH) * (bottom - top);
+  const curve = Array.from({ length: 61 }, (_, i) => {
+    const depth = i * 100;
+    return `${i ? 'L' : 'M'}${x(depth).toFixed(1)},${y(O.tsunamiKmh(depth)).toFixed(1)}`;
+  }).join(' ');
+  const xTicks = [0, 2000, 4000, TSUNAMI_MAX_DEPTH_M].map((depth) => {
+    const xx = x(depth);
+    return `<line class="grid v" x1="${xx}" x2="${xx}" y1="${top}" y2="${bottom}"/><text class="tick" x="${xx}" y="${bottom + 18}" text-anchor="middle">${fmt(depth, 0)}</text>`;
+  }).join('');
+  const yTicks = [0, 300, 600, TSUNAMI_GRAPH_MAX_SPEED_KMH].map((speed) => {
+    const yy = y(speed);
+    return `<line class="grid" x1="${left}" x2="${right}" y1="${yy}" y2="${yy}"/><text class="tick" x="${left - 9}" y="${yy + 4}" text-anchor="end">${fmt(speed, 0)}</text>`;
+  }).join('');
+  const cx = x(depthM), cy = y(speedKmh);
+  return `<g class="tsunami-depth-plot"><text class="txt sm b" x="320" y="216" text-anchor="middle">${esc(P('Idealised wave speed follows a square-root curve', 'आदर्श तरंग गति वर्गमूल वक्र का अनुसरण करती है'))}</text>
+    <circle class="probe-dot" cx="86" cy="238" r="5"/><text class="txt sm" x="98" y="242">${esc(P('Selected depth', 'चयनित गहराई'))}</text><text class="txt sm b" x="${right}" y="242" text-anchor="end">c ≈ √(g × h)</text>
+    ${xTicks}${yTicks}<line class="axis" x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}"/><line class="axis" x1="${left}" y1="${top}" x2="${left}" y2="${bottom}"/>
+    <path class="curve s" d="${curve}"/><line class="guide" x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${top}" y2="${bottom}"/><line class="guide" x1="${left}" x2="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" y2="${cy.toFixed(1)}"/><circle class="probe-dot" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6"/>
+    <text class="axis-title" x="${(left + right) / 2}" y="405" text-anchor="middle">${esc(P('Water depth (m)', 'जल की गहराई (मी)'))}</text><text class="axis-title y-axis-title" transform="translate(18,${(top + bottom) / 2}) rotate(-90)" text-anchor="middle">${esc(P('Wave speed (km/h)', 'तरंग गति (किमी/घं)'))}</text></g>`;
+}
 export const tsunami = {
   id: 'T10.L4',
   objective: b('Explore an idealised tsunami wave-speed calculation and distinguish it from a real warning or evacuation decision.', 'सुनामी गति की आदर्श गणना समझें और उसे वास्तविक चेतावनी या निकासी निर्णय से अलग पहचानें।'),
   note: { kind: 'documented', en: 'Speed = √(g × depth) approximates long waves in uniform water. The chosen depth and distance are imaginary; this is not a real arrival time, warning or evacuation clock.', hi: 'एकसमान पानी में लंबी तरंग की अनुमानित गति = √(g × गहराई)। चुनी गहराई और दूरी काल्पनिक हैं; यह वास्तविक आगमन समय, चेतावनी या निकासी घड़ी नहीं है।' },
   init: () => ({ depth: 4000, dist: 1000, siren: 20 }),
   controls: [
-    { id: 'depth', type: 'slider', label: b('Ocean depth (m)', 'महासागर की गहराई (मी)'), min: 10, max: 6000, step: 10, fmt: (v) => `${fmt(v, 0)} m` },
+    { id: 'depth', type: 'slider', label: b('Ocean depth (m)', 'महासागर की गहराई (मी)'), min: 10, max: TSUNAMI_MAX_DEPTH_M, step: 10, fmt: (v) => `${fmt(v, 0)} m` },
     { id: 'dist', type: 'slider', label: b('Distance to the coast (km)', 'तट तक दूरी (किमी)'), min: 50, max: 5000, step: 50, fmt: (v) => `${fmt(v, 0)} km` },
     { id: 'siren', type: 'slider', label: b('Imagined travel time (minutes)', 'काल्पनिक यात्रा समय (मिनट)'), min: 0, max: 180, step: 5, fmt: (v) => `${v} min` },
   ],
   view(S) {
     const kmh = O.tsunamiKmh(S.depth), w = O.warning({ distKm: S.dist, depthM: S.depth }), wave = O.windWaveSpeed(100) * 3.6;
-    const items = [[P('Tsunami (this depth)', 'सुनामी (इस गहराई पर)'), kmh, 'bar-bad'], [P('Tsunami near shore (10 m)', 'सुनामी तट के पास (10 मी)'), O.tsunamiKmh(10), 'bar-w'], [P('Wind wave (100 m wavelength)', 'पवन-तरंग (100 मी तरंगदैर्घ्य)'), wave, 'bar-n'], [P('Car on a highway', 'राजमार्ग पर कार'), 100, 'bar-s'], [P('Jet aircraft', 'जेट विमान'), 800, 'bar-s']];
+    const items = [[P('Tsunami', 'सुनामी'), kmh, 'bar-bad'], [P('Near-shore tsunami (10 m)', 'तट के पास सुनामी (10 मी)'), O.tsunamiKmh(10), 'bar-w'], [P('Wind wave', 'पवन-तरंग'), wave, 'bar-n'], [P('Highway car', 'राजमार्ग की कार'), 100, 'bar-s'], [P('Jet aircraft', 'जेट विमान'), 800, 'bar-s']];
     const max = 900; let g = '', y = 20;
     for (const [lab, v, cls] of items) { const wdt = (Math.min(v, max) / max) * 380; g += `<text class="txt sm" x="10" y="${y + 14}">${esc(lab)}</text><rect class="${cls}" x="230" y="${y}" width="${wdt.toFixed(0)}" height="22"/><text class="txt sm b" x="${236 + wdt}" y="${y + 16}">${fmt(v, 0)} km/h</text>`; y += 34; }
     const lines = [
       { en: `In ${fmt(S.depth, 0)} m of water a tsunami moves at about ${fmt(kmh, 0)} km/h (${fmt(O.tsunamiSpeed(S.depth), 0)} m/s).`, hi: `${fmt(S.depth, 0)} मी गहरे जल में सुनामी लगभग ${fmt(kmh, 0)} किमी/घं (${fmt(O.tsunamiSpeed(S.depth), 0)} मी/से) से चलती है।` },
+      { en: 'Physics link: speed is proportional to the square root of depth in this idealised model, so four times the depth gives twice the speed—not four times.', hi: 'भौतिकी संबंध: इस आदर्श मॉडल में गति, गहराई के वर्गमूल के समानुपाती है; इसलिए गहराई चार गुनी होने पर गति दो गुनी होती है—चार गुनी नहीं।', cls: 'balanced' },
       { en: `In the imaginary constant-depth model, travelling ${fmt(S.dist, 0)} km takes about ${fmt(w.minutes, 0)} minutes (${fmt(w.hours, 1)} h).`, hi: `काल्पनिक समान-गहराई मॉडल में ${fmt(S.dist, 0)} किमी चलने में लगभग ${fmt(w.minutes, 0)} मिनट (${fmt(w.hours, 1)} घं) लगते हैं।` },
       { en: `Arithmetic only: ${fmt(w.minutes, 0)} model minutes minus ${S.siren} imagined travel minutes is ${fmt(w.minutes - S.siren, 0)} minutes. It assumes departure at once, constant depth and no delays; it cannot tell anyone whether a route is safe.`, hi: `केवल गणना: मॉडल के ${fmt(w.minutes, 0)} मिनट में से काल्पनिक ${S.siren} मिनट की यात्रा घटाने पर ${fmt(w.minutes - S.siren, 0)} मिनट मिलते हैं। इसमें तुरंत निकलना, समान गहराई और कोई देरी न होना माना है; इससे मार्ग की सुरक्षा तय नहीं होती।`, cls: 'warn' },
       { en: 'Never wait for this calculation. At the coast, after strong or long shaking stops, move immediately inland to higher ground; follow local warnings and wait for the official all-clear before returning.', hi: 'इस गणना के लिए कभी न रुकें। तट पर लंबे या तेज़ झटके रुकते ही तुरंत भीतर ऊँचे स्थान जाएँ; स्थानीय चेतावनी मानें और सुरक्षित घोषणा के बाद ही लौटें।', cls: 'warn' },
@@ -87,12 +113,12 @@ export const tsunami = {
           { x: 82, y: 38, en: 'Elevated Coastal Shelter', hi: 'ऊँचा तटीय आश्रय', detail: b('Know local evacuation routes in advance. Time and accessibility vary; follow local authorities and never wait for this model.', 'स्थानीय निकासी मार्ग पहले जानें। समय व पहुँच अलग हैं; स्थानीय निर्देश मानें और इस मॉडल की प्रतीक्षा न करें।'), set: { depth: 4000, dist: 1200, siren: 20 } },
         ],
       },
-      svg: `<svg viewBox="0 0 640 ${y + 10}" class="chart" role="img" xmlns="http://www.w3.org/2000/svg">${g}</svg>`,
-      aria: P(`Imaginary model speed ${fmt(kmh, 0)} km/h; calculated travel time ${fmt(w.minutes, 0)} minutes, not a warning.`, `काल्पनिक मॉडल गति ${fmt(kmh, 0)} किमी/घं; गणितीय समय ${fmt(w.minutes, 0)} मिनट, चेतावनी नहीं।`),
+      svg: `<svg viewBox="0 0 640 420" class="chart" role="img" xmlns="http://www.w3.org/2000/svg">${g}${tsunamiDepthGraph(S.depth, kmh)}</svg>`,
+      aria: P(`Idealised tsunami speed-versus-depth square-root curve; selected depth ${fmt(S.depth, 0)} m, about ${fmt(kmh, 0)} km/h. Four times the depth gives twice the speed; this is not a warning.`, `आदर्श सुनामी गति-बनाम-गहराई वर्गमूल वक्र; चयनित गहराई ${fmt(S.depth, 0)} मी, गति लगभग ${fmt(kmh, 0)} किमी/घं। चार गुनी गहराई पर गति दो गुनी होती है; यह चेतावनी नहीं है।`),
       lines,
     };
   },
-  discover: [b('Drag the depth from 4000 m down to 10 m. What happens to the speed? Why does the wave pile up near the shore?', 'गहराई 4000 मी से घटाकर 10 मी तक लाएँ। गति का क्या होता है? लहर तट के पास क्यों ऊँची हो जाती है?'), b('Set the distance to 300 km. How does the arithmetic change when imagined travel time changes? Why is this not a real evacuation clock?', 'दूरी 300 किमी करें। काल्पनिक यात्रा समय बदलने से गणना कैसे बदलती है? यह वास्तविक निकासी घड़ी क्यों नहीं है?')],
+  discover: [b('Use the curve to compare 1,000 m and 4,000 m. The depth is four times larger: is the model speed four times larger or only about twice? Then drag toward 10 m and predict what changes near shore.', 'वक्र पर 1,000 मी और 4,000 मी की तुलना करें। गहराई चार गुनी है: क्या मॉडल गति भी चार गुनी है या लगभग दो गुनी? फिर 10 मी की ओर खिसकाकर तट के पास के बदलाव का अनुमान लगाएँ।'), b('Set the distance to 300 km. How does the arithmetic change when imagined travel time changes? Why is this not a real evacuation clock?', 'दूरी 300 किमी करें। काल्पनिक यात्रा समय बदलने से गणना कैसे बदलती है? यह वास्तविक निकासी घड़ी क्यों नहीं है?')],
   predictions: [{ id: 'p1', revision: 't10-step10', stem: b('A tsunami crossing the deep ocean (4000 m) travels…', 'गहरे महासागर (4000 मी) को पार करती सुनामी चलती है…'), options: [opt('slow', 'About as fast as a car (100 km/h)', 'लगभग कार जितनी तेज़ (100 किमी/घं)'), opt('jet', 'About as fast as a jet aircraft (700+ km/h)', 'लगभग जेट विमान जितनी तेज़ (700+ किमी/घं)'), opt('light', 'Much faster than any aircraft (3000 km/h)', 'किसी भी विमान से कहीं तेज़ (3000 किमी/घं)')],
     run: (S) => { S.depth = 4000; const v = O.tsunamiKmh(4000); return v < 300 ? 'slow' : v < 1500 ? 'jet' : 'light'; },
     explain: () => ({ en: `√(9.81 × 4000) ≈ ${fmt(O.tsunamiSpeed(4000), 0)} m/s ≈ ${fmt(O.tsunamiKmh(4000), 0)} km/h: comparable to a jet. Offshore wave height varies and can be difficult to notice.`, hi: `√(9.81 × 4000) ≈ ${fmt(O.tsunamiSpeed(4000), 0)} मी/से ≈ ${fmt(O.tsunamiKmh(4000), 0)} किमी/घं: जेट जैसी गति। खुले जल में ऊँचाई बदलती है और लहर पहचानना कठिन हो सकता है।` }) }],

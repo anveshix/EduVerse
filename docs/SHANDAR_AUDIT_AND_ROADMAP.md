@@ -53,8 +53,8 @@
 | **Step 9 — T09 Price Puzzle** | Patna mandi prices, MSP, onion-tomato spike case | Market you see every week | Done |
 | **Step 10 — T10 Oceans** | Bay of Bengal cyclones, Indian fisheries, tsunami safety | Ocean that affects Bihar | Done |
 | **Step 11 — T11 Life on Earth** | Thar / Sundarbans / Western Ghats biomes, Bihar wetlands (Kanwar) | Biodiversity around you | Done |
-| Step 12 — T12 Resistance | Multiple perspectives (ruler, farmer, trader, woman) | History with many voices | In progress |
-| Step 13 — T13 India & World-I | Silk Road + maritime map lab, Patliputra trade | India connected to world |
+| Step 12 — T12 Resistance | Multiple perspectives (ruler, farmer, trader, woman) | History with many voices | Done |
+| Step 13 — T13 India & World-I | Schematic trade examples, cultural exchange, IKS and artefact provenance | Source-backed examples with limits; no unsourced route presented as fact | Revised; live source check pending |
 | Step 14 — T14 Authority | School rules → Constitution, grievance timeline | Why rules are fair (or not) |
 | Step 15 — T15 Startups | Local entrepreneur stories, balance-sheet builder (fix D9) | Idea → business |
 | Step 16 — T16 Finance | UPI safety, savings, insurance, digital fraud shield | Money you can trust |
@@ -293,21 +293,47 @@
 
 ---
 
-## Step 12 — T12: Resistance and Resilience (in progress)
+## Step 12 — T12: Resistance and Resilience (complete)
 
 ### Work completed
 - **Multiple perspectives (L1):** a bilingual, revisitable inquiry asks learners to examine the same *fictional* fort-settlement decision from the perspectives of a ruler/official, cultivator, trader and woman craftsperson. Learners compare what court records, revenue records and physical remains can and cannot establish. The people, event and concerns are invented, not quotations or a claim about a named fort. Roles overlap: women also farmed, traded and ruled, and no one voice speaks for an entire group. The links provide background rather than evidence for the invented people.
 - **Map framing (L1):** removed whole-state historical shading, clarified that modern boundaries and approximate markers are not historical borders, moved Vikramashila's marker to the Bhagalpur area of Bihar, replaced a misleading 1680 Chittor marker with Udaipur, and dated the Saraighat battle as 1671 rather than 1680. The alliance switch now poses an imagined comparison, not an automatic historical outcome. A changed prediction retains the earlier answer under a revision marker. Existing exit IDs, reflections, stars and other progress remain intact.
-- Added links to [NCERT on court accounts and Raziyya](https://ncert.nic.in/textbook/pdf/gess103.pdf), [UNESCO on Rajasthan's hill forts](https://whc.unesco.org/en/list/247/), [NCERT on devotional traditions](https://ncert.nic.in/textbook/pdf/gess106.pdf), [Bihar Tourism on Vikramshila](https://tourism.bihar.gov.in/en/destinations/bhagalpur/ruins-of-vikramshila) and [Assam's Saraighat memorial](https://gmda.assam.gov.in/portlet-sub-innerpage/saraighat-war-memorial-park-agyathuri). Links require internet; the inquiry works offline after service-worker installation.
-- The inquiry choices persist locally, can be reset, and report blocked storage; the theme now destroys all lab timers/stages on exit. New Hindi remains **draft pending subject-teacher review**.
+- **Fort model (L2):** replaced percentage-like defence/readiness and siege-endurance labels with explicitly invented 0–100 classroom points; disclosed the arbitrary 52/48 combination rule. Removed the unsupported “most sieges” and elephant-impact claims. The 2D/3D layouts, feature counts and store-duration slider are identified as schematic choices, not a surveyed fort or siege forecast. Questions now ask what site-specific evidence would be needed.
+- **Bhakti examples (L4):** removed the connected dashed line and the prompt to trace a northbound route. Independent approximate regional markers now show selected traditions and varied dates. Copy distinguishes ideals from historical access and avoids implying universal caste or gender equality. Corrected the NCERT “Devotional Paths to the Divine” link to the chapter PDF.
+- **Continuity timeline (L5):** replaced misleading 1000/1350/1700 feature-date labels with selected, qualified examples (13th-century tanka; 16th–17th-century crop transfers; late-16th-century zabt). Notes distinguish dynastic currency contexts, regional crop adoption, local authority and non-universal revenue systems; the timeline is explicitly approximate and not to scale.
+- **Teacher / CBQ review:** updated teacher guidance, fort assertion–reason and Bhakti case-question wording; removed a teleological claim that Bhakti directly produced modern mass unity. Added NCERT context links for the Mughal Empire and Towns, Traders and Craftspersons.
+- **Earlier T12 work:** the inquiry choices persist locally, can be reset, and report blocked storage; the theme destroys all lab timers/stages on exit. Existing perspective and regional-map fixes remain intact. New Hindi remains **draft pending subject-teacher review**.
+- Source links: [NCERT on court accounts and Raziyya](https://ncert.nic.in/textbook/pdf/gess103.pdf), [UNESCO on Rajasthan's hill forts](https://whc.unesco.org/en/list/247/), [NCERT on devotional paths](https://ncert.nic.in/textbook/pdf/gess108.pdf), [NCERT on the Mughal Empire](https://ncert.nic.in/textbook/pdf/gess104.pdf), [NCERT on towns, traders and craftspersons](https://ncert.nic.in/textbook/pdf/gess106.pdf), [Bihar Tourism on Vikramshila](https://tourism.bihar.gov.in/en/destinations/bhagalpur/ruins-of-vikramshila) and [Assam's Saraighat memorial](https://gmda.assam.gov.in/portlet-sub-innerpage/saraighat-war-memorial-park-agyathuri). Links require internet; the inquiry works offline after service-worker installation.
 
-### Verification and remaining review
-- `npm run catalog && npm run sw && npm run verify`: 78/78 LOs, 79 simulations, 147 precached files and 85/85 tests. `npm run test:t12` exercised the four perspectives, source limits, revised prediction/legacy progress, EN/HI/both, keyboard, 360 px, blocked storage and first-open offline after installation. Targeted accessibility and desktop/mobile smoke passed without reported errors or horizontal overflow.
-- **Do not mark Step 12 complete yet:** review and qualify the inherited fort score and siege claims, Bhakti map's implied linear route and universal participation claims, and continuity timeline's dated labels. Recheck the T12 teacher/CBQ material and run the full chapter verification after those corrections. Steps 13–17 remain planned.
+### Verification
+- `npm run catalog && npm run sw`: 78/78 learning objects implemented and QA-passed, 79 simulations, 154 precached files.
+- `npm run verify`: architecture checks passed; **95/95 tests passed**.
+- `npm run test:t12`: perspectives, source limits, retained progress, EN/HI/both, keyboard, 360 px, blocked storage and first-open offline passed with no errors.
+- `node tests/lab-smoke.cjs T12` and the 360 px mobile run: 11 tabs, 28 controls, 8 options, 7 SVGs, zero reported problems and zero horizontal overflow.
+- `node tests/a11y-smoke.cjs T12`: no unlabelled SVGs or ranges, keyboard tabs passed, reduced motion honoured.
+
+---
+
+## Step 13 — T13: India and the World-I (claim review revised; source validation pending)
+
+### Work completed
+- **L1 trade map:** route entries are now approximate *display windows*, not evidence that a route operated in every selected year. Map segments connect modern coordinates and are explicitly schematic. The 30 km/day caravan and 120 km/day sea rates are invented arithmetic; their outputs are model-days, not historical journey-time estimates. A blank year is not evidence of no contact. Removed the “peaked simultaneously” and “Bay of Bengal Spice Guilds” assertions; the Tamralipti–Palembang line is now a regional teaching comparison, not a named voyage or cargo list.
+- **L2 cultural exchange:** numerals, Buddhism/Gandharan art, Panchatantra stories and chess are described as distinct, multi-stage histories. The House-of-Wisdom shortcut, shared traveller itinerary, simple “Greek + Indian” art blend and one-way/unmodified transmission claims were qualified or removed. Map connectors are labelled schematic.
+- **L3 IKS gallery:** the unsupported English “Source wording” quotations were replaced with verse/chapter-specific paraphrases and inscription summaries. Aryabhata’s boat simile is separated from interpretation of the surrounding passage; Sushruta’s training text is not presented as modern clinical guidance. The Mehrauli pillar is identified as wrought iron and kept distinct from Wootz crucible steel; absolute corrosion and Damascus-export claims were removed.
+- **L4 artefact provenance:** carnelian at Ur and amphora sherds at Arikamedu are treated as evidence that can support contact, not proof of a direct route, named trader, cargo, wine or seasonal residence. The unsupported Coimbatore Roman-coin-hoard claim was removed and replaced with the NCERT-cited Gulf-type seal reported at Lothal. Replaced the mismatched coin-heavy plate with a generic illustrative seal/beads/sherds still life; bilingual alt/caption text explicitly says these are props, not identified finds. Legacy `aurei`/coin control state migrates; revised predictions get revision markers and revised exit prompts use fresh IDs so saved answers are not displayed as answers to changed wording.
+- **Sources and teaching guidance:** added `data/history/SOURCES.md` with source IDs [H1–H17], scope notes and model limits; updated the accuracy policy and T13 teacher flow. The proposed Pataliputra route remains deferred: no specific source for that route, period and cargo is recorded. Hindi remains draft pending subject-teacher review.
+
+### Verification
+- `npm run test:t13`: targeted T13, shared lab and engine coverage passed **31/31**.
+- `npm run catalog && npm run sw`: **78/78** learning objects implemented and QA-passed, **79** simulations, **154** files precached.
+- `npm run verify`: architecture checks passed and **100/100** tests passed.
+- `node tests/lab-smoke.cjs T13` and the 360 px mobile run: 10 tabs, 12 controls driven, 8 options clicked, 6 SVGs, no reported problems or horizontal overflow.
+- `node tests/a11y-smoke.cjs T13`: keyboard slider/tabs passed; no unlabelled SVGs/ranges or undersized touch targets.
+- **Remaining source check:** external reference pages were not live-fetched in this sandbox. The bibliography and claim limits are recorded, but link/content verification against the cited editions and NCERT PDFs still needs a network-enabled source review before Step 13 is considered fully complete.
 
 ---
 
 ## How to Continue
-1. Finish the remaining **Step 12 — T12** review above, then follow the roadmap in order, one chapter at a time.
+1. Finish **Step 13** by live-checking the cited source texts/links and having the new Hindi reviewed by a subject teacher; then proceed sequentially to Step 14.
 2. End each step with verification and a commit on the current branch. Do not parallel-edit two chapters.
 3. New Hindi content is draft until reviewed by a subject teacher; record that limitation in the handoff.

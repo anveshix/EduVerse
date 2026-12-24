@@ -97,13 +97,13 @@ test('Living cutaway engine: motion pause toggle, actions, pins, people & tour w
 test('T12 honesty guards: fort toy index, non-linear Bhakti web, and overlapping timeline domains', async () => {
   const { fortBuilder, bhaktiNetwork, continuityTimeline } = await import('../src/modules/history/t12-specs.js');
   const fv = fortBuilder.view(fortBuilder.init());
-  assert.match(fv.lines[0].en, /Toy model index/i);
-  assert.match(fv.lines[0].en, /not real siege outcomes/i);
-  assert.match(fortBuilder.note.en, /invented teaching indices/i);
+  assert.match(fv.lines[0].en, /Toy score .*invented points/i);
+  assert.match(fv.lines[1].en, /does not measure real defensive strength, supplies or siege survival/i);
+  assert.match(fortBuilder.note.en, /all 0–100 indices are invented/i);
 
-  assert.match(bhaktiNetwork.note.en, /not one single travel route/i);
-  assert.match(bhaktiNetwork.view({ focus: 'kabir' }).lines[1].en, /did not vanish everywhere/i);
+  assert.match(bhaktiNetwork.note.en, /not a travel route/i);
+  assert.match(bhaktiNetwork.view({ focus: 'kabir' }).lines[1].en, /access, institutions, women’s roles and effects varied/i);
 
-  assert.match(continuityTimeline.note.en, /not abrupt switches/i);
+  assert.match(continuityTimeline.note.en, /nodes are approximate, not to scale; practices and dates varied/i);
   assert.doesNotMatch(continuityTimeline.view({ area: 'agri' }).svg, /1000 CE ·/);
 });
