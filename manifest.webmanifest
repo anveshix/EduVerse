@@ -1,0 +1,19 @@
+{
+  "name": "EduVerse — Class IX Social Science Living Book",
+  "short_name": "EduVerse",
+  "description": "CBSE Class IX Social Science (087) bilingual interactive living book with animated cutaways, 3D dioramas and offline support.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f9f6",
+  "theme_color": "#126a5a",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/images/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

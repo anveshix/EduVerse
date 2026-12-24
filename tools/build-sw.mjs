@@ -3,7 +3,7 @@
 // Three.js and lesson photos are cached on first use, rather than making the initial offline cache much larger.
 // Strategy: stale-while-revalidate for same-origin GET (fast from cache, refreshed in the background). Re-run after adding files.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
-const roots = ['index.html', 'assets', 'src', 'data', 'vendor/d3', 'vendor/lucide'], files = [];
+const roots = ['index.html', 'manifest.webmanifest', 'assets', 'src', 'data', 'vendor/d3', 'vendor/lucide'], files = [];
 const walk = (p) => { for (const e of fs.readdirSync(p, { withFileTypes: true })) { const f = path.join(p, e.name); if (e.isDirectory()) walk(f); else if (!/\.(md|png|jpg|jpeg|webp|pdf)$/.test(e.name) && !e.name.startsWith('LICENSE')) files.push(f.replaceAll('\\', '/')); } };
 for (const r of roots) if (fs.existsSync(r)) fs.statSync(r).isDirectory() ? walk(r) : files.push(r);
 // Keep the non-WebGL home visual available even immediately after the first online visit.

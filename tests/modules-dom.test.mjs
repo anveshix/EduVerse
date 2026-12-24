@@ -20,7 +20,7 @@ function setupDom() {
   globalThis.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   g.scrollTo = () => {};
   globalThis.scrollTo = () => {};
-  globalThis.requestAnimationFrame = (fn) => setTimeout(() => fn(performance.now()), 0);
+  globalThis.requestAnimationFrame = (fn) => setTimeout(() => fn(performance.now()), 16);
   globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
   globalThis.fetch = async (u) => {
     const clean = String(u).replace(/^\/+/, '').split('?')[0];
@@ -290,7 +290,7 @@ test('src/main.js app shell boots, routes Home <-> Theme, toggles preferences & 
       await new Promise((r) => setTimeout(r, 15));
     }
     const t05Tabs = [...document.querySelectorAll('#module > .tabs > .tabbar > [role="tab"]')];
-    assert.equal(t05Tabs.length, 6, 'T05 should mount all 6 experiential labs (L1-L6)');
+    assert.equal(t05Tabs.length, 7, 'T05 should mount all 6 experiential labs (L1-L6) plus Living cutaway');
     t05Tabs[5].click();
     await new Promise((r) => setTimeout(r, 10));
     const l6 = document.querySelector('#lab-T05-L6');

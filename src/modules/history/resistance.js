@@ -7,6 +7,7 @@ import { tabs as mkTabs, bi } from '../../components/widgets.js';
 import { loadGeoAll } from '../../engines/viz.js';
 import { regionalPolitiesMap, fortBuilder, heritageGallery, bhaktiNetwork, continuityTimeline } from './t12-specs.js';
 import { createPerspectives } from './perspectives.js';
+import { createT12Cutaway } from './cutaway-t12.js';
 import { h } from '../../core/dom.js';
 
 export function mount(root) {
@@ -16,6 +17,9 @@ export function mount(root) {
   const lab4 = createLab(bhaktiNetwork, 'T12');
   const lab5 = createLab(continuityTimeline, 'T12');
   const labs = [lab1, lab2, lab3, lab4, lab5];
+  const ui = store.simState('T12.ui', { tab: 'L1' });
+  const persist = () => store.saveSim();
+  const cutTab = createT12Cutaway(ui, persist);
   const perspectives = createPerspectives();
   lab1.el.querySelector('.lab-grid').before(perspectives.el);
   const source = (href, en, hi) => h('p', { class: 'note' }, h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, bi({ en, hi }, { tag: 'span' })));
@@ -36,17 +40,18 @@ export function mount(root) {
     'T12.tab.L5': { en: 'Continuity timeline (L5)', hi: 'निरंतरता समय-रेखा (L5)' },
   });
 
-  const ui = store.simState('T12.ui', { tab: 'L1' });
-  if (!['L1', 'L2', 'L3', 'L4', 'L5'].includes(ui.tab)) ui.tab = 'L1';
+  if (!['L1', 'L2', 'cutaway', 'L3', 'L4', 'L5'].includes(ui.tab)) ui.tab = 'L1';
   const tb = mkTabs({
     active: ui.tab,
     onChange: (id) => {
-      ui.tab = id; store.saveSim();
+      ui.tab = id; persist();
       if (id === 'L2') lab2.enable(); else lab2.disable();
+      if (id === 'cutaway') cutTab.enable(); else cutTab.disable();
     },
     tabs: [
       { id: 'L1', key: 'T12.tab.L1', el: lab1.el },
       { id: 'L2', key: 'T12.tab.L2', el: lab2.el },
+      { id: 'cutaway', key: 'T12.tab.cutaway', el: cutTab.el },
       { id: 'L3', key: 'T12.tab.L3', el: lab3.el },
       { id: 'L4', key: 'T12.tab.L4', el: lab4.el },
       { id: 'L5', key: 'T12.tab.L5', el: lab5.el },
@@ -55,13 +60,14 @@ export function mount(root) {
   root.append(tb.root);
   i18n.apply(root);
   if (ui.tab === 'L2') lab2.enable();
+  if (ui.tab === 'cutaway') cutTab.enable();
 
   let alive = true;
   loadGeoAll().then(() => { if (alive) { lab1.draw(); lab4.draw(); } });
 
   return {
-    relabel() { labs.forEach((l) => l.relabel()); perspectives.relabel(); i18n.apply(root); },
-    destroy() { alive = false; perspectives.destroy(); labs.forEach((l) => l.destroy?.()); },
-    debug: () => ({ L1: lab1.debug(), L2: lab2.debug(), L3: lab3.debug(), L4: lab4.debug(), L5: lab5.debug() }),
+    relabel() { labs.forEach((l) => l.relabel()); cutTab.relabel(); perspectives.relabel(); i18n.apply(root); },
+    destroy() { alive = false; perspectives.destroy(); cutTab.destroy(); labs.forEach((l) => l.destroy?.()); },
+    debug: () => ({ L1: lab1.debug(), L2: lab2.debug(), cutaway: cutTab.debug(), L3: lab3.debug(), L4: lab4.debug(), L5: lab5.debug() }),
   };
 }

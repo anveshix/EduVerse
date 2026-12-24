@@ -93,7 +93,7 @@ export const TEACHER = {
   },
   T12: {
     flow: [
-      b('Regional Polities & Hill-Fort Design (15 min): compare dated regional examples. Treat the 3D fort as a composite design exercise: its geometry and 0–100 toy points are invented, not a named site or siege forecast.', 'क्षेत्रीय राज्य व दुर्ग-डिज़ाइन (15 मिनट): दिनांकित क्षेत्रीय उदाहरणों की तुलना करें। 3D दुर्ग संयुक्त डिज़ाइन-अभ्यास है; इसकी बनावट और 0–100 काल्पनिक अंक किसी नामित स्थल या घेराबंदी का पूर्वानुमान नहीं।'),
+      b('Regional Polities, Living Cutaways & Hill-Fort Design (15 min): compare dated regional examples and inspect the cutaways. Treat the fort and cutaways as composite teaching models; layouts and 0–100 toy points are invented, not named-site surveys or siege forecasts.', 'क्षेत्रीय राज्य, जीवंत काट-चित्र व दुर्ग-डिज़ाइन (15 मिनट): दिनांकित क्षेत्रीय उदाहरणों और काट-चित्रों की तुलना करें। दुर्ग व काट-चित्र संयुक्त शिक्षण-मॉडल हैं; बनावट और 0–100 काल्पनिक अंक किसी नामित स्थल का सर्वेक्षण या घेराबंदी का पूर्वानुमान नहीं।'),
       b('Heritage, Bhakti Examples & Continuity Timeline (15 min): compare selected traditions by approximate place, date and language. Map dots are not a route; social access and effects varied. Check timeline examples against the linked NCERT chapters.', 'विरासत, भक्ति उदाहरण व निरंतरता समय-रेखा (15 मिनट): चुनी परंपराओं के अनुमानित स्थान, तिथि और भाषा की तुलना करें। मानचित्र के बिंदु मार्ग नहीं; सामाजिक पहुँच व प्रभाव अलग थे। समय-रेखा के उदाहरण जुड़े NCERT अध्यायों से जाँचें।'),
     ],
   },

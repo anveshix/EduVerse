@@ -13,6 +13,7 @@ import * as M from './models.js';
 import { OPT, EXIT, REFLECT } from './content.js';
 import { UI_T09 } from '../../i18n/modules/t09.js';
 import { createMandiInquiry } from './mandi-inquiry.js';
+import { createT09Cutaway } from './cutaway-t09.js';
 
 i18n.register(UI_T09);
 
@@ -387,22 +388,24 @@ export function mount(root, ctx) {
   ta.addEventListener('input', () => { prog.reflection = ta.value; store.saveProgress(); });
   const exitSec = h('section', { class: 'subsec' }, h('h3', { 'data-k': 'exit.h' }, t('exit.h')), exitBox, h('h3', { 'data-k': 'reflect.h' }, t('reflect.h')), bi(REFLECT, { tag: 'p', cls: 'note' }), ta, h('p', { class: 'note', 'data-k': 'reflect.local' }, t('reflect.local')));
 
+  const cutTab = createT09Cutaway(S, persist);
   const onTab = (id) => {
     S.tab = id; persist();
     if (id === 'market') { pg.disable3d?.(); mk.enable3d?.(); }
     else if (id === 'pg') { mk.disable3d?.(); pg.enable3d?.(); }
     else { mk.disable3d?.(); pg.disable3d?.(); }
+    if (id === 'cutaway') cutTab.enable(); else cutTab.disable();
   };
   const tb = tabs({ active: S.tab || 'market', onChange: onTab,
-    tabs: [{ id: 'market', key: 'T09.tab.market', el: mk.el }, { id: 'ext', key: 'T09.tab.ext', el: ex.el }, { id: 'pg', key: 'T09.tab.pg', el: pg.el }, { id: 'ia', key: 'T09.tab.ia', el: ia.el }] });
+    tabs: [{ id: 'market', key: 'T09.tab.market', el: mk.el }, { id: 'cutaway', key: 'T09.tab.cutaway', el: cutTab.el }, { id: 'ext', key: 'T09.tab.ext', el: ex.el }, { id: 'pg', key: 'T09.tab.pg', el: pg.el }, { id: 'ia', key: 'T09.tab.ia', el: ia.el }] });
   root.append(tb.root, exitSec);
   i18n.apply(root);
   onTab(S.tab || 'market');
 
   return {
-    relabel() { mk.relabel(); ex.relabel(); pg.relabel(); ia.relabel(); mcqs.forEach((q) => q.relabel()); relabelBi(root); i18n.apply(root); ta.placeholder = t('reflect.ph'); },
-    destroy() { cancelAnimationFrame(raf); mk.destroy?.(); pg.destroy?.(); },
+    relabel() { mk.relabel(); cutTab.relabel(); ex.relabel(); pg.relabel(); ia.relabel(); mcqs.forEach((q) => q.relabel()); relabelBi(root); i18n.apply(root); ta.placeholder = t('reflect.ph'); },
+    destroy() { cancelAnimationFrame(raf); cutTab.destroy(); mk.destroy?.(); pg.destroy?.(); },
     // test hook (used by e2e): read-only model snapshot
-    debug: () => ({ market: mk.snapshot(), S }),
+    debug: () => ({ market: mk.snapshot(), cutaway: cutTab.debug(), S }),
   };
 }

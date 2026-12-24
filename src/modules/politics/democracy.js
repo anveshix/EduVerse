@@ -1,11 +1,15 @@
 // T06 — Democracy: L1 Concept map & assessor, L2 Early Indian traditions, L3 Parliamentary vs presidential, L4 Country comparison.
+import * as store from '../../core/store.js';
 import { mountLabs } from '../../components/lab-kit.js';
 import { loadGeoAll } from '../../engines/viz.js';
 import { democracyMap, earlyTraditions, institutions, countryCompare } from './t06-specs.js';
 import { createClassroomVote } from './classroom-vote.js';
 import { createPanchayatExplorer } from './panchayat-explorer.js';
+import { createT06Cutaway } from './cutaway-t06.js';
 
 export function mount(root) {
+  const ui = store.simState('T06.ui', { tab: 'T06-L1' });
+  const cutTab = createT06Cutaway(ui, () => store.saveSim());
   const res = mountLabs(
     root,
     'T06',
@@ -16,6 +20,7 @@ export function mount(root) {
       { en: 'Parliamentary vs presidential (L3)', hi: 'संसदीय बनाम अध्यक्षीय (L3)' },
       { en: 'World systems (L4)', hi: 'विश्व प्रणालियाँ (L4)' },
     ],
+    { extraTabs: [cutTab] },
   );
   const vote = createClassroomVote();
   const panchayat = createPanchayatExplorer();

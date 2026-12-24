@@ -1,5 +1,8 @@
-// T02.L5 3D Landform Gallery (River V-valley, Sea Cliff & Arch, Wind Barchan Dunes, Glacial U-valley, Karst Cavern).
+// T02.L5 3D Landform Gallery — Sculpted PBR terrains:
+// River V-valley, Sea Cliff + Hollow Arch + Stack, Crescentic Barchan Dunes, Glacial U-valley, Karst Cavern.
 import * as i18n from '../../core/i18n.js';
+import { pbrMat, enableShadow } from '../../components/diorama/materials.js';
+import { buildMuseumPlinth, buildDetailedTree, buildWaterPlane, placeLabelsSmart } from '../../components/diorama/props.js';
 
 export function createLandform3d(api, labelHost) {
   const { THREE, scene } = api;
@@ -15,9 +18,9 @@ export function createLandform3d(api, labelHost) {
     }
   };
 
-  function addLabel(v, en, hi) {
+  function addLabel(v, en, hi, selected = false) {
     const el = document.createElement('span');
-    el.className = 'gl-lbl';
+    el.className = selected ? 'gl-lbl is-selected' : 'gl-lbl';
     el.dataset.bi = JSON.stringify({ en, hi });
     el.textContent = i18n.pair(en, hi);
     labelHost.append(el);
@@ -29,103 +32,141 @@ export function createLandform3d(api, labelHost) {
     labelHost.replaceChildren();
     labels = [];
     const stage = S.stage ?? 0.5;
-    const rockMat = new THREE.MeshStandardMaterial({ color: S.agent === 'wind' ? 0xd9b36c : S.agent === 'groundwater' ? 0xb5b2a8 : 0x8b7355, roughness: 0.9 });
-    const greenMat = new THREE.MeshStandardMaterial({ color: 0x4b8f4c, roughness: 0.9 });
-    const waterMat = new THREE.MeshStandardMaterial({ color: 0x2e8bc0, roughness: 0.25, transparent: true, opacity: 0.72 });
-    const iceMat = new THREE.MeshStandardMaterial({ color: 0xdff5ff, roughness: 0.35 });
+    const agent = S.agent || 'river';
 
-    // Base plinth
-    const base = new THREE.Mesh(new THREE.BoxGeometry(16, 1.2, 10), new THREE.MeshStandardMaterial({ color: 0x5c4738, roughness: 0.95 }));
-    base.position.set(0, -3.2, 0);
-    group.add(base);
+    api.setAtmosphere?.(agent === 'wind' ? 'arid' : agent === 'glacier' ? 'ocean' : 'daylight');
 
-    if (S.agent === 'river') {
-      const cut = 1.0 + stage * 2.4;
-      const shapeL = new THREE.Shape([new THREE.Vector2(-8, -2.6), new THREE.Vector2(-8, 2.2), new THREE.Vector2(-0.5 - stage * 1.4, 2.2 - cut), new THREE.Vector2(-0.2, -2.6)]);
-      const shapeR = new THREE.Shape([new THREE.Vector2(8, -2.6), new THREE.Vector2(8, 2.2), new THREE.Vector2(0.5 + stage * 1.4, 2.2 - cut), new THREE.Vector2(0.2, -2.6)]);
+    const topKind = agent === 'wind' ? 'sand' : agent === 'glacier' ? 'ice' : agent === 'groundwater' ? 'limestone' : 'grass';
+    buildMuseumPlinth(THREE, group, {
+      w: 15.6, d: 10.2, topKind, sideKind: 'strata', yTop: -2.2, repeat: [3, 2],
+    });
+
+    if (agent === 'river') {
+      const cut = 1.15 + stage * 2.1;
+      const greenMat = pbrMat(THREE, 'moss', { color: 0xffffff, fallback: 0x4b8f4c, rough: 0.9, repeat: [2, 2], bump: 0.06 });
+      const strataMat = pbrMat(THREE, 'strata', { color: 0xe6cda6, fallback: 0xa8865c, rough: 0.9, repeat: [2, 2], bump: 0.06 });
+      const shapeL = new THREE.Shape([
+        new THREE.Vector2(-7.8, -2.2), new THREE.Vector2(-7.8, 2.3),
+        new THREE.Vector2(-2.2 - stage * 0.6, 2.1),
+        new THREE.Vector2(-0.55 - stage * 1.1, 2.0 - cut), new THREE.Vector2(-0.2, -2.2),
+      ]);
+      const shapeR = new THREE.Shape([
+        new THREE.Vector2(7.8, -2.2), new THREE.Vector2(7.8, 2.3),
+        new THREE.Vector2(2.2 + stage * 0.6, 2.1),
+        new THREE.Vector2(0.55 + stage * 1.1, 2.0 - cut), new THREE.Vector2(0.2, -2.2),
+      ]);
       for (const sh of [shapeL, shapeR]) {
-        const geo = new THREE.ExtrudeGeometry(sh, { depth: 10, bevelEnabled: false });
-        geo.translate(0, 0, -5);
-        group.add(new THREE.Mesh(geo, greenMat));
+        const geo = new THREE.ExtrudeGeometry(sh, { depth: 9.8, bevelEnabled: false });
+        geo.translate(0, 0, -4.9);
+        const mesh = new THREE.Mesh(geo, [greenMat, strataMat]);
+        mesh.castShadow = true; mesh.receiveShadow = true;
+        group.add(mesh);
       }
-      const stream = new THREE.Mesh(new THREE.BoxGeometry(1.1 + stage * 1.6, 0.4, 10.1), waterMat);
-      stream.position.set(0, 2.1 - cut, 0);
+      const stream = buildWaterPlane(THREE, 1.35 + stage * 1.6, 9.7, {
+        color: 0x0ea5e9, opacity: 0.88, y: 2.05 - cut, x: 0, z: 0, repeat: [1, 4],
+      });
       group.add(stream);
+      group.add(buildDetailedTree(THREE, -4.8, 2.15, -2.0, { s: 0.85, kind: 'pine' }));
+      group.add(buildDetailedTree(THREE, 4.9, 2.15, 1.8, { s: 0.92, kind: 'pine' }));
       api.markPickable?.(stream, { en: 'River Carving V-Valley', hi: 'V-आकार की घाटी काटती नदी' });
-      addLabel(new THREE.Vector3(-4.5, 2.4, 0), 'Valley slope', 'घाटी ढलान');
-      addLabel(new THREE.Vector3(0, 2.3 - cut, 3), 'River channel', 'नदी चैनल');
-    } else if (S.agent === 'waves') {
-      const notch = stage * 2.2;
-      const cliff = new THREE.Mesh(new THREE.BoxGeometry(7.5, 5.2, 10), rockMat);
-      cliff.position.set(-4.2, -0.1, 0);
-      group.add(cliff);
-      const archPillar = new THREE.Mesh(new THREE.BoxGeometry(1.4, 4.2, 2.4), rockMat);
-      archPillar.position.set(2.0 + stage * 1.5, -0.5, 0);
-      group.add(archPillar);
-      const sea = new THREE.Mesh(new THREE.BoxGeometry(16, 1.8, 10), waterMat);
-      sea.position.set(0, -1.7, 0);
-      group.add(sea);
-      const beach = new THREE.Mesh(new THREE.BoxGeometry(3.5 + notch, 0.35, 9.8), new THREE.MeshStandardMaterial({ color: 0xe6cf93 }));
-      beach.position.set(5.5, -2.4, 0);
-      group.add(beach);
-      addLabel(new THREE.Vector3(-4, 2.8, 0), 'Sea cliff', 'समुद्री भृगु');
-      addLabel(new THREE.Vector3(2.0 + stage * 1.5, 1.9, 0), 'Sea stack', 'समुद्री स्तंभ');
-      addLabel(new THREE.Vector3(5.5, -1.8, 2), 'Beach deposit', 'पुलिन निक्षेप');
-    } else if (S.agent === 'wind') {
-      const floor = new THREE.Mesh(new THREE.BoxGeometry(16, 0.4, 10), rockMat);
-      floor.position.set(0, -2.4, 0);
-      group.add(floor);
-      for (let i = -1; i <= 1; i++) {
-        const dune = new THREE.Mesh(new THREE.ConeGeometry(2.6, 1.5 + stage * 2.0, 20), rockMat);
-        dune.scale.set(1.3, 1, 0.8);
-        dune.position.set(i * 4.4, -1.5 + stage * 0.9, (i % 2) * 1.5);
-        group.add(dune);
+      addLabel(new THREE.Vector3(-4.5, 2.6, 0), 'Valley Slope', 'घाटी ढलान');
+      addLabel(new THREE.Vector3(0, 2.35 - cut, 2.6), 'River Channel', 'नदी चैनल', true);
+    } else if (agent === 'waves') {
+      const rockMat = pbrMat(THREE, 'strata', { color: 0xe6cda6, fallback: 0x8b7355, rough: 0.9, repeat: [2, 2], bump: 0.08 });
+      const grassMat = pbrMat(THREE, 'grass', { color: 0xffffff, fallback: 0x4b8f4c, repeat: [2, 2] });
+      const cliff = new THREE.Mesh(new THREE.BoxGeometry(6.8, 4.8, 9.6), rockMat);
+      cliff.position.set(-4.3, 0.2, 0); cliff.castShadow = true; cliff.receiveShadow = true;
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(6.85, 0.3, 9.65), grassMat);
+      cap.position.set(-4.3, 2.75, 0);
+      group.add(cliff, cap);
+
+      // Authentic hollow sea arch bridge spanning to separated sea stack
+      const stackX = 2.4 + stage * 1.4;
+      const stack = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.28, 4.3, 10), rockMat);
+      stack.position.set(stackX, -0.05, 0); stack.castShadow = true;
+      group.add(stack);
+      if (stage < 0.72) {
+        const span = stackX - (-0.9);
+        const arch = new THREE.Mesh(new THREE.BoxGeometry(span, 0.95, 2.3), rockMat);
+        arch.position.set(-0.9 + span / 2, 1.65, 0); arch.castShadow = true;
+        group.add(arch);
       }
-      addLabel(new THREE.Vector3(0, 0.5 + stage * 1.5, 0), 'Barchan sand dune', 'बरखान बालू-टिब्बा');
-    } else if (S.agent === 'glacier') {
-      const shL = new THREE.Shape([new THREE.Vector2(-8, -2.6), new THREE.Vector2(-8, 2.6), new THREE.Vector2(-3.2, 2.4), new THREE.Vector2(-2.2, -1.8), new THREE.Vector2(-0.5, -2.6)]);
-      const shR = new THREE.Shape([new THREE.Vector2(8, -2.6), new THREE.Vector2(8, 2.6), new THREE.Vector2(3.2, 2.4), new THREE.Vector2(2.2, -1.8), new THREE.Vector2(0.5, -2.6)]);
+      const sea = buildWaterPlane(THREE, 9.2, 9.6, { color: 0x0284c7, opacity: 0.86, y: -1.15, x: 3.1, z: 0, repeat: [3, 3] });
+      const beach = new THREE.Mesh(new THREE.BoxGeometry(3.2 + stage * 1.4, 0.24, 9.5), pbrMat(THREE, 'sand', { color: 0xf4dca8, fallback: 0xe6cf93 }));
+      beach.position.set(6.0, -2.08, 0); beach.receiveShadow = true;
+      group.add(sea, beach);
+      api.markPickable?.(stack, { en: 'Wave-Cut Sea Stack & Arch', hi: 'समुद्री स्तंभ व मेहराब' });
+      addLabel(new THREE.Vector3(-4.2, 3.3, 0), 'Sea Cliff', 'समुद्री भृगु');
+      addLabel(new THREE.Vector3(stackX, 2.6, 0), stage < 0.72 ? 'Sea Arch' : 'Sea Stack', stage < 0.72 ? 'समुद्री मेहराब' : 'समुद्री स्तंभ', true);
+      addLabel(new THREE.Vector3(5.8, -1.3, 2.2), 'Beach Deposit', 'पुलिन निक्षेप');
+    } else if (agent === 'wind') {
+      // Sculpted crescentic Barchan sand dunes with sharp windward/slip-face profile
+      const sandMat = pbrMat(THREE, 'sand', { color: 0xf2d294, fallback: 0xd9b36c, rough: 0.88, repeat: [2, 2], bump: 0.06 });
+      const makeBarchan = (cx, cz, s) => {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.SphereGeometry(2.1 * s, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.45), sandMat);
+        body.scale.set(1.25, 0.58 + stage * 0.48, 0.72);
+        const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.65 * s, 2.8 * s, 12), sandMat);
+        hornL.rotation.z = -Math.PI * 0.46; hornL.rotation.y = 0.45;
+        hornL.position.set(1.7 * s, 0.28 * s, -0.95 * s);
+        const hornR = new THREE.Mesh(new THREE.ConeGeometry(0.65 * s, 2.8 * s, 12), sandMat);
+        hornR.rotation.z = -Math.PI * 0.46; hornR.rotation.y = -0.45;
+        hornR.position.set(1.7 * s, 0.28 * s, 0.95 * s);
+        g.add(body, hornL, hornR);
+        g.position.set(cx, -2.2, cz);
+        return enableShadow(g);
+      };
+      group.add(makeBarchan(-2.8, -0.9, 1.08), makeBarchan(2.2, 1.4, 0.9), makeBarchan(3.2, -2.3, 0.72));
+      addLabel(new THREE.Vector3(-2.6, 0.4 + stage * 0.8, -0.9), 'Barchan sand dune', 'बरखान बालू-टिब्बा', true);
+    } else if (agent === 'glacier') {
+      const rockMat = pbrMat(THREE, 'granite', { color: 0x8e8d88, fallback: 0x6f6e6a, rough: 0.92, repeat: [2, 2], bump: 0.08 });
+      const iceMat = pbrMat(THREE, 'ice', { color: 0xd8f3ff, fallback: 0xc2ebff, rough: 0.22, metal: 0.1, repeat: [2, 3], bump: 0.05 });
+      const shL = new THREE.Shape([new THREE.Vector2(-7.8, -2.2), new THREE.Vector2(-7.8, 2.7), new THREE.Vector2(-3.2, 2.45), new THREE.Vector2(-2.2, -1.6), new THREE.Vector2(-0.5, -2.2)]);
+      const shR = new THREE.Shape([new THREE.Vector2(7.8, -2.2), new THREE.Vector2(7.8, 2.7), new THREE.Vector2(3.2, 2.45), new THREE.Vector2(2.2, -1.6), new THREE.Vector2(0.5, -2.2)]);
       for (const sh of [shL, shR]) {
-        const geo = new THREE.ExtrudeGeometry(sh, { depth: 10, bevelEnabled: false });
-        geo.translate(0, 0, -5);
-        group.add(new THREE.Mesh(geo, rockMat));
+        const geo = new THREE.ExtrudeGeometry(sh, { depth: 9.8, bevelEnabled: false });
+        geo.translate(0, 0, -4.9);
+        const m = new THREE.Mesh(geo, rockMat); m.castShadow = true; m.receiveShadow = true;
+        group.add(m);
       }
-      const glacier = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.9 + (1 - stage) * 1.8, 9.8), iceMat);
-      glacier.position.set(0, -1.8 + (1 - stage) * 0.8, 0);
-      group.add(glacier);
-      const moraine = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.4, 4.6, 12), rockMat);
-      moraine.rotation.z = Math.PI / 2;
-      moraine.position.set(0, -2.1, 4.4);
-      group.add(moraine);
-      addLabel(new THREE.Vector3(0, 0.5, 0), 'U-shaped glacier valley', 'U-आकार की हिमनद घाटी');
-      addLabel(new THREE.Vector3(0, -1.2, 4.4), 'Terminal moraine', 'अंतिम हिमोढ़');
+      const glH = 0.85 + (1 - stage) * 1.5;
+      const glacier = new THREE.Mesh(new THREE.BoxGeometry(4.4, glH, 9.2), iceMat);
+      glacier.position.set(0, -2.18 + glH / 2, -0.2); glacier.castShadow = true;
+      const moraine = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.45, 10, 20, Math.PI), rockMat);
+      moraine.rotation.x = Math.PI / 2; moraine.position.set(0, -2.05, 4.1);
+      group.add(glacier, moraine);
+      addLabel(new THREE.Vector3(0, 0.7, 0), 'U-shaped glacier valley', 'U-आकार की हिमनद घाटी', true);
+      addLabel(new THREE.Vector3(0, -1.25, 4.1), 'Terminal moraine', 'अंतिम हिमोढ़');
     } else {
-      // groundwater / karst cave
-      const block = new THREE.Mesh(new THREE.BoxGeometry(15, 4.2, 9), new THREE.MeshStandardMaterial({ color: 0xbcb8ad, roughness: 0.9, transparent: true, opacity: 0.65 }));
-      block.position.set(0, -0.4, 0);
+      // Groundwater / Karst Limestone Cavern with stalactites, stalagmites & underground blue river
+      const limeMat = pbrMat(THREE, 'limestone', { color: 0xd8d2c3, fallback: 0xbcb8ad, rough: 0.9, transparent: true, opacity: 0.52, depthWrite: false });
+      const block = new THREE.Mesh(new THREE.BoxGeometry(15.0, 4.2, 9.0), limeMat);
+      block.position.set(0, -0.1, 0);
       group.add(block);
-      const cavern = new THREE.Mesh(new THREE.SphereGeometry(1.5 + stage * 1.6, 18, 12), new THREE.MeshStandardMaterial({ color: 0x1a2634 }));
-      cavern.scale.set(1.8, 0.8, 1.2);
-      cavern.position.set(0, -0.8, 0);
+      const cavern = new THREE.Mesh(
+        new THREE.SphereGeometry(1.6 + stage * 1.5, 22, 14),
+        new THREE.MeshStandardMaterial({ color: 0x162230, roughness: 0.95 }),
+      );
+      cavern.scale.set(1.9, 0.78, 1.25); cavern.position.set(0, -0.75, 0);
       group.add(cavern);
+      const spMat = new THREE.MeshStandardMaterial({ color: 0xf0e9d2, roughness: 0.55 });
       for (let i = -2; i <= 2; i++) {
-        const st = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.9 + stage * 0.7, 8), new THREE.MeshStandardMaterial({ color: 0xe3dcc8 }));
-        st.rotation.x = Math.PI;
-        st.position.set(i * 1.0, 0.2, 0);
-        group.add(st);
+        const st = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.9 + stage * 0.65, 10), spMat);
+        st.rotation.x = Math.PI; st.position.set(i * 1.05, 0.15, 0.3);
+        const sg = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.55 + stage * 0.5, 10), spMat);
+        sg.position.set(i * 1.05 + 0.25, -1.65, 0.3);
+        group.add(st, sg);
       }
-      addLabel(new THREE.Vector3(0, 1.9, 0), 'Limestone sinkhole', 'चूना-पत्थर घोलरंध्र');
-      addLabel(new THREE.Vector3(0, -0.8, 1.5), 'Cavern & stalactites', 'कंदरा व स्टैलेक्टाइट');
+      const stream = buildWaterPlane(THREE, 9.0, 2.2, { color: 0x0ea5e9, opacity: 0.9, y: -1.85, x: 0, z: 1.5, repeat: [3, 1] });
+      group.add(stream);
+      addLabel(new THREE.Vector3(0, 2.35, 0), 'Limestone Sinkhole', 'चूना-पत्थर घोलरंध्र');
+      addLabel(new THREE.Vector3(0, -0.6, 1.8), 'Cavern & Stalactites', 'कंदरा व स्टैलेक्टाइट', true);
     }
     api.invalidate();
   }
 
-  function place(showLabels) {
-    for (const l of labels) {
-      const q = api.project(l.v);
-      l.el.style.transform = `translate(${q.x.toFixed(0)}px,${q.y.toFixed(0)}px) translate(-50%,-50%)`;
-      l.el.hidden = !showLabels || !q.visible;
-    }
+  function place(showLabels = true) {
+    placeLabelsSmart(api, labelHost, labels, showLabels);
   }
   const relabel = () => labels.forEach((l) => { l.el.textContent = i18n.pair(l.en, l.hi); });
   return { update, place, relabel, dispose() { clear(); scene.remove(group); } };

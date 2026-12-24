@@ -15,7 +15,7 @@ export const UI_CORE = {
   "home.hero.stat.themes": { "en": "themes to explore", "hi": "खोजने योग्य विषय" },
   "home.hero.stat.goals": { "en": "learning goals", "hi": "सीखने के लक्ष्य" },
   "home.hero.stat.lang": { "en": "learning languages", "hi": "सीखने की भाषाएँ" },
-  "home.globe.title": { "en": "AN INTERACTIVE WORLD", "hi": "एक इंटरैक्टिव दुनिया" },
+  "home.globe.title": { "en": "An interactive world", "hi": "एक इंटरैक्टिव दुनिया" },
   "home.globe.hint": { "en": "Illustrative locations · Drag to rotate · Select a marker", "hi": "सांकेतिक स्थान · घुमाने के लिए खींचें · एक बिंदु चुनें" },
   "home.globe.aria": { "en": "Illustrative globe with approximate locations. Use arrow keys to rotate and plus or minus to zoom. Topic links follow.", "hi": "अनुमानित स्थानों वाला सांकेतिक ग्लोब। घुमाने के लिए तीर कुंजियाँ और ज़ूम के लिए प्लस या माइनस दबाएँ। विषयों की कड़ियाँ आगे हैं।" },
   "home.globe.shortcuts": { "en": "Explore a topic", "hi": "एक विषय खोजें" },
@@ -308,6 +308,10 @@ export const UI_CORE = {
     "en": "Spin 3D",
     "hi": "3D घुमाएँ"
   },
+  "pb.btn.labels": {
+    "en": "Labels",
+    "hi": "लेबल"
+  },
   "bar.sound": {
     "en": "Sound",
     "hi": "ध्वनि"
@@ -501,12 +505,12 @@ export const UI_CORE = {
     "hi": "{k}/{n} LO में सही निकास उत्तर"
   },
   "th.listen": {
-    "en": "🔊 Listen",
-    "hi": "🔊 सुनें"
+    "en": "Listen",
+    "hi": "सुनें"
   },
   "th.stop": {
-    "en": "⏹ Stop",
-    "hi": "⏹ रोकें"
+    "en": "Stop",
+    "hi": "रोकें"
   },
   "th.complete": {
     "en": "🏆 Chapter exit check complete — a correct answer for every learning object!",
