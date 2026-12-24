@@ -1,21 +1,80 @@
-// Historical maps and trade routes engine. Coordinates are modern city locations; dates are APPROXIMATE spans of documented use
-// (negative = BCE). Routes are schematic straight legs between documented places, NOT surveyed paths. Sources: see docs/SOURCES.md.
+// T13 trade examples use approximate display windows and modern map anchors.
+// These are schematic connections, not reconstructed itineraries: see data/history/SOURCES.md.
 export const CITIES = {
-  lothal: { lat: 22.52, lon: 72.25, en: 'Lothal', hi: 'लोथल' }, bahrain: { lat: 26.2, lon: 50.55, en: 'Dilmun (Bahrain)', hi: 'दिल्मुन (बहरीन)' }, ur: { lat: 30.96, lon: 46.1, en: 'Ur', hi: 'उर' },
-  changan: { lat: 34.3, lon: 108.9, en: 'Chang’an', hi: 'चांगान' }, dunhuang: { lat: 40.14, lon: 94.66, en: 'Dunhuang', hi: 'दुनहुआंग' }, kashgar: { lat: 39.47, lon: 75.99, en: 'Kashgar', hi: 'काशगर' },
-  taxila: { lat: 33.75, lon: 72.8, en: 'Taxila', hi: 'तक्षशिला' }, samarkand: { lat: 39.65, lon: 66.96, en: 'Samarkand', hi: 'समरकंद' }, antioch: { lat: 36.2, lon: 36.16, en: 'Antioch', hi: 'एंटिओक' },
-  berenike: { lat: 23.91, lon: 35.48, en: 'Berenike', hi: 'बेरेनिके' }, muziris: { lat: 10.2, lon: 76.2, en: 'Muziris', hi: 'मुज़िरिस' }, barygaza: { lat: 21.7, lon: 72.99, en: 'Barygaza (Bharuch)', hi: 'बैरीगाज़ा (भरूच)' },
-  tamralipti: { lat: 22.3, lon: 87.92, en: 'Tamralipti', hi: 'ताम्रलिप्ति' }, palembang: { lat: -2.99, lon: 104.76, en: 'Palembang (Srivijaya)', hi: 'पालेम्बांग (श्रीविजय)' },
+  lothal: { lat: 22.52, lon: 72.25, en: 'Lothal (modern location)', hi: 'लोथल (आधुनिक स्थान)' },
+  bahrain: { lat: 26.2, lon: 50.55, en: 'Dilmun (often associated with Bahrain)', hi: 'दिल्मुन (अक्सर बहरीन से जोड़ा जाता है)' },
+  ur: { lat: 30.96, lon: 46.1, en: 'Ur', hi: 'उर' },
+  changan: { lat: 34.3, lon: 108.9, en: 'Chang’an', hi: 'चांगान' },
+  dunhuang: { lat: 40.14, lon: 94.66, en: 'Dunhuang', hi: 'दुनहुआंग' },
+  kashgar: { lat: 39.47, lon: 75.99, en: 'Kashgar', hi: 'काशगर' },
+  taxila: { lat: 33.75, lon: 72.8, en: 'Taxila', hi: 'तक्षशिला' },
+  samarkand: { lat: 39.65, lon: 66.96, en: 'Samarkand', hi: 'समरकंद' },
+  antioch: { lat: 36.2, lon: 36.16, en: 'Antioch', hi: 'एंटिओक' },
+  berenike: { lat: 23.91, lon: 35.48, en: 'Berenike (Red Sea map anchor)', hi: 'बेरेनिके (लाल सागर का मानचित्र-बिंदु)' },
+  muziris: { lat: 10.2, lon: 76.2, en: 'Muziris (approximate location)', hi: 'मुज़िरिस (अनुमानित स्थान)' },
+  barygaza: { lat: 21.7, lon: 72.99, en: 'Barygaza (Bharuch)', hi: 'बैरीगाज़ा (भरूच)' },
+  tamralipti: { lat: 22.3, lon: 87.92, en: 'Tamralipti (approximate location)', hi: 'ताम्रलिप्ति (अनुमानित स्थान)' },
+  palembang: { lat: -2.99, lon: 104.76, en: 'Palembang (modern map anchor for the Srivijaya region)', hi: 'पालेम्बांग (श्रीविजय क्षेत्र का आधुनिक मानचित्र-बिंदु)' },
 };
-export const MODES = { caravan: { kmPerDay: 30, en: 'caravan', hi: 'कारवाँ' }, sea: { kmPerDay: 120, en: 'sailing ship', hi: 'पालदार जहाज़' } };
+
+// Deliberately invented comparison rates for a classroom arithmetic exercise, not historical averages.
+export const MODES = {
+  caravan: { assumedKmPerDay: 30, en: 'overland example', hi: 'स्थल-मार्ग उदाहरण' },
+  sea: { assumedKmPerDay: 120, en: 'sea example', hi: 'समुद्री उदाहरण' },
+};
+
+// start/end are broad display windows only. A window does not mean continuous operation in every year.
 export const ROUTES = [
-  { id: 'indus-mesopotamia', start: -2600, end: -1900, mode: 'sea', stops: ['lothal', 'bahrain', 'ur'], goods: [{ en: 'carnelian beads', hi: 'कार्नेलियन मनके' }, { en: 'cotton cloth', hi: 'सूती कपड़ा' }, { en: 'timber', hi: 'लकड़ी' }], note: { en: 'Mature Harappan trade with Mesopotamia; cuneiform texts name the land of Meluhha.', hi: 'परिपक्व हड़प्पा का मेसोपोटामिया से व्यापार; कीलाक्षर पाठों में मेलुहा का उल्लेख है।' } },
-  { id: 'silk-road', start: -130, end: 1450, mode: 'caravan', stops: ['changan', 'dunhuang', 'kashgar', 'samarkand', 'antioch'], goods: [{ en: 'silk', hi: 'रेशम' }, { en: 'horses', hi: 'घोड़े' }, { en: 'paper (later)', hi: 'काग़ज़ (बाद में)' }], note: { en: 'Overland routes linking China to the Mediterranean; branches reached Taxila and northern India.', hi: 'चीन को भूमध्यसागर से जोड़ने वाले स्थल-मार्ग; शाखाएँ तक्षशिला और उत्तर भारत तक पहुँचती थीं।' } },
-  { id: 'silk-india-branch', start: -130, end: 1450, mode: 'caravan', stops: ['kashgar', 'taxila'], goods: [{ en: 'Buddhist texts and ideas', hi: 'बौद्ध ग्रंथ और विचार' }], note: { en: 'A branch carrying goods and ideas between Central Asia and the north-west of the subcontinent.', hi: 'मध्य एशिया और उपमहाद्वीप के उत्तर-पश्चिम के बीच वस्तुएँ और विचार ले जाने वाली शाखा।' } },
-  { id: 'roman-india', start: -30, end: 300, mode: 'sea', stops: ['berenike', 'muziris'], goods: [{ en: 'pepper', hi: 'काली मिर्च' }, { en: 'Roman gold coins', hi: 'रोमन स्वर्ण सिक्के' }, { en: 'pearls', hi: 'मोती' }], note: { en: 'Monsoon-wind voyages between the Red Sea and the Malabar coast, described in the Periplus (1st century CE).', hi: 'मानसूनी हवाओं पर लाल सागर और मालाबार तट के बीच यात्राएँ, जिनका वर्णन पेरिप्लस (पहली सदी ई.) में है।' } },
-  { id: 'barygaza', start: -30, end: 300, mode: 'sea', stops: ['berenike', 'barygaza'], goods: [{ en: 'cotton textiles', hi: 'सूती वस्त्र' }, { en: 'spices', hi: 'मसाले' }], note: { en: 'Barygaza on the Gujarat coast was a major port named in the Periplus.', hi: 'गुजरात तट का बैरीगाज़ा पेरिप्लस में वर्णित प्रमुख बंदरगाह था।' } },
-  { id: 'bay-of-bengal', start: 200, end: 1200, mode: 'sea', stops: ['tamralipti', 'palembang'], goods: [{ en: 'spices', hi: 'मसाले' }, { en: 'Buddhist and Hindu ideas', hi: 'बौद्ध और हिंदू विचार' }], note: { en: 'Links between the Bengal coast and Southeast Asian ports such as those of Srivijaya.', hi: 'बंगाल तट और श्रीविजय जैसे दक्षिण-पूर्व एशियाई बंदरगाहों के बीच संपर्क।' } },
+  {
+    id: 'indus-mesopotamia', start: -2600, end: -1900, mode: 'sea', stops: ['lothal', 'bahrain', 'ur'],
+    goods: [{ en: 'carnelian beads', hi: 'कार्नेलियन मनके' }, { en: 'wood (in textual references)', hi: 'लकड़ी (पाठ्य उल्लेखों में)' }], refs: ['H1'],
+    note: {
+      en: 'Mesopotamian texts refer to Meluhha, usually associated with the Indus region, and finds support contact. These anchors do not establish a Lothal–Dilmun–Ur voyage or who carried which goods.',
+      hi: 'मेसोपोटामिया के पाठ मेलुहा का उल्लेख करते हैं, जिसे प्रायः सिंधु क्षेत्र से जोड़ा जाता है; पुरावशेष संपर्क का समर्थन करते हैं। ये मानचित्र-बिंदु लोथल–दिल्मुन–उर की यात्रा या यह नहीं बताते कि कौन-सा माल किसने पहुँचाया।',
+    },
+  },
+  {
+    id: 'silk-road', start: -130, end: 1200, mode: 'caravan', stops: ['changan', 'dunhuang', 'kashgar', 'samarkand', 'antioch'],
+    goods: [{ en: 'silk', hi: 'रेशम' }, { en: 'paper (in later periods)', hi: 'काग़ज़ (बाद के कालों में)' }], refs: ['H4', 'H5'],
+    note: {
+      en: 'The Silk Roads were changing networks of corridors and exchanges, not one road open continuously for this whole span. The line joins selected map anchors and is not a single documented itinerary.',
+      hi: 'रेशम मार्ग कई बदलते गलियारों और संपर्कों का जाल था, इस पूरी अवधि में खुला एक ही रास्ता नहीं। रेखा चुने मानचित्र-बिंदुओं को जोड़ती है; यह किसी एक प्रलेखित यात्रा-पथ का चित्र नहीं है।',
+    },
+  },
+  {
+    id: 'silk-india-branch', start: -100, end: 1000, mode: 'caravan', stops: ['kashgar', 'taxila'],
+    goods: [{ en: 'Buddhist texts and teachings (examples, not a cargo list)', hi: 'बौद्ध ग्रंथ और शिक्षाएँ (उदाहरण, माल-सूची नहीं)' }], refs: ['H4', 'H5'],
+    note: {
+      en: 'This indicates a broad Central Asia–north-west South Asia connection. Routes, dates and the movement of particular texts varied; the short line is not a named itinerary.',
+      hi: 'यह मध्य एशिया और दक्षिण एशिया के उत्तर-पश्चिम के बीच व्यापक संपर्क दिखाता है। मार्ग, तिथियाँ और विशिष्ट ग्रंथों का प्रसार अलग-अलग था; छोटी रेखा किसी नामित यात्रा-पथ की पुष्टि नहीं करती।',
+    },
+  },
+  {
+    id: 'roman-india', start: -30, end: 300, mode: 'sea', stops: ['berenike', 'muziris'],
+    goods: [{ en: 'pepper (described in the Periplus)', hi: 'काली मिर्च (पेरिप्लस में वर्णित)' }, { en: 'gold (among described imports)', hi: 'सोना (वर्णित आयातों में)' }], refs: ['H2', 'H3'],
+    note: {
+      en: 'The first-century Periplus describes Red Sea and Indian Ocean trade, including Muziris. The line is a regional connection drawn between modern map anchors, not a direct sailing track or a route operating unchanged for three centuries.',
+      hi: 'पहली सदी का पेरिप्लस लाल सागर और हिंद महासागर के व्यापार, जिसमें मुज़िरिस भी है, का वर्णन करता है। रेखा आधुनिक मानचित्र-बिंदुओं के बीच क्षेत्रीय संपर्क दिखाती है; यह सीधा नौ-पथ या तीन सदियों तक अपरिवर्तित मार्ग नहीं है।',
+    },
+  },
+  {
+    id: 'barygaza', start: -30, end: 300, mode: 'sea', stops: ['berenike', 'barygaza'],
+    goods: [{ en: 'cotton textiles and spices (examples in the Periplus context)', hi: 'सूती वस्त्र और मसाले (पेरिप्लस के संदर्भ के उदाहरण)' }], refs: ['H2', 'H3'],
+    note: {
+      en: 'Barygaza is named in the Periplus. The map does not establish one direct Berenike–Barygaza voyage, the cargo on a particular ship or a fixed annual schedule.',
+      hi: 'पेरिप्लस में बैरीगाज़ा का नाम है। मानचित्र किसी एक सीधी बेरेनिके–बैरीगाज़ा यात्रा, किसी जहाज़ का माल या हर वर्ष का निश्चित कार्यक्रम स्थापित नहीं करता।',
+    },
+  },
+  {
+    id: 'bay-of-bengal', start: 600, end: 1200, mode: 'sea', stops: ['tamralipti', 'palembang'],
+    goods: [], refs: ['H6'],
+    note: {
+      en: 'This is a broad regional comparison for varied eastern Indian Ocean connections in the early medieval centuries. It does not document a direct Tamralipti–Palembang voyage, a particular commodity, or one continuous route; Palembang is only a modern map anchor for a changing regional context.',
+      hi: 'यह आरंभिक मध्यकालीन सदियों के विविध पूर्वी हिंद महासागर संपर्कों की व्यापक क्षेत्रीय तुलना है। यह ताम्रलिप्ति–पालेम्बांग की सीधी यात्रा, किसी विशेष वस्तु या एक निरंतर मार्ग का प्रमाण नहीं; पालेम्बांग बदलते क्षेत्रीय संदर्भ का आधुनिक मानचित्र-बिंदु है।',
+    },
+  },
 ];
+
 const R_EARTH = 6371;
 export function haversineKm(a, b) {
   const rad = Math.PI / 180, dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
@@ -23,10 +82,11 @@ export function haversineKm(a, b) {
   return 2 * R_EARTH * Math.asin(Math.sqrt(x));
 }
 export const routeKm = (r) => r.stops.slice(1).reduce((s, id, i) => s + haversineKm(CITIES[r.stops[i]], CITIES[id]), 0);
-export const travelDays = (r) => routeKm(r) / MODES[r.mode].kmPerDay;
-export const activeRoutes = (year) => ROUTES.filter((r) => year >= r.start && year <= r.end);
-export const goodsAt = (year) => [...new Set(activeRoutes(year).flatMap((r) => r.goods.map((g) => g.en)))];
+export const modelDays = (r) => routeKm(r) / MODES[r.mode].assumedKmPerDay;
+/** Return examples whose approximate display window includes the selected year; not a historical presence/absence test. */
+export const routeExamplesAt = (year) => ROUTES.filter((r) => year >= r.start && year <= r.end);
+export const goodsAt = (year) => [...new Set(routeExamplesAt(year).flatMap((r) => r.goods.map((g) => g.en)))];
 export const yearLabel = (y) => (y < 0 ? `${-y} BCE` : `${y} CE`);
-/** Equirectangular projection to an SVG box. */
+/** Equirectangular projection to an SVG box; city coordinates are modern map anchors. */
 export const project = ({ lat, lon }, w = 640, h = 320, lonMin = 20, lonMax = 125, latMin = -12, latMax = 48) =>
   [((lon - lonMin) / (lonMax - lonMin)) * w, ((latMax - lat) / (latMax - latMin)) * h];

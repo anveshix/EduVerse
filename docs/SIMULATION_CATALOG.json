@@ -2643,8 +2643,8 @@
    "implementation": "src/modules/history/t12-specs.js",
    "kit": "src/components/lab-kit.js",
    "objective": {
-    "en": "Design an Indian hill fort balancing bastions, bent defensive gates, double walls, rainwater cisterns and grain storage against long sieges.",
-    "hi": "लंबे घेरे से बचने के लिए बुर्ज, टेढ़े द्वार, दोहरी प्राचीर, वर्षा-जल कुंड व अन्न भंडार के साथ भारतीय पहाड़ी दुर्ग का डिज़ाइन बनाएँ।"
+    "en": "Explore how a hypothetical hill-fort design combines terrain, walls, entrances and stores. Compare the model’s assumptions rather than treating its score as a historical verdict.",
+    "hi": "काल्पनिक पहाड़ी-दुर्ग डिज़ाइन में भूभाग, प्राचीर, प्रवेश और भंडार की भूमिका देखें। मॉडल की मान्यताओं की तुलना करें—इसके अंक को ऐतिहासिक निष्कर्ष न मानें।"
    },
    "provenance": "reconstruction",
    "controls": [
@@ -2652,40 +2652,40 @@
      "id": "bastions",
      "type": "slider",
      "label": {
-      "en": "Corner/flank bastions (burj)",
-      "hi": "बुर्ज संख्या"
+      "en": "Bastions in this design (count)",
+      "hi": "इस डिज़ाइन में बुर्ज (संख्या)"
      }
     },
     {
      "id": "bentGate",
      "type": "toggle",
      "label": {
-      "en": "Zig-zag bent gate (stops elephant charges)",
-      "hi": "टेढ़ा मुख्य द्वार (हाथी हमले रोकने हेतु)"
+      "en": "Bent entrance (one possible design)",
+      "hi": "टेढ़ा प्रवेश (एक संभावित डिज़ाइन)"
      }
     },
     {
      "id": "doubleWall",
      "type": "toggle",
      "label": {
-      "en": "Double concentric inner rampart",
-      "hi": "दोहरी भीतरी प्राचीर"
+      "en": "Add an inner wall (design choice)",
+      "hi": "भीतरी प्राचीर जोड़ें (डिज़ाइन विकल्प)"
      }
     },
     {
      "id": "cisterns",
      "type": "slider",
      "label": {
-      "en": "Rock-cut rainwater cisterns (baori/tanka)",
-      "hi": "वर्षा जल कुंड / बावड़ी"
+      "en": "Illustrative water-store units (not a site count)",
+      "hi": "जल-भंडार की उदाहरण इकाइयाँ (स्थल की संख्या नहीं)"
      }
     },
     {
      "id": "granaryMonths",
      "type": "slider",
      "label": {
-      "en": "Stored grain supply (months)",
-      "hi": "अन्न भंडार (महीने)"
+      "en": "Assumed food-store duration in toy months",
+      "hi": "मॉडल में मानी गई अन्न-भंडार अवधि (काल्पनिक माह)"
      }
     }
    ],
@@ -2759,10 +2759,10 @@
    "implementation": "src/modules/history/t12-specs.js",
    "kit": "src/components/lab-kit.js",
    "objective": {
-    "en": "Map how Bhakti and Sufi traditions travelled across regions from South to North and East India, challenging caste/ritual barriers through vernacular devotion.",
-    "hi": "मानचित्र पर देखें कि भक्ति व सूफी परंपराएँ दक्षिण से उत्तर व पूर्व भारत में कैसे फैलीं और लोकभाषा द्वारा समता का संदेश दिया।"
+    "en": "Explore selected Bhakti traditions through approximate places associated with poets and institutions. Compare dates, languages and ideas without treating them as one route or assuming identical participation.",
+    "hi": "कवियों और संस्थाओं से जुड़े अनुमानित स्थानों के माध्यम से चुनिंदा भक्ति परंपराएँ देखें। तिथियों, भाषाओं और विचारों की तुलना करें—उन्हें एक मार्ग या समान भागीदारी वाली एकरूप परंपरा न मानें।"
    },
-   "provenance": "documented",
+   "provenance": "schematic",
    "controls": [
     {
      "id": "focus",
@@ -2801,8 +2801,8 @@
    "implementation": "src/modules/history/t12-specs.js",
    "kit": "src/components/lab-kit.js",
    "objective": {
-    "en": "Distinguish continuities from changes in economy, agriculture, currency and state governance across 1000–1700 CE.",
-    "hi": "1000–1700 ई. में अर्थव्यवस्था, कृषि, मुद्रा और राज्य शासन में निरंतरता तथा परिवर्तन की पहचान करें।"
+    "en": "Compare selected examples of continuity and change in farming, trade, money and governance across 1000–1700 CE. Treat the dated nodes as contextual examples, not a uniform national sequence.",
+    "hi": "1000–1700 ई. के दौरान खेती, व्यापार, मुद्रा और शासन में निरंतरता व परिवर्तन के चुने हुए उदाहरणों की तुलना करें। तिथिबद्ध बिंदुओं को संदर्भ-उदाहरण मानें, पूरे देश का एकसमान क्रम नहीं।"
    },
    "provenance": "documented",
    "controls": [
@@ -2843,8 +2843,8 @@
    "implementation": "src/modules/history/labs-trade.js",
    "kit": "src/components/lab-kit.js",
    "objective": {
-    "en": "Use a time filter to see which trade routes were in use in different periods, what goods and ideas moved along them, and how long journeys took by caravan and ship.",
-    "hi": "समय-फ़िल्टर से देखें कि अलग-अलग कालों में कौन-से व्यापार-मार्ग प्रचलित थे, उन पर कौन-सी वस्तुएँ और विचार चले, और कारवाँ तथा जहाज़ से यात्राएँ कितनी लंबी थीं।"
+    "en": "Compare source-backed examples of long-distance exchange and broad date windows. Treat the map links and travel arithmetic as classroom models, not recovered routes or historical journey times.",
+    "hi": "दूर-दराज़ के संपर्क के स्रोत-समर्थित उदाहरणों और व्यापक काल-सीमाओं की तुलना करें। मानचित्र की रेखाओं और यात्रा-गणना को कक्षा-मॉडल मानें, खोजे गए मार्ग या ऐतिहासिक यात्रा-समय नहीं।"
    },
    "provenance": "reconstruction",
    "controls": [
@@ -2852,8 +2852,8 @@
      "id": "year",
      "type": "slider",
      "label": {
-      "en": "Year (BCE negative)",
-      "hi": "वर्ष (ई.पू. ऋणात्मक)"
+      "en": "Selected year (BCE is negative)",
+      "hi": "चुना वर्ष (ई.पू. ऋणात्मक)"
      }
     }
    ],
@@ -2885,8 +2885,8 @@
    "implementation": "src/modules/history/t13-specs.js",
    "kit": "src/components/lab-kit.js",
    "objective": {
-    "en": "Trace how ideas—zero/numerals, Buddhism, Panchatantra stories and chess—travelled between India and the wider world (1900 BCE–1200 CE).",
-    "hi": "मानचित्र पर देखें कि शून्य/अंक, बौद्ध विचार, पंचतंत्र कथाएँ व शतरंज भारत और विश्व के बीच कैसे यात्रा करते थे।"
+    "en": "Compare selected examples of numerals, Buddhism, stories and chess in wider cultural histories. The connectors are schematic, not exact routes or one-way flows.",
+    "hi": "अंक, बौद्ध धर्म, कथाओं और शतरंज के चुने उदाहरणों की व्यापक सांस्कृतिक इतिहास में तुलना करें। मानचित्र-जोड़ योजनाबद्ध हैं, सटीक मार्ग या एकतरफ़ा प्रवाह नहीं।"
    },
    "provenance": "documented",
    "controls": [
@@ -2894,8 +2894,8 @@
      "id": "idea",
      "type": "chips",
      "label": {
-      "en": "Idea traced",
-      "hi": "प्रवाहित विचार"
+      "en": "Example selected",
+      "hi": "चुना उदाहरण"
      }
     }
    ],
@@ -2927,8 +2927,8 @@
    "implementation": "src/modules/history/t13-specs.js",
    "kit": "src/components/lab-kit.js",
    "objective": {
-    "en": "Read preserved primary source descriptions of Indian Knowledge Systems in astronomy, surgery and metallurgy.",
-    "hi": "खगोलशास्त्र, शल्य-चिकित्सा और धातुकर्म में भारतीय ज्ञान प्रणालियों के मूल स्रोत-उद्धरण पढ़ें।"
+    "en": "Compare named translations and paraphrases with later interpretations in astronomy, surgery and metallurgy.",
+    "hi": "खगोलशास्त्र, शल्य-चिकित्सा और धातुकर्म में नामित अनुवादों व भावार्थों की बाद की व्याख्याओं से तुलना करें।"
    },
    "provenance": "documented",
    "controls": [
@@ -2936,8 +2936,8 @@
      "id": "src",
      "type": "chips",
      "label": {
-      "en": "Source exhibit",
-      "hi": "स्रोत प्रदर्श"
+      "en": "Source example",
+      "hi": "स्रोत उदाहरण"
      }
     }
    ],
@@ -2969,8 +2969,8 @@
    "implementation": "src/modules/history/t13-specs.js",
    "kit": "src/components/lab-kit.js",
    "objective": {
-    "en": "Deduce an artefact’s provenance—where it was made, where it was found and how trade moved it—from physical clues.",
-    "hi": "भौतिक सुरागों से किसी पुरावशेष की उत्पत्ति (कहाँ बना, कहाँ मिला और किस व्यापार मार्ग से आया) का निष्कर्ष निकालें।"
+    "en": "Use material, findspot and excavation context to separate evidence from possible interpretations of an artefact’s movement.",
+    "hi": "किसी पुरावशेष की सामग्री, प्राप्ति-स्थल और खुदाई-संदर्भ से प्रमाण को उसकी आवाजाही की संभावित व्याख्या से अलग करें।"
    },
    "provenance": "documented",
    "controls": [
@@ -2978,8 +2978,8 @@
      "id": "art",
      "type": "chips",
      "label": {
-      "en": "Select excavated find",
-      "hi": "उत्खनित अवशेष चुनें"
+      "en": "Select reported find",
+      "hi": "दर्ज खोज चुनें"
      }
     }
    ],
