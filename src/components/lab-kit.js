@@ -34,7 +34,7 @@ export function renderPlateHtml(plate, activeIdx = -1) {
       ? `<strong>${activeIdx + 1}. ${biHtml({ en: active.en, hi: active.hi }, { block: false })}:</strong> ${biHtml(active.detail || { en: active.en, hi: active.hi }, { block: false })}`
       : `<span data-k="plate.tapHint">${esc(t('plate.tapHint'))}</span>`}</div>`
     : '';
-  return `<figure class="lab-plate"><div class="plate-stage"><img src="${esc(plate.src)}" alt="${esc(i18n.pair(plate.en, plate.hi))}" loading="eager" decoding="async">${spotsHtml}</div>${calloutHtml}<figcaption class="lab-plate-cap">${biHtml({ en: plate.en, hi: plate.hi }, { block: false })}</figcaption></figure>`;
+  return `<figure class="lab-plate"><div class="plate-stage"><img src="${esc(plate.src)}" alt="${esc(i18n.pair(plate.en, plate.hi))}" loading="eager" decoding="async">${spotsHtml}</div><figcaption class="lab-plate-meta">${calloutHtml}<span class="lab-plate-cap">${biHtml({ en: plate.en, hi: plate.hi }, { block: false })}</span></figcaption></figure>`;
 }
 
 export function createInteractivePlate(getPlate, onSet) {
@@ -78,7 +78,7 @@ export function createLab(spec, themeId, { onDraw, onSpot, skipAuto3d = false } 
 
   const chartBox = h('div', { class: 'chart-box lab-graphic', 'aria-live': 'off' });
   const read = h('div', { class: 'readout', role: 'status', 'aria-live': 'polite' });
-  const side = h('div', { class: 'lab-side' }, h('h3', { 'data-k': 'lab.controls' }, t('lab.controls')));
+  const side = h('div', { class: 'lab-side' }, h('h3', { class: 'lab-side-h', 'data-k': 'lab.controls', 'data-stack': '1' }, t('lab.controls')));
 
   for (const c of spec.controls) {
     const key = `${spec.id}.c.${c.id}`; dict[key] = c.label;
@@ -90,13 +90,17 @@ export function createLab(spec, themeId, { onDraw, onSpot, skipAuto3d = false } 
     const key = `${spec.id}.c.${c.id}`;
     if (c.type === 'slider') {
       widgets[c.id] = slider({ id: `${spec.id}-${c.id}`.replace(/\./g, '-'), labelKey: key, min: c.min, max: c.max, step: c.step ?? 1, value: S[c.id], format: c.fmt ?? String, hintKey: c.hint ? `${key}.hint` : undefined, onInput: (v) => changeControl(c, v) });
+      side.append(widgets[c.id].root);
     } else if (c.type === 'chips') {
       widgets[c.id] = chips({ name: `${spec.id}-${c.id}`, value: S[c.id], options: c.options.map((o) => ({ id: o.id, key: `${key}.${o.id}` })), onSelect: (v) => changeControl(c, v) });
-      side.append(h('div', { class: 'ctl-row ctl-label', 'data-k': key }, t(key)));
+      const chipCount = c.options?.length ?? 0;
+      widgets[c.id].root.dataset.count = String(chipCount);
+      if (chipCount >= 2) widgets[c.id].root.classList.add('chips-grid');
+      side.append(h('div', { class: 'ctl ctl-chips' }, h('div', { class: 'ctl-row ctl-label', 'data-k': key, 'data-stack': '1' }, t(key)), widgets[c.id].root));
     } else if (c.type === 'toggle') {
       widgets[c.id] = toggle({ id: `${spec.id}-${c.id}`.replace(/\./g, '-'), labelKey: key, checked: S[c.id], onChange: (v) => changeControl(c, v) });
+      side.append(h('div', { class: 'ctl ctl-toggle' }, widgets[c.id].root));
     }
-    side.append(widgets[c.id].root);
   }
 
   function changeControl(control, value) {
@@ -158,6 +162,7 @@ export function createLab(spec, themeId, { onDraw, onSpot, skipAuto3d = false } 
     type: 'button',
     class: 'btn ghost demo-btn',
     'data-k': 'lab.playDemo',
+    'data-stack': '1',
     'aria-pressed': 'false',
     onclick: () => {
       playTap();
@@ -165,7 +170,7 @@ export function createLab(spec, themeId, { onDraw, onSpot, skipAuto3d = false } 
       const primary = spec.controls.find((c) => c.type === 'slider') || spec.controls[0];
       if (!primary) return;
       demoBtn.dataset.k = 'lab.pauseDemo';
-      demoBtn.textContent = t('lab.pauseDemo');
+      i18n.apply(demoBtn.parentElement || demoBtn);
       demoBtn.setAttribute('aria-pressed', 'true');
       let dir = 1;
       demoTimer = setInterval(() => {
@@ -214,7 +219,9 @@ export function createLab(spec, themeId, { onDraw, onSpot, skipAuto3d = false } 
   // Every lab can coexist in the DOM, even when its panel is hidden; scope dock IDs accordingly.
   const dock = dockList.length ? mkTabs({ idPrefix: `${spec.id.replace(/\./g, '-')}-dock`, active: dockList[0].id, tabs: dockList }) : null;
 
-  side.append(h('div', { class: 'row' }, demoBtn, button('btn.reset', reset, 'btn')));
+  const resetBtn = button('btn.reset', reset, 'btn reset-btn');
+  resetBtn.dataset.stack = '1';
+  side.append(h('div', { class: 'lab-side-actions' }, demoBtn, resetBtn));
   const el = h('div', { class: 'lab', id: `lab-${spec.id.replace(/\./g, '-')}` },
     objFold,
     h('div', { class: 'lab-grid' }, h('div', { class: 'lab-main' }, chartBox, h('h3', { class: 'sr-only', 'data-k': 'lab.live' }, t('lab.live')), read), side),

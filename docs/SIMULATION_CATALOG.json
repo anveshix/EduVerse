@@ -32,8 +32,8 @@
      "id": "shock",
      "type": "toggle",
      "label": {
-      "en": "Simulate drought shock on Place & Resources",
-      "hi": "स्थान व संसाधन पर सूखे का प्रभाव देखें"
+      "en": "Drought shock (Place & Resources)",
+      "hi": "सूखे का प्रभाव (स्थान व संसाधन)"
      }
     }
    ],

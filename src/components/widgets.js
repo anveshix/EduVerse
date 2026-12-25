@@ -18,13 +18,13 @@ export function toggle({ id, labelKey, checked, onChange }) {
   const cb = h('input', { type: 'checkbox', id, checked: checked || null, class: 'switch-in' });
   cb.checked = !!checked;
   cb.addEventListener('change', () => { playTap(); onChange?.(cb.checked); });
-  return { root: h('label', { class: 'switch', for: id }, cb, h('span', { class: 'switch-track', 'aria-hidden': 'true' }), h('span', { 'data-k': labelKey }, t(labelKey))), input: cb, set(v) { cb.checked = !!v; } };
+  return { root: h('label', { class: 'switch', for: id }, cb, h('span', { class: 'switch-track', 'aria-hidden': 'true' }), h('span', { class: 'switch-lbl', 'data-k': labelKey, 'data-stack': '1' }, t(labelKey))), input: cb, set(v) { cb.checked = !!v; } };
 }
 // Segmented chips (radio semantics)
 export function chips({ name, options, value, onSelect }) {
   const root = h('div', { class: 'chips', role: 'radiogroup' });
   const btns = options.map((o) => {
-    const b = h('button', { type: 'button', role: 'radio', 'aria-checked': o.id === value ? 'true' : 'false', class: 'chip', dataset: { id: o.id }, 'data-k': o.key, onclick: () => { playTap(); select(o.id); onSelect?.(o.id); } }, t(o.key));
+    const b = h('button', { type: 'button', role: 'radio', 'aria-checked': o.id === value ? 'true' : 'false', class: 'chip', dataset: { id: o.id }, 'data-k': o.key, 'data-stack': '1', onclick: () => { playTap(); select(o.id); onSelect?.(o.id); } }, t(o.key));
     root.append(b); return b;
   });
   function select(id) { btns.forEach((b) => b.setAttribute('aria-checked', b.dataset.id === id ? 'true' : 'false')); }
@@ -36,7 +36,7 @@ export function tabs({ tabs: list, active, onChange, idPrefix = '' }) {
   const els = {};
   list.forEach((tb) => {
     const domId = idPrefix ? `${idPrefix}-${tb.id}` : tb.id;
-    const b = h('button', { type: 'button', role: 'tab', id: `tab-${domId}`, 'aria-controls': `panel-${domId}`, class: 'tab', 'data-k': tb.key, onclick: () => { playTap(); show(tb.id); }, onkeydown: (e) => keynav(e, tb.id) }, t(tb.key));
+    const b = h('button', { type: 'button', role: 'tab', id: `tab-${domId}`, 'aria-controls': `panel-${domId}`, class: 'tab', 'data-k': tb.key, 'data-stack': '1', onclick: () => { playTap(); show(tb.id); }, onkeydown: (e) => keynav(e, tb.id) }, t(tb.key));
     const p = h('div', { role: 'tabpanel', id: `panel-${domId}`, 'aria-labelledby': `tab-${domId}`, class: 'tabpanel', hidden: true }, tb.el);
     els[tb.id] = { b, p }; bar.append(b); panels.append(p);
   });

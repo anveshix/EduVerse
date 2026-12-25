@@ -98,24 +98,37 @@ export function attachThreeStage(labEl, getState, create3dView, { ariaKey = 'pb.
     if (!destroyed && sup.vr) xrBtn.hidden = false;
   }).catch(() => {});
 
-  const presets = h('div', { class: 'row gl-presets' },
-    ...['overview', 'close', 'section', 'top'].map((p) => button(`pb.cam.${p}`, () => {
-      currentStop = null; pendingFocus = null; delete view3d.dataset.tourFocus;
-      tourPill.hidden = true;
-      api?.preset(p);
-    }, 'btn ghost')),
-    spinBtn,
-    labelsBtn,
-    tourBtn,
-    stereoBtn,
-    xrBtn);
+  const vrTrigger = h('summary', { class: 'btn ghost gl-vr-trigger', 'data-k': 'vr.menu', 'data-stack': '1' }, t('vr.menu'));
+  const vrMenu = h('details', { class: 'gl-vr-menu' },
+    vrTrigger,
+    h('div', { class: 'gl-vr-pop' }, tourBtn, stereoBtn, xrBtn));
+  const closeVrOnPick = () => { vrMenu.open = false; };
+  tourBtn?.addEventListener('click', closeVrOnPick);
+  stereoBtn.addEventListener('click', closeVrOnPick);
+  xrBtn.addEventListener('click', closeVrOnPick);
+
+  const camGroup = h('div', { class: 'gl-cam-group' },
+    ...['overview', 'close', 'section', 'top'].map((p) => {
+      const btn = button(`pb.cam.${p}`, () => {
+        currentStop = null; pendingFocus = null; delete view3d.dataset.tourFocus;
+        tourPill.hidden = true;
+        api?.preset(p);
+      }, 'btn ghost gl-tool');
+      btn.dataset.stack = '1';
+      return btn;
+    }));
+  spinBtn.classList.add('gl-tool'); spinBtn.dataset.stack = '1';
+  labelsBtn.classList.add('gl-tool'); labelsBtn.dataset.stack = '1';
+  const utilGroup = h('div', { class: 'gl-util-group' }, spinBtn, labelsBtn, vrMenu);
+
+  const presets = h('div', { class: 'gl-presets' }, camGroup, utilGroup);
   presets.hidden = true;
+  const stageCard = h('div', { class: 'stage3d-card', hidden: true }, view3d, presets);
 
   const mainCol = labEl.querySelector('.lab-main');
   const anchor = insertBeforeEl || labEl.querySelector('.lab-graphic');
-  mainCol.insertBefore(view3d, anchor);
-  mainCol.insertBefore(presets, anchor);
-  mainCol.insertBefore(modeNote, anchor.nextSibling);
+  mainCol.insertBefore(stageCard, anchor);
+  mainCol.insertBefore(modeNote, anchor);
 
   const lowG = () => store.get().lowGraphics || !webglAvailable();
 
@@ -149,7 +162,8 @@ export function attachThreeStage(labEl, getState, create3dView, { ariaKey = 'pb.
     view3d.classList.remove('gl-stereo');
     delete view3d.dataset.tourFocus;
     stereoBtn.setAttribute('aria-pressed', 'false'); spinBtn.setAttribute('aria-pressed', 'false'); labelsBtn.setAttribute('aria-pressed', 'true');
-    view3d.hidden = true; presets.hidden = true;
+    vrMenu.open = false;
+    view3d.hidden = true; presets.hidden = true; stageCard.hidden = true;
   }
 
   async function enable() {
@@ -160,7 +174,7 @@ export function attachThreeStage(labEl, getState, create3dView, { ariaKey = 'pb.
     if (loading) return loading;
     const request = ++generation;
     const stale = () => destroyed || !wanted || request !== generation || lowG();
-    view3d.hidden = false; setMode('pb.mode.load');
+    stageCard.hidden = false; view3d.hidden = false; setMode('pb.mode.load');
     const job = (async () => {
       let sceneApi = null, built = null;
       try {

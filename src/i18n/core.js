@@ -276,22 +276,10 @@ export const UI_CORE = {
     "en": "No",
     "hi": "नहीं"
   },
-  "pb.cam.overview": {
-    "en": "Overview",
-    "hi": "समग्र"
-  },
-  "pb.cam.close": {
-    "en": "Close-up",
-    "hi": "निकट"
-  },
-  "pb.cam.section": {
-    "en": "Cross-section",
-    "hi": "अनुप्रस्थ काट"
-  },
-  "pb.cam.top": {
-    "en": "From above",
-    "hi": "ऊपर से"
-  },
+  "pb.cam.overview": { "en": "Overview", "hi": "समग्र" },
+  "pb.cam.close": { "en": "Close-up", "hi": "निकट" },
+  "pb.cam.section": { "en": "Section", "hi": "काट" },
+  "pb.cam.top": { "en": "Top", "hi": "ऊपर" },
   "pb.gl.aria": {
     "en": "3D view of the plate boundary. Drag to rotate, scroll or pinch to zoom, arrow keys to move.",
     "hi": "प्लेट सीमा का 3D दृश्य। घुमाने के लिए खींचें, ज़ूम के लिए स्क्रॉल या पिंच करें, चलाने के लिए तीर-कुंजियाँ।"
@@ -304,50 +292,17 @@ export const UI_CORE = {
     "en": "3D scene live — drag to rotate, click parts to inspect.",
     "hi": "3D दृश्य चालू — घुमाने के लिए खींचें, भाग देखने के लिए क्लिक करें।"
   },
-  "pb.btn.spin": {
-    "en": "Spin 3D",
-    "hi": "3D घुमाएँ"
-  },
-  "pb.btn.labels": {
-    "en": "Labels",
-    "hi": "लेबल"
-  },
-  "bar.sound": {
-    "en": "Sound",
-    "hi": "ध्वनि"
-  },
-  "bar.stars": {
-    "en": "Stars",
-    "hi": "सितारे"
-  },
-  "lab.goalBtn": {
-    "en": "Goal & Model Note",
-    "hi": "उद्देश्य व मॉडल नोट"
-  },
-  "lab.playDemo": {
-    "en": "Auto-Play",
-    "hi": "स्वतः चलाएँ"
-  },
-  "lab.pauseDemo": {
-    "en": "Pause",
-    "hi": "रोकें"
-  },
-  "lab.dock.predict": {
-    "en": "Predict ⭐",
-    "hi": "अनुमान ⭐"
-  },
-  "lab.dock.try": {
-    "en": "Try This",
-    "hi": "आज़माएँ"
-  },
-  "lab.dock.quiz": {
-    "en": "Quick Quiz",
-    "hi": "त्वरित प्रश्न"
-  },
-  "lab.dock.note": {
-    "en": "Reflect",
-    "hi": "चिंतन"
-  },
+  "pb.btn.spin": { "en": "Spin", "hi": "घुमाएँ" },
+  "pb.btn.labels": { "en": "Labels", "hi": "लेबल" },
+  "bar.sound": { "en": "Sound", "hi": "ध्वनि" },
+  "bar.stars": { "en": "Stars", "hi": "सितारे" },
+  "lab.goalBtn": { "en": "Goal & Model Note", "hi": "उद्देश्य व मॉडल नोट" },
+  "lab.playDemo": { "en": "Auto-Play", "hi": "स्वतः चलाएँ" },
+  "lab.pauseDemo": { "en": "Pause", "hi": "रोकें" },
+  "lab.dock.predict": { "en": "Predict ⭐", "hi": "अनुमान ⭐" },
+  "lab.dock.try": { "en": "Try This", "hi": "आज़माएँ" },
+  "lab.dock.quiz": { "en": "Quick Quiz", "hi": "त्वरित प्रश्न" },
+  "lab.dock.note": { "en": "Reflect", "hi": "चिंतन" },
   "home.all": {
     "en": "All (16)",
     "hi": "सभी (16)"
@@ -384,18 +339,10 @@ export const UI_CORE = {
     "en": "liquid",
     "hi": "द्रव"
   },
-  "vr.stereo": {
-    "en": "VR Stereo",
-    "hi": "वीआर स्टीरियो"
-  },
-  "vr.tour": {
-    "en": "VR Tour",
-    "hi": "वीआर भ्रमण"
-  },
-  "vr.enter": {
-    "en": "Enter Headset VR",
-    "hi": "हेडसेट वीआर में जाएँ"
-  },
+  "vr.menu": { "en": "VR", "hi": "वीआर" },
+  "vr.stereo": { "en": "Stereo split", "hi": "स्टीरियो" },
+  "vr.tour": { "en": "Guided tour", "hi": "भ्रमण" },
+  "vr.enter": { "en": "Headset VR", "hi": "हेडसेट वीआर" },
   "nep.kicker": {
     "en": "NEP 2020 · NCF-SE 2023 · CBSE 2026-27 Alignment",
     "hi": "एनईपी 2020 · एनसीएफ-एसई 2023 · सीबीएसई 2026-27 संरेखण"
