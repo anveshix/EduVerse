@@ -831,7 +831,7 @@ details.subsec{padding:.22rem .75rem}
   border:1px solid var(--line);
 }
 .switch{position:relative;display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer}
-.switch-in{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.switch-in{position:absolute;left:0;top:50%;transform:translateY(-50%);opacity:0;width:40px;height:44px;margin:0;z-index:2;cursor:pointer}
 .switch-track{
   position:relative;
   flex:0 0 40px;
@@ -840,6 +840,7 @@ details.subsec{padding:.22rem .75rem}
   border-radius:999px;
   background:var(--line);
   border:1px solid color-mix(in srgb,var(--mut) 45%,transparent);
+  pointer-events:none;
   transition:background-color .16s ease,border-color .16s ease;
 }
 .switch-track::after{
