@@ -637,3 +637,295 @@ details.subsec{padding:.22rem .75rem}
   .catalog-section .part{margin:.7rem 0 .95rem}
 }
 
+/* ── Connected Stage Alignment, Stacked Bilingual Labels & Decluttered Play & Adjust ── */
+/* Two-line bilingual UI labels: cuts horizontal bloat ~40% while keeping EN/HI clearly paired */
+[data-stack]{text-align:center}
+[data-stack]>[lang]{display:block;font-weight:700;line-height:1.18}
+[data-stack]>.hi-line{display:block;font-size:.76em;font-weight:500;line-height:1.18;opacity:.84;margin-top:1px;color:inherit}
+.lab-side-h[data-stack],.ctl-label[data-stack],.switch-lbl[data-stack]{display:block;text-align:left}
+.lab-side-h>[lang]{font-size:1rem;letter-spacing:-.01em}
+.lab-side-h>.hi-line{font-size:.78em;color:var(--mut);opacity:1;font-weight:500}
+.ctl-label>[lang]{font-size:.82rem;color:var(--ink)}
+.ctl-label>.hi-line{font-size:.72rem;color:var(--mut);opacity:1;font-weight:500}
+
+/* Module tabs: tighter, cleaner stacked pills */
+#module>.tabs>.tabbar .tab{min-height:44px;padding:.32rem .72rem;line-height:1.15}
+#module>.tabs>.tabbar .tab>[lang]{font-size:.82rem}
+#module>.tabs>.tabbar .tab>.hi-line{font-size:.7rem;opacity:.8}
+#module>.tabs>.tabbar .tab[aria-selected=true]>.hi-line{opacity:.92}
+
+/* Connected lab grid: wide visual stage + steady aligned control dock */
+.lab-grid{grid-template-columns:minmax(0,1fr) minmax(288px,332px);gap:.9rem;align-items:start}
+@media (max-width:920px){.lab-grid{grid-template-columns:1fr}}
+
+/* Unified 3D stage card: canvas flush with one non-clipping grouped control bar */
+.stage3d-card{
+  margin:0 0 .5rem;
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:visible;
+  background:var(--card);
+  box-shadow:0 6px 20px rgba(15,23,42,.08);
+}
+.stage3d-card[hidden]{display:none}
+.stage3d-card .view3d{border-radius:13px 13px 0 0;overflow:hidden}
+.stage3d-card .gl-host{
+  border:0;
+  border-radius:13px 13px 0 0;
+  box-shadow:none;
+  height:min(48vh,380px);
+  min-height:240px;
+}
+.stage3d-card .gl-presets{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.35rem .5rem;
+  padding:.42rem .55rem;
+  margin:0;
+  overflow:visible;
+  -webkit-mask-image:none;
+  mask-image:none;
+  border-top:1px solid var(--line);
+  border-radius:0 0 13px 13px;
+  background:var(--bg);
+}
+.stage3d-card .gl-presets[hidden]{display:none}
+.gl-cam-group,.gl-util-group{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;min-width:0}
+.gl-util-group{margin-left:auto}
+.stage3d-card .gl-tool{
+  min-height:44px;
+  min-width:44px;
+  padding:.26rem .56rem;
+  border:1px solid transparent;
+  border-radius:9px;
+  background:transparent;
+  color:var(--ink);
+  font-size:.78rem;
+  line-height:1.1;
+}
+.stage3d-card .gl-tool:hover{background:var(--card);border-color:var(--line)}
+.stage3d-card .gl-tool[aria-pressed=true]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.stage3d-card .gl-tool>.hi-line{font-size:.7em;opacity:.78}
+.stage3d-card .gl-tool[aria-pressed=true]>.hi-line{opacity:.92}
+
+/* Compact VR popover keeps Tour / Stereo / Headset VR accessible without crowding the main row */
+.gl-vr-menu{position:relative}
+.gl-vr-trigger{
+  list-style:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.3rem;
+  min-height:44px;
+  min-width:44px;
+  padding:.26rem .65rem;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--card);
+  color:var(--pri);
+  font-size:.78rem;
+  font-weight:700;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.gl-vr-trigger::-webkit-details-marker{display:none}
+.gl-vr-trigger::after{content:'▾';font-size:.82em;opacity:.78}
+.gl-vr-menu[open] .gl-vr-trigger{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.gl-vr-pop{
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 6px);
+  z-index:25;
+  display:grid;
+  gap:.3rem;
+  min-width:170px;
+  padding:.42rem;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--card);
+  box-shadow:0 12px 30px rgba(15,23,42,.22);
+}
+.gl-vr-pop .btn{width:100%;justify-content:flex-start;text-align:left;min-height:44px;padding:.35rem .65rem;font-size:.82rem}
+.gl-vr-pop .btn[hidden]{display:none}
+
+/* Compact 2-line floating 3D labels: much narrower footprint, zero truncation */
+.gl-lbl{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  max-width:min(175px,calc(100% - 14px));
+  padding:3px 9px;
+  border-radius:10px;
+  text-align:center;
+  white-space:normal;
+  line-height:1.15;
+}
+.gl-lbl::before{display:none}
+.gl-lbl [lang=en]{font-size:11.2px;font-weight:700;color:#f8fafc;display:block}
+.gl-lbl .hi-line{font-size:10px;font-weight:500;color:#cbd5e1;display:block;margin-top:1px}
+.gl-lbl.is-selected [lang=en]{color:#fef3c7}
+.gl-lbl.is-selected .hi-line{color:#fde68a}
+
+/* Quiet status micro-line under 3D stage */
+.gl-mode-note{
+  margin:.18rem 0 .48rem;
+  padding:0 .2rem;
+  font-size:.76rem;
+  color:var(--mut);
+  line-height:1.3;
+}
+
+/* Streamlined Play & adjust control dock */
+.lab-side{
+  padding:.78rem .85rem .72rem;
+  border:1px solid var(--line);
+  border-top:3px solid var(--pri);
+  border-radius:14px;
+  background:var(--card);
+  box-shadow:0 4px 16px rgba(15,23,42,.05);
+  display:flex;
+  flex-direction:column;
+  gap:.58rem;
+}
+.lab-side-h{
+  margin:0;
+  padding-bottom:.42rem;
+  border-bottom:1px solid var(--line);
+}
+.lab-side .ctl{margin:0}
+.lab-side .ctl-chips{display:grid;gap:.38rem}
+.lab-side .ctl-label{margin:0}
+.lab-side .chips.chips-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.38rem;
+  margin:0;
+}
+.lab-side .chips.chips-grid .chip{
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:.34rem .45rem;
+  border-radius:9px;
+  line-height:1.16;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow-wrap:anywhere;
+}
+.lab-side .chips.chips-grid .chip>[lang]{font-size:.8rem}
+.lab-side .chips.chips-grid .chip>.hi-line{font-size:.69rem}
+.lab-side .chips.chips-grid[data-count="3"] .chip:last-child,
+.lab-side .chips.chips-grid[data-count="5"] .chip:last-child{grid-column:1 / -1}
+
+/* Styled accessible pill toggle switch (replaces raw square checkbox) */
+.lab-side .ctl-toggle{
+  padding:.42rem .5rem;
+  border-radius:10px;
+  background:var(--bg);
+  border:1px solid var(--line);
+}
+.switch{position:relative;display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer}
+.switch-in{position:absolute;left:0;top:50%;transform:translateY(-50%);opacity:0;width:40px;height:44px;margin:0;z-index:2;cursor:pointer}
+.switch-track{
+  position:relative;
+  flex:0 0 40px;
+  width:40px;
+  height:22px;
+  border-radius:999px;
+  background:var(--line);
+  border:1px solid color-mix(in srgb,var(--mut) 45%,transparent);
+  pointer-events:none;
+  transition:background-color .16s ease,border-color .16s ease;
+}
+.switch-track::after{
+  content:"";
+  position:absolute;
+  top:2px;
+  left:2px;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);
+  transition:transform .16s ease;
+}
+.switch-in:checked + .switch-track{background:var(--pri);border-color:var(--pri)}
+.switch-in:checked + .switch-track::after{transform:translateX(18px)}
+.switch-in:focus-visible + .switch-track{outline:3px solid var(--focus);outline-offset:2px}
+.switch-lbl{flex:1;min-width:0;line-height:1.22}
+.switch-lbl>[lang]{font-size:.82rem;font-weight:600}
+.switch-lbl>.hi-line{font-size:.71rem;color:var(--mut);opacity:1}
+
+/* Equal-width action footer bar in Play & adjust */
+.lab-side-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.45rem;
+  margin-top:.12rem;
+  padding-top:.55rem;
+  border-top:1px solid var(--line);
+}
+.lab-side-actions .btn{
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:.3rem .45rem;
+  border-radius:9px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  line-height:1.14;
+}
+.lab-side-actions .btn>[lang]{font-size:.8rem;font-weight:700}
+.lab-side-actions .btn>.hi-line{font-size:.69rem}
+.lab-side-actions .demo-btn{border-color:var(--line);background:var(--bg)}
+.lab-side-actions .demo-btn[aria-pressed=true]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+
+/* Quiet status micro-line directly under 3D stage */
+.stage3d-card + .gl-mode-note{margin:-.24rem 0 .48rem;padding:0 .25rem;font-size:.74rem;color:var(--mut);line-height:1.28}
+
+/* Slim single-strip plate footer (replaces two stacked bars) */
+.lab-plate{margin:0 0 .5rem;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.plate-stage img{max-height:155px}
+.lab-plate-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:.2rem .75rem;
+  padding:.34rem .68rem;
+  background:var(--bg);
+  border-top:1px solid var(--line);
+  font-size:.78rem;
+  line-height:1.3;
+}
+.lab-plate-meta .plate-callout{padding:0;background:none;border:0;font-size:.78rem;color:var(--mut);font-weight:500}
+.lab-plate-meta .plate-callout.active{color:var(--ok);font-weight:600;border-left:0;background:none}
+.lab-plate-meta .lab-plate-cap{padding:0;background:none;border:0;font-size:.75rem;color:var(--mut)}
+
+/* Spacious interactive concept map */
+.lab-main .chart-box{border-radius:14px;padding:.55rem .45rem;border:1px solid var(--line);background:var(--card)}
+.lab-main .chart-box svg.fg-chart{max-height:390px;width:100%;height:auto;margin:0 auto}
+.fg-node[role="button"] rect{transition:stroke-width .14s ease,filter .14s ease}
+.fg-node[role="button"]:hover rect,.fg-node[role="button"]:focus-visible rect{filter:brightness(.97);stroke-width:2.6}
+
+/* Connected readout beneath visual stage */
+.readout{border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--pri);padding:.48rem .75rem;margin:.4rem 0 0}
+
+@media (max-width:720px){
+  .stage3d-card .gl-presets{gap:.3rem}
+  .gl-cam-group{flex:1 1 100%;justify-content:space-between}
+  .gl-cam-group .gl-tool{flex:1 1 0;padding:.24rem .3rem}
+  .gl-util-group{flex:1 1 100%;margin-left:0;justify-content:flex-end}
+  .lab-plate-meta{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.switch-track,.switch-track::after,.fg-node[role="button"] rect{transition:none}}
+
+

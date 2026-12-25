@@ -61,8 +61,9 @@ export function apply(root = document) {
     const p = el.dataset.p ? JSON.parse(el.dataset.p) : undefined;
     const e = dict[el.dataset.k];
     if (!e) { el.textContent = `⟦${el.dataset.k}⟧`; return; }
-    if (el.dataset.block !== undefined) el.innerHTML = pairHtml(interp(e.en, p), interp(e.hi ?? e.en, p), { block: true });
-    else el.textContent = t(el.dataset.k, p);
+    const d=el.dataset,k=d.block!==undefined,s=d.stack!==undefined;
+    if(k||s){const h=pairHtml(interp(e.en,p),interp(e.hi??e.en,p),{block:true});el.innerHTML=s?h.replace('><','> <'):h;}
+    else el.textContent=t(d.k,p);
   });
   root.querySelectorAll('[data-k-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.kAria, el.dataset.p ? JSON.parse(el.dataset.p) : undefined)));
   root.querySelectorAll('[data-k-title]').forEach((el) => el.setAttribute('title', t(el.dataset.kTitle)));

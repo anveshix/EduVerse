@@ -12,21 +12,21 @@ const b = (en, hi) => ({ en, hi });
 const opt = (id, en, hi) => ({ id, en, hi });
 
 const SYS_NODES = [
-  { id: 'people', label: b('People', 'जनता'), rw: 112, stroke: '#0b5cad' },
-  { id: 'place', label: b('Place & Nature', 'स्थान व प्रकृति'), rw: 128, stroke: '#2e8b57' },
-  { id: 'time', label: b('Time & Past', 'समय व अतीत'), rw: 118, stroke: '#b5651d' },
-  { id: 'resources', label: b('Resources', 'संसाधन'), rw: 114, stroke: '#c0392b' },
-  { id: 'institutions', label: b('Institutions', 'संस्थाएँ'), rw: 122, stroke: '#7b3fa0' },
-  { id: 'decisions', label: b('Collective Choices', 'सामूहिक निर्णय'), rw: 138, stroke: '#0b5cad' },
+  { id: 'time', fx: 120, fy: 78, label: b('Time & Past', 'समय व अतीत'), rw: 126, stroke: '#b5651d' },
+  { id: 'institutions', fx: 380, fy: 66, label: b('Institutions', 'संस्थाएँ'), rw: 128, stroke: '#7b3fa0' },
+  { id: 'decisions', fx: 640, fy: 78, label: b('Collective Choices', 'सामूहिक निर्णय'), rw: 148, stroke: '#0b5cad' },
+  { id: 'people', fx: 120, fy: 256, label: b('People', 'जनता'), rw: 120, stroke: '#0b5cad' },
+  { id: 'place', fx: 380, fy: 268, label: b('Place & Nature', 'स्थान व प्रकृति'), rw: 136, stroke: '#2e8b57' },
+  { id: 'resources', fx: 640, fy: 256, label: b('Resources', 'संसाधन'), rw: 124, stroke: '#c0392b' },
 ];
 const SYS_LINKS = [
+  { source: 'time', target: 'institutions', label: b('evolves', 'समय संग विकसित') },
+  { source: 'institutions', target: 'decisions', label: b('make laws', 'कानून बनाते') },
+  { source: 'time', target: 'people', label: b('memory & culture', 'स्मृति व संस्कृति') },
+  { source: 'people', target: 'institutions', label: b('build rules', 'नियम बनाते') },
   { source: 'people', target: 'place', label: b('adapt & shape', 'ढलते व बदलते') },
   { source: 'place', target: 'resources', label: b('provides', 'देता है') },
-  { source: 'resources', target: 'decisions', label: b('requires choices', 'चुनाव माँगता') },
-  { source: 'people', target: 'institutions', label: b('build rules', 'नियम बनाते') },
-  { source: 'institutions', target: 'decisions', label: b('make laws', 'कानून बनाते') },
-  { source: 'time', target: 'institutions', label: b('evolves over time', 'समय संग विकसित') },
-  { source: 'time', target: 'people', label: b('memory & culture', 'स्मृति व संस्कृति') },
+  { source: 'resources', target: 'decisions', label: b('needs choices', 'चुनाव माँगता') },
 ];
 const SYS_CASES = {
   people: b('When citizens organise water committees, both nature and institutions respond.', 'जब नागरिक जल समितियाँ बनाते हैं, तो प्रकृति और संस्थाएँ दोनों प्रभावित होती हैं।'),
@@ -44,14 +44,14 @@ export const systemMap = {
   init: () => ({ focus: 'decisions', shock: false }),
   controls: [
     { id: 'focus', type: 'chips', label: b('Highlight node', 'नोड चुनें'), options: SYS_NODES.map((n) => ({ id: n.id, ...n.label })) },
-    { id: 'shock', type: 'toggle', label: b('Simulate drought shock on Place & Resources', 'स्थान व संसाधन पर सूखे का प्रभाव देखें') },
+    { id: 'shock', type: 'toggle', label: b('Drought shock (Place & Resources)', 'सूखे का प्रभाव (स्थान व संसाधन)') },
   ],
   view(S) {
     const nodes = SYS_NODES.map((n) => ({
       ...n,
       fill: S.shock && (n.id === 'place' || n.id === 'resources' || n.id === 'decisions') ? 'var(--warn-bg)' : undefined,
     }));
-    const svg = forceGraphSvg({ w: 640, h: 350, nodes, links: SYS_LINKS, activeId: S.focus, aria: 'Six-node system map of society' });
+    const svg = forceGraphSvg({ w: 760, h: 334, nodes, links: SYS_LINKS, activeId: S.focus, setKey: 'focus', aria: 'Six-node system map of society' });
     const lines = [
       SYS_CASES[S.focus],
       S.shock

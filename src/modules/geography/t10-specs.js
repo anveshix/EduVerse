@@ -278,7 +278,7 @@ export const maritimeCoop = {
   init: () => ({ focus: 'law' }),
   controls: [{ id: 'focus', type: 'chips', label: b('Focus pillar', 'स्तंभ चुनें'), options: MAR_NODES.map((n) => ({ id: n.id, ...n.label })) }],
   view(S) {
-    const svg = forceGraphSvg({ w: 640, h: 320, nodes: MAR_NODES, links: MAR_LINKS, activeId: S.focus, aria: 'Maritime cooperation concept network' });
+    const svg = forceGraphSvg({ w: 720, h: 330, nodes: MAR_NODES, links: MAR_LINKS, activeId: S.focus, setKey: 'focus', aria: 'Maritime cooperation concept network' });
     const desc = {
       ocean: b('No single country owns the high seas; fish stocks, plastic waste, and currents cross every border.', 'खुले महासागर का स्वामी कोई एक देश नहीं; मछलियाँ, धाराएँ और प्रदूषण सभी सीमाएँ पार करते हैं।'),
       trade: b('Over 80% of global goods by volume travel by ship through shared straits like Malacca, Hormuz, and Indian Ocean lanes.', 'विश्व का 80% से अधिक माल साझा समुद्री जलडमरूमध्यों से जहाजों द्वारा जाता है।'),
