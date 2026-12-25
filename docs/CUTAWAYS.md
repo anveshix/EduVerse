@@ -59,5 +59,3 @@ Every CBSE Class IX theme (`T01`–`T16`) now ships an animated, bilingual, keyb
 | T09 | 01 Farm to mandi to streetlight | `src/modules/economics/cutaway-t09.js` | O1, O2, O3, O5 |
 | T10 | 01 Ocean floor & coastal safety | `src/modules/geography/cutaway-t10.js` | O1, O2, O3, O4 |
 | T11 | 01 Four Indian habitats in one slice | `src/modules/geography/cutaway-t11.js` | O1, O4, O5 |
-
-

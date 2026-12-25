@@ -42,12 +42,12 @@ export const RIVER_CIVS = [
   { id: 'china', lon: 114.3, lat: 36.1, river: { en: 'Huang He (Yellow River)', hi: 'ह्वांग हो (पीली नदी)' }, span: 'c. 1600–1046 BCE', en: 'Shang China (Anyang)', hi: 'शांग चीन', writing: { en: 'Oracle bone script', hi: 'अस्थि-अभिलेख लिपि' }, trait: { en: 'Ritual bronze casting, millet agriculture, walled towns', hi: 'कांस्य ढलाई, बाजरा खेती, प्राचीर-युक्त नगर' } },
 ];
 
-/** T12.L2 Indian hill fort defence & water resilience model. */
+/** T12.L2 fictional points for a classroom fort-design exercise; not a measured fort or siege model. */
 export function fortDesign({ bastions = 4, bentGate = true, cisterns = 3, granaryMonths = 8, doubleWall = true }) {
-  const defence = Math.min(100, bastions * 8 + (bentGate ? 25 : 5) + (doubleWall ? 28 : 8));
-  const siegeEndurance = Math.min(100, cisterns * 14 + granaryMonths * 4.5);
-  const overall = Math.round(defence * 0.52 + siegeEndurance * 0.48);
-  return { defence, siegeEndurance: Math.round(siegeEndurance), overall };
+  const wallFeaturePoints = Math.min(100, bastions * 8 + (bentGate ? 25 : 5) + (doubleWall ? 28 : 8));
+  const storesFeaturePoints = Math.min(100, cisterns * 14 + granaryMonths * 4.5);
+  const combinedToyScore = Math.round(wallFeaturePoints * 0.52 + storesFeaturePoints * 0.48);
+  return { wallFeaturePoints, storesFeaturePoints: Math.round(storesFeaturePoints), combinedToyScore };
 }
 
 /** T05.L3 fictional tax-and-works scenario; not the Saptanga theory or a historical measurement. */

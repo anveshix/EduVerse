@@ -62,5 +62,7 @@ Keyboard operable, ≥44 px touch targets, projector mode, reduced motion, low-g
 ## Design references
 The home redesign reviewed [Education-Website](https://github.com/sujitmahapatra/Education-Website) and [E-Learning-Website-HTML-CSS](https://github.com/keerti1924/E-Learning-Website-HTML-CSS) for general ideas about clear navigation and course listings. Neither reviewed repository contained a licence file, so their code and assets were **not installed or copied**; EduVerse's implementation and its existing lessons remain independent.
 
+[Atlas of Physics](https://github.com/nathanliow/atlas-of-physics) (MIT; reviewed at `bcd67d9`) informed a small cross-disciplinary addition to T10.L4: an interactive graph that connects the idealised tsunami speed equation to its square-root relationship with water depth. No code or assets were copied, and the AP Physics curriculum was not added to EduVerse.
+
 ## Policies
 `docs/ACCURACY_AND_SOURCE_POLICY.md`. Hindi text is draft until reviewed by a subject teacher.

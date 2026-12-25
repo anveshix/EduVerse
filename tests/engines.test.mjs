@@ -58,12 +58,15 @@ test('timeline: placement and BCE/CE labels', () => {
   assert.equal(E.timeline.yaToLabel(E.timeline.yearToYa(-2600)), '2600 BCE'); assert.equal(E.timeline.yaToLabel(E.timeline.yearToYa(1000)), '1000 CE');
   assert.equal(E.timeline.activeAt([{ start: -10, end: 10 }, { start: 20, end: 30 }], 5).length, 1);
 });
-test('tradeRoutes: haversine, active routes by year, all stops are known', () => {
+test('tradeRoutes: haversine, example windows, all map anchors are known', () => {
   near(E.tradeRoutes.haversineKm({ lat: 0, lon: 0 }, { lat: 0, lon: 90 }), 10007.5, 1);
   for (const r of E.tradeRoutes.ROUTES) for (const s of r.stops) assert.ok(E.tradeRoutes.CITIES[s], s);
-  assert.deepEqual(E.tradeRoutes.activeRoutes(-2000).map((r) => r.id), ['indus-mesopotamia']);
-  assert.equal(E.tradeRoutes.activeRoutes(-5000).length, 0);
-  assert.ok(E.tradeRoutes.travelDays(E.tradeRoutes.ROUTES[1]) > 100);
+  assert.deepEqual(E.tradeRoutes.routeExamplesAt(-2000).map((r) => r.id), ['indus-mesopotamia']);
+  assert.equal(E.tradeRoutes.routeExamplesAt(-5000).length, 0);
+  assert.ok(E.tradeRoutes.modelDays(E.tradeRoutes.ROUTES[1]) > 100);
+  assert.equal(E.tradeRoutes.MODES.caravan.assumedKmPerDay, 30);
+  assert.equal(E.tradeRoutes.MODES.sea.assumedKmPerDay, 120);
+  assert.deepEqual(E.tradeRoutes.routeExamplesAt(100).map((r) => r.id), ['silk-road', 'silk-india-branch', 'roman-india', 'barygaza']);
   const [x, y] = E.tradeRoutes.project({ lat: 48, lon: 20 }); near(x, 0); near(y, 0);
 });
 test('institutions: only a parliamentary executive falls on a lost confidence vote', () => {
@@ -118,7 +121,7 @@ test('history, politics, startup & finance extended engines produce consistent o
   assert.equal(E.history.harappanPlan({ coveredDrains: false, wells: 3 }).coveredDrains, false);
   assert.equal(E.history.harappanPlan({ wells: 3 }).wells, 3);
   assert.equal('sanitation' in E.history.harappanPlan(), false, 'the town sketch does not calculate historical sanitation');
-  assert.ok(E.history.fortDesign({ bentGate: true, doubleWall: true }).defence > E.history.fortDesign({ bentGate: false, doubleWall: false }).defence);
+  assert.ok(E.history.fortDesign({ bentGate: true, doubleWall: true }).wallFeaturePoints > E.history.fortDesign({ bentGate: false, doubleWall: false }).wallFeaturePoints);
   assert.equal(E.society.assessDemocracyCase({ freeVote: true, multipleParties: true, freeMedia: false, equalLaw: false }).verdict, 'flawed');
   assert.equal(E.society.delimitationOutcome('packedA').mismatch, true);
   assert.equal(E.society.checkVoterRoll({ age: 17, resident: true, citizen: true }).eligible, false);

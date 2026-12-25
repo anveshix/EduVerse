@@ -53,13 +53,37 @@ test('T10 model labels invented fishery indices and avoids treating them as inco
   assert.match(THEME_NEP.T10.caseQ.passage.en, /Fictional case/);
   assert.match(THEME_NEP.T10.caseQ.explain.en, /not guaranteed/);
 });
+test('T10 tsunami physics lens plots the square-root speed-depth relationship', () => {
+  const at1000 = tsunami.view({ depth: 1000, dist: 1000, siren: 0 });
+  const at4000 = tsunami.view({ depth: 4000, dist: 1000, siren: 0 });
+  assert.match(at1000.svg, /class="curve s"/);
+  assert.match(at1000.svg, /Water depth \(m\)/);
+  assert.match(at1000.svg, /Wave speed \(km\/h\)/);
+  assert.match(at1000.aria, /1,000 m.*357 km\/h/);
+  assert.match(at4000.aria, /4,000 m.*713 km\/h/);
+  const marker = (svg) => svg.match(/<circle class="probe-dot" cx="([^"]+)" cy="([^"]+)" r="6"\/>/);
+  const marker1000 = marker(at1000.svg), marker4000 = marker(at4000.svg);
+  assert.ok(marker1000 && marker4000, 'curve includes a selected-depth marker');
+  assert.notEqual(marker1000[1], marker4000[1], 'marker moves horizontally with depth');
+  assert.notEqual(marker1000[2], marker4000[2], 'marker moves vertically with model speed');
+  assert.ok(Math.abs(tsunamiKmh(4000) / tsunamiKmh(1000) - 2) < 0.01);
+  const relation = at1000.lines.find((line) => line.en.startsWith('Physics link:'));
+  assert.match(relation.en, /four times the depth gives twice the speed—not four times/);
+  assert.match(relation.hi, /गहराई चार गुनी होने पर गति दो गुनी होती है—चार गुनी नहीं/);
+  assert.match(tsunami.discover[0].en, /1,000 m and 4,000 m/);
+  for (const depth of [10, 6000]) {
+    const view = tsunami.view({ depth, dist: 1000, siren: 0 });
+    const rendered = `${view.svg} ${view.aria} ${view.lines.map((line) => line.en + line.hi).join(' ')}`;
+    assert.doesNotMatch(rendered, /NaN|Infinity|undefined/);
+  }
+});
 test('T10 tsunami arithmetic does not offer a real evacuation margin', () => {
   assert.ok(Math.abs(tsunamiKmh(4000) - 713) < 1);
   assert.ok(Math.abs(arrivalHours(1000, 4000) - 1.4) < 0.02);
   for (const S of [{ depth: 4000, dist: 1000, siren: 20 }, { depth: 6000, dist: 50, siren: 180 }, { depth: 10, dist: 5000, siren: 0 }]) {
     const v = tsunami.view(S), text = v.lines.map((l) => l.en).join(' ');
     assert.match(text, /imaginary constant-depth model.*Arithmetic only.*cannot tell anyone whether a route is safe.*Never wait.*all-clear/s);
-    assert.doesNotMatch(text, /margin remain|NaN|Infinity|undefined/);
+    assert.doesNotMatch(`${text} ${v.svg} ${v.aria}`, /margin remain|NaN|Infinity|undefined/);
   }
   assert.match(tsunami.exit[0].stem.en, /idealised model.*uniform 4000 m/);
   assert.equal(tsunami.predictions[0].revision, 't10-step10');
