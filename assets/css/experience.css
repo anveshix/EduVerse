@@ -948,7 +948,7 @@ main{padding:.65rem clamp(.8rem,2.2vw,1.4rem) 1rem}
 .globe-caption{padding:.4rem .7rem .48rem;font-size:.68rem}
 .globe-hint{margin-bottom:.18rem}
 .globe-shortcuts{margin-top:.18rem;gap:.3rem}
-.globe-shortcuts a{min-height:38px;padding:.2rem .58rem;font-size:.72rem}
+.globe-shortcuts a{min-height:44px;padding:.2rem .58rem;font-size:.72rem}
 
 /* Journey: remove duplicate eyebrow/H2 visually, merge continue + stats into one sleek row */
 .journey-section{margin:.65rem 0 .75rem}
@@ -965,7 +965,7 @@ main{padding:.65rem clamp(.8rem,2.2vw,1.4rem) 1rem}
 .hud-chip strong{font-size:1rem}
 .hud-stat-icon{height:16px;font-size:1rem}
 .journey-links{margin-top:.18rem;gap:.1rem .7rem;font-size:.73rem}
-.journey-link{min-height:38px;padding:.15rem 0}
+.journey-link{min-height:44px;padding:.15rem 0}
 
 /* Catalog: ultra-scannable 4-col grid, strip redundant previews & floating photo badges */
 .catalog-intro{margin-bottom:.3rem}
@@ -1016,7 +1016,7 @@ main{padding:.65rem clamp(.8rem,2.2vw,1.4rem) 1rem}
 .opening h2{font-size:.74rem}
 .opening .q{font-size:.84rem;line-height:1.28;margin:.12rem 0 0}
 .opening .q .hi-line{font-size:.86em;margin-top:.04rem}
-.narrate-btn{min-height:36px;padding:.18rem .52rem;font-size:.75rem}
+.narrate-btn{min-height:44px;padding:.18rem .52rem;font-size:.75rem}
 
 /* 3. Tighter Lab Stage, Filmstrip 2D Plate inside 3D Labs, & Compact Challenge Dock */
 .stage3d-card .gl-host{height:min(42vh,320px);min-height:220px}
@@ -1033,10 +1033,10 @@ main{padding:.65rem clamp(.8rem,2.2vw,1.4rem) 1rem}
 .readout{padding:.36rem .62rem;font-size:.85em;line-height:1.3;margin:.3rem 0 0}
 .lab-dock{margin:.38rem 0 0;padding:.3rem .58rem;border-radius:11px}
 .lab-dock .tabbar{margin:0 0 .35rem;gap:.3rem}
-.lab-dock .tabbar .tab{min-height:40px;padding:.2rem .58rem;font-size:.78rem}
+.lab-dock .tabbar .tab{min-height:44px;padding:.2rem .58rem;font-size:.78rem}
 .predict,.mcq{padding:.36rem .58rem;margin:.2rem 0;font-size:.84em;line-height:1.28}
 .predict-opts{gap:.24rem;margin:.25rem 0}
-.opt{min-height:40px;padding:.26rem .5rem;font-size:.85em;line-height:1.22}
+.opt{min-height:44px;padding:.26rem .5rem;font-size:.85em;line-height:1.22}
 .goal-pill{margin:.1rem 0 .28rem;padding:0 .58rem;border-radius:9px}
 .goal-pill summary{min-height:36px;font-size:.82rem}
 
@@ -1053,7 +1053,7 @@ main{padding:.65rem clamp(.8rem,2.2vw,1.4rem) 1rem}
 .civic-storage{font-size:.72em;opacity:.78;margin:.18rem 0 0}
 .civic-discussion{font-size:.78em;margin:.2rem 0;line-height:1.26;color:var(--mut)}
 .civic-choices{gap:.28rem;margin:.3rem 0}
-.civic-choice{min-height:38px;padding:.22rem .5rem;font-size:.82em;line-height:1.2}
+.civic-choice{min-height:44px;padding:.22rem .5rem;font-size:.82em;line-height:1.2}
 .budget-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem .75rem;margin:.3rem 0}
 .budget-row-heading{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600}
 .budget-row .range{min-height:30px;margin:0}
@@ -1114,7 +1114,7 @@ details.subsec>summary{min-height:42px;font-size:.88rem}
 
 /* 6. Collapsible Model Limits bar */
 details.limits-fold{margin:.32rem 0;padding:0 .7rem;border-radius:9px;font-size:.82em}
-details.limits-fold summary{min-height:38px;font-size:.82rem;list-style:none;justify-content:space-between}
+details.limits-fold summary{min-height:44px;font-size:.82rem;list-style:none;justify-content:space-between}
 details.limits-fold summary::-webkit-details-marker{display:none}
 details.limits-fold summary::after{content:'▾';color:var(--mut)}
 details.limits-fold[open] summary::after{transform:rotate(180deg)}
