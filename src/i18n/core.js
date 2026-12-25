@@ -384,7 +384,7 @@ export const UI_CORE = {
     "en": "NEP Portfolio",
     "hi": "एनईपी पोर्टफोलियो"
   },
-  "plate.tapHint": { "en": "Tap a pin", "hi": "पिन टैप करें" },
+  "plate.tapHint": { "en": "Tap a pin to inspect", "hi": "पिन टैप कर देखें" },
   "home.continue": {
     "en": "Continue learning",
     "hi": "सीखना जारी रखें"
