@@ -423,7 +423,7 @@ async function themePage(id, isCurrent) {
       chapterDone),
     modSlot,
     nepBridge?.el,
-    h('section', { class: 'subsec' }, h('h2', { 'data-k': 'th.lo' }, t('th.lo')), lst(th.learningObjects, loChip)),
+    h('details', { class: 'subsec lo-fold' }, h('summary', {}, h('span', { 'data-k': 'th.lo' }, t('th.lo')), ` (${lpNow.k}/${lpNow.n})`), lst(th.learningObjects, loChip)),
     h('details', { class: 'subsec', open: th.learningObjects.every((l) => l.status === 'planned') ? '' : null }, h('summary', { 'data-k': 'th.src' }, t('th.src')), h('h3', { 'data-k': 'th.concepts' }, t('th.concepts')), lst(th.concepts, (c) => [bi({ en: c.display || c.text, hi: c.hi }, { tag: 'span' }), ' ', h('small', {}, `p.${c.pdfPage}`)]), h('h3', { 'data-k': 'th.outcomes' }, t('th.outcomes')), lst(th.outcomes, (o) => [bi({ en: o.display || o.text, hi: o.hi }, { tag: 'span' }), ' ', h('small', {}, `p.${o.pdfPage}`)])),
     glossBlock,
     teach ? h('details', { class: 'subsec teacher-only' }, h('summary', { 'data-k': 'th.teacher' }, t('th.teacher')), h('ol', {}, ...teach.flow.map((f) => h('li', {}, bi({ en: (f.m ? `${f.m} min — ` : '') + f.en, hi: (f.m ? `${f.m} मिनट — ` : '') + f.hi }, { tag: 'div' })))), ...(teach.prompts ? [h('h3', { 'data-k': 'th.prompts' }, t('th.prompts')), ...teach.prompts.map((p) => bi(p, { tag: 'p' }))] : []), ...(teach.misconceptions ? [h('h3', { 'data-k': 'th.misc' }, t('th.misc')), ...teach.misconceptions.map((p) => bi(p, { tag: 'p' }))] : [])) : null,
@@ -455,4 +455,7 @@ async function themePage(id, isCurrent) {
 }
 // Offline / slow-network support: cache the app after the first visit (skipped on file:// and when unsupported).
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+const stBtn = h('button', { type: 'button', id: 'scroll-top', class: 'scroll-top', hidden: true, 'aria-label': 'Back to top / ऊपर जाएँ', onclick: () => window.scrollTo({ top: 0, behavior: store.get().reducedMotion ? 'auto' : 'smooth' }) }, '↑');
+document.body.append(stBtn);
+addEventListener('scroll', () => { stBtn.hidden = scrollY < 420; }, { passive: true });
 boot().catch((e) => { console.error(e); root.textContent = 'Failed to start: ' + e.message; });
