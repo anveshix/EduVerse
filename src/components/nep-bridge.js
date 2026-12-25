@@ -47,21 +47,22 @@ export function createNepBridge(themeId, curriculum) {
       'data-code': p.code,
     }, p.code)));
 
-  // ---- Synergy Banner (Class IX -> Class X 2026-27 + 21st Century Skill + Bridge Links) ----
-  const synergyCard = h('section', { class: 'nep-card', 'aria-labelledby': 'nep-h' },
-    h('div', { class: 'nep-top' },
-      h('div', {},
+  // ---- Synergy Banner (collapsible drawer: Class IX -> Class X + 21st Century Skill + Bridge Links) ----
+  const synergyCard = h('details', { class: 'nep-card nep-fold', 'aria-labelledby': 'nep-h' },
+    h('summary', { class: 'nep-fold-sum' },
+      h('div', { class: 'nep-sum-txt' },
         h('span', { class: 'nep-kicker', 'data-k': 'nep.kicker' }, t('nep.kicker')),
         h('h2', { id: 'nep-h', 'data-k': 'nep.title' }, t('nep.title'))),
-      h('span', { class: 'nep-skill-pill' }, '⚡ ', bi(meta.skill, { tag: 'span' }))),
-    pillBar,
-    compInfo,
-    h('details', { class: 'nep-x-box nep-x-fold' },
-      h('summary', { class: 'nep-x-head' }, '🔗 ', bi(meta.classX.chapters, { tag: 'strong' })),
-      bi(meta.classX.summary, { tag: 'p', cls: 'note' }),
-      h('div', { class: 'row' },
-        h('a', { class: 'btn ghost', href: '#/bridge', 'data-k': 'nep.goBridge' }, t('nep.goBridge')),
-        h('a', { class: 'btn ghost', href: '#/portfolio', 'data-k': 'nep.goPort' }, t('nep.goPort')))));
+      h('span', { class: 'nep-skill-pill' }, bi(meta.skill, { tag: 'span' }))),
+    h('div', { class: 'nep-fold-body' },
+      pillBar,
+      compInfo,
+      h('details', { class: 'nep-x-box nep-x-fold' },
+        h('summary', { class: 'nep-x-head' }, bi(meta.classX.chapters, { tag: 'strong' })),
+        bi(meta.classX.summary, { tag: 'p', cls: 'note' }),
+        h('div', { class: 'row' },
+          h('a', { class: 'btn ghost', href: '#/bridge', 'data-k': 'nep.goBridge' }, t('nep.goBridge')),
+          h('a', { class: 'btn ghost', href: '#/portfolio', 'data-k': 'nep.goPort' }, t('nep.goPort'))))));
 
   // ---- CBSE 50% Competency-Based Question (CBQ) Practice: Assertion-Reason + Case-Based ----
   const arDef = {
@@ -112,11 +113,14 @@ export function createNepBridge(themeId, curriculum) {
     ],
   });
 
-  const cbqCard = h('section', { class: 'cbq-card', 'aria-labelledby': 'cbq-h' },
-    h('div', { class: 'cbq-head' },
+  const cbqSolved = [meta.ar.id, meta.caseQ.id].filter((qId) => prog.cbq[qId]?.ok).length;
+  const cbqCard = h('details', { class: 'cbq-card cbq-fold', 'aria-labelledby': 'cbq-h' },
+    h('summary', { class: 'cbq-fold-sum' },
       h('h2', { id: 'cbq-h', 'data-k': 'cbq.title' }, t('cbq.title')),
-      h('p', { class: 'note', 'data-k': 'cbq.lead' }, t('cbq.lead'))),
-    cbqTabs.root);
+      h('span', { class: 'cbq-count-pill' }, `${cbqSolved}/2`)),
+    h('div', { class: 'cbq-fold-body' },
+      h('p', { class: 'note cbq-lead', 'data-k': 'cbq.lead' }, t('cbq.lead')),
+      cbqTabs.root));
 
   const root = h('div', { class: 'nep-wrap' }, synergyCard, cbqCard);
   i18n.apply(root);

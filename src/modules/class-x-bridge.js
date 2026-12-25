@@ -156,18 +156,19 @@ export function renderBridge(root, curriculum) {
     ['T16 · Money, Banks & Compound Interest', 'Ch. 3 Economics: Money and Credit', 'SHG Credit vs Informal Moneylender Risk Model'],
   ];
 
-  const idpSection = h('section', { class: 'bridge-card' },
-    h('h2', { 'data-k': 'bridge.idpTitle' }, t('bridge.idpTitle')),
-    h('p', { class: 'note', 'data-k': 'bridge.idpLead' }, t('bridge.idpLead')),
-    h('div', { class: 'bridge-idp-grid' },
-      ...idpRows.map(([c9, c10, proj]) => h('article', { class: 'idp-item' },
-        h('div', { class: 'idp-c9' }, c9),
-        h('div', { class: 'idp-arrow' }, '→ ' + c10),
-        h('div', { class: 'idp-task' }, '📌 ' + proj)))));
+  const idpSection = h('details', { class: 'bridge-card bridge-fold' },
+    h('summary', { class: 'bridge-fold-sum' }, h('h2', { 'data-k': 'bridge.idpTitle' }, t('bridge.idpTitle')), h('span', { class: 'badge' }, `${idpRows.length}`)),
+    h('div', { class: 'bridge-fold-body' },
+      h('p', { class: 'note', 'data-k': 'bridge.idpLead' }, t('bridge.idpLead')),
+      h('div', { class: 'bridge-idp-grid' },
+        ...idpRows.map(([c9, c10, proj]) => h('article', { class: 'idp-item' },
+          h('div', { class: 'idp-c9' }, c9),
+          h('div', { class: 'idp-arrow' }, '→ ' + c10),
+          h('div', { class: 'idp-task' }, proj))))));
 
-  const matrixSection = h('section', { class: 'bridge-card' },
-    h('h2', { 'data-k': 'bridge.matrixTitle' }, t('bridge.matrixTitle')),
-    h('div', { class: 'bridge-matrix' },
+  const matrixSection = h('details', { class: 'bridge-card bridge-fold' },
+    h('summary', { class: 'bridge-fold-sum' }, h('h2', { 'data-k': 'bridge.matrixTitle' }, t('bridge.matrixTitle')), h('span', { class: 'badge' }, `${(curriculum?.themes || []).length}`)),
+    h('div', { class: 'bridge-fold-body bridge-matrix' },
       ...(curriculum?.themes || []).map((th) => {
         const nep = THEME_NEP[th.id];
         return h('a', { class: 'bridge-row', href: `#/theme/${th.id}` },
@@ -249,15 +250,15 @@ export function renderPortfolio(root, curriculum) {
       h('div', { class: 'kpi-card' }, h('strong', {}, `${stats.starCount}`), h('span', { 'data-k': 'port.kStars' }, t('port.kStars'))),
       h('div', { class: 'kpi-card' }, h('strong', {}, `${stats.cbqSolved} / 32`), h('span', { 'data-k': 'port.kCbq' }, t('port.kCbq'))),
       h('div', { class: 'kpi-card' }, h('strong', {}, `${stats.mapCount} / ${BOARD_MAP_PINS.length}`), h('span', { 'data-k': 'port.kMap' }, t('port.kMap')))),
-    h('section', { class: 'bridge-card' },
-      h('h2', { 'data-k': 'port.cgTitle' }, t('port.cgTitle')),
-      h('div', { class: 'cg-bars' },
+    h('details', { class: 'bridge-card bridge-fold', open: '' },
+      h('summary', { class: 'bridge-fold-sum' }, h('h2', { 'data-k': 'port.cgTitle' }, t('port.cgTitle')), h('span', { class: 'badge' }, `${cgList.length}`)),
+      h('div', { class: 'bridge-fold-body cg-bars cg-bars-grid' },
         ...cgList.map((cg) => h('div', { class: 'cg-row' },
           h('div', { class: 'cg-head' }, h('strong', {}, cg.code), bi(cg.desc, { tag: 'span' }), h('span', { class: 'cg-pct' }, `${cg.pct}%`)),
           h('div', { class: 'cg-track' }, h('div', { class: 'cg-fill', style: `width:${cg.pct}%` })))))),
-    h('section', { class: 'bridge-card' },
-      h('h2', { 'data-k': 'port.logTitle' }, t('port.logTitle')),
-      h('div', { class: 'bridge-matrix' },
+    h('details', { class: 'bridge-card bridge-fold' },
+      h('summary', { class: 'bridge-fold-sum' }, h('h2', { 'data-k': 'port.logTitle' }, t('port.logTitle')), h('span', { class: 'badge' }, `${stats.visitedCount}/16`)),
+      h('div', { class: 'bridge-fold-body bridge-matrix' },
         ...(curriculum?.themes || []).map((th) => {
           const p = store.progress(th.id);
           const cbqs = Object.values(p.cbq || {}).filter((x) => x?.ok).length;
