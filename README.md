@@ -58,6 +58,7 @@ Keyboard operable, ≥44 px touch targets, projector mode, reduced motion, low-g
 - **Fonts**: Plus Jakarta Sans, DM Serif Display and Noto Sans Devanagari (SIL OFL 1.1, licence texts in `assets/fonts/`).
 - **Geodata**: Natural Earth / `world-atlas` (`data/geo/countries-110m.json`, `WORLD_ATLAS_LICENSE`), `datta07/INDIAN-SHAPEFILES` simplified (`data/geo/india.simplified.json`, `INDIA_SHAPEFILES_LICENSE`), PB2002 tectonic plates (Bird 2003, ODC-By). The home globe texture is derived from the public-domain Natural Earth land data. See `data/geo/SOURCES.md`.
 - Atmosphere values follow the US Standard Atmosphere 1976.
+- **Images** (`assets/images/`: hero, theme banners, `thumbs/` and `plates/`): AI-generated for EduVerse (एआई से बनाए गए चित्र). They are not stock or third-party photos, so no outside credit is owed. If any picture is added from another source, list its creator and licence here.
 
 ## Design references
 The home redesign reviewed [Education-Website](https://github.com/sujitmahapatra/Education-Website) and [E-Learning-Website-HTML-CSS](https://github.com/keerti1924/E-Learning-Website-HTML-CSS) for general ideas about clear navigation and course listings. Neither reviewed repository contained a licence file, so their code and assets were **not installed or copied**; EduVerse's implementation and its existing lessons remain independent.
