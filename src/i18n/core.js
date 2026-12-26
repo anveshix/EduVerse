@@ -375,10 +375,7 @@ export const UI_CORE = {
     "en": "Case / Source-Based",
     "hi": "केस / स्रोत-आधारित"
   },
-  "home.hud.cbq": {
-    "en": "CBQs answered correctly",
-    "hi": "सही उत्तर वाले CBQ"
-  },
+  "home.hud.cbq": { "en": "CBQs solved", "hi": "हल किए CBQ" },
   "home.bridgeBtn": {
     "en": "Class X Bridge & Map Lab",
     "hi": "कक्षा X सेतु व मानचित्र"
@@ -387,10 +384,7 @@ export const UI_CORE = {
     "en": "NEP Portfolio",
     "hi": "एनईपी पोर्टफोलियो"
   },
-  "plate.tapHint": {
-    "en": "👆 Tap glowing pins on the realistic 2D visual to inspect concepts & drive the simulation",
-    "hi": "👆 अवधारणाएँ समझने व सिमुलेशन चलाने के लिए चित्र के चमकते बिंदुओं पर टैप करें"
-  },
+  "plate.tapHint": { "en": "Tap a pin to inspect", "hi": "पिन टैप कर देखें" },
   "home.continue": {
     "en": "Continue learning",
     "hi": "सीखना जारी रखें"

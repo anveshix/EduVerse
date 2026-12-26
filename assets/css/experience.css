@@ -928,4 +928,262 @@ details.subsec{padding:.22rem .75rem}
 }
 @media (prefers-reduced-motion:reduce){.switch-track,.switch-track::after,.fg-node[role="button"] rect{transition:none}}
 
+/* ── Ruthless Vertical-Scroll & Teacher/Student Declutter Pass ── */
+/* 1. Home Hero & Journey: cut redundant chrome, fit Hero + Journey + top Catalog in ~1.1 screens */
+.topbar .header-inner{min-height:58px;padding:.3rem clamp(.8rem,2.2vw,1.4rem)}
+main{padding:.65rem clamp(.8rem,2.2vw,1.4rem) 1rem}
+.hero-shell{border-radius:16px}
+.hero-copy{padding:.9rem 1.35rem}
+.hero-eyebrow{margin-bottom:.1rem;font-size:.74rem}
+.hero-copy h1{font-size:clamp(1.65rem,2.55vw,2.4rem);margin:.2em 0 .18em;line-height:1.05}
+.hero-lead{font-size:.86rem;line-height:1.38}
+.hero-actions{margin:.62rem 0 .68rem;gap:.45rem .9rem}
+.hero-stats{gap:.4rem .8rem;padding-top:.5rem}
+.hero-stat strong{font-size:1rem}
+.hero-stat span{font-size:.68rem}
+.hero-art{display:grid;grid-template-rows:minmax(220px,1fr) auto;min-height:290px;margin:8px;border-radius:12px}
+.hero-art img{min-height:290px}
+.hero-gl{height:100%;max-height:300px;min-height:220px;margin-top:0;align-self:stretch}
+.globe-label{top:.5rem;left:.5rem;padding:.24rem .5rem;font-size:.68rem}
+.globe-caption{padding:.36rem .7rem .44rem;font-size:.68rem}
+.globe-hint{margin-bottom:.16rem}
+.globe-shortcuts{margin-top:.16rem;gap:.3rem}
+.globe-shortcuts a{min-height:44px;padding:.2rem .58rem;font-size:.72rem}
+
+/* Journey: remove duplicate eyebrow/H2 visually, merge continue + stats into one sleek row */
+.journey-section{margin:.65rem 0 .75rem}
+.journey-intro{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.journey-row{margin-top:0;gap:.5rem;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.continue-bar{padding:.48rem .78rem;border-radius:12px;gap:.55rem}
+.continue-icon{width:38px;height:38px;border-radius:10px}
+.continue-txt{font-size:.78rem}
+.continue-txt strong{font-size:.88rem;line-height:1.25}
+.path-progress{margin:.35rem 0 .18rem;height:5px}
+.path-txt{font-size:.66rem}
+.hud-stats{gap:.4rem}
+.hud-chip{padding:.42rem .55rem;border-radius:12px;gap:.08rem;font-size:.66rem}
+.hud-chip strong{font-size:1rem}
+.hud-stat-icon{height:16px;font-size:1rem}
+.journey-links{margin-top:.18rem;gap:.1rem .7rem;font-size:.73rem}
+.journey-link{min-height:44px;padding:.15rem 0}
+
+/* Catalog: ultra-scannable 4-col grid, strip redundant previews & floating photo badges */
+.catalog-intro{margin-bottom:.3rem}
+.catalog-intro .eyebrow,.catalog-intro>div>p:not(.eyebrow){display:none}
+.catalog-intro h2{font-size:1.2rem;margin:0}
+.catalog-count{margin:.28rem 0 0;font-size:.7rem}
+.catalog-section .part{margin:.55rem 0 .85rem}
+.catalog-section .part h3[id^=part]{margin:0 0 .38rem;padding:0 0 .25rem;font-size:.84rem}
+.catalog-section .grid{gap:.5rem}
+.catalog-section .card-media{height:94px}
+.catalog-section .card-tag{display:none}
+.catalog-section .card-ico{width:28px;height:28px;right:7px;bottom:7px}
+.card-body{padding:.44rem .6rem .46rem}
+.card-topline{font-size:.66rem}
+.catalog-section .card-title{font-size:.84rem;line-height:1.22;margin:.18rem 0 .16rem;-webkit-line-clamp:2}
+.card-preview{display:none}
+.catalog-section .card-meta{font-size:.67rem;margin-top:0}
+.card-bottom{margin-top:.25rem}
+.catalog-section .card-progress{height:4px;margin:0 0 .22rem}
+.card-bottom-row{align-items:center}
+.catalog-section .card-progress-txt{font-size:.64rem}
+.catalog-section .badge{margin:.2rem 0 0;font-size:.66rem;padding:.05rem .4rem}
+.howto{margin:.4rem 0 .5rem;padding:.15rem .8rem}
+.howto summary{min-height:46px;font-size:.88rem}
+
+/* Slim footer */
+.foot{margin:.45rem auto 0;padding:.65rem clamp(.8rem,2.2vw,1.4rem) 1.2rem}
+.footer-top{margin-bottom:.38rem;gap:.8rem;align-items:center}
+.footer-brand p{display:none}
+.footer-notes{padding-top:.38rem;gap:.25rem 1.2rem;font-size:.68rem}
+.footer-notes p{line-height:1.3}
+
+/* 2. Theme Header & Opening: push 3D Stage + Simulation straight above the fold on ALL 16 themes */
+.back{margin:0 0 .22rem;min-height:36px;font-size:.76rem}
+.theme-head-wrap{
+  grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);
+  border-radius:14px;
+  margin-bottom:.38rem;
+}
+.theme-head-txt{padding:.48rem .95rem;gap:.16rem}
+.theme-head-txt h1{font-size:clamp(1.18rem,1.8vw,1.55rem);line-height:1.12}
+.theme-head-txt h1 .hi-line{font-size:.7em;line-height:1.2;margin-top:.08rem}
+.theme-head-txt .card-meta{font-size:.74rem;gap:.2rem .35rem}
+.theme-banner{min-height:106px;max-height:122px;height:112px}
+.theme-banner img{min-height:106px;max-height:122px;height:100%}
+.opening{padding:.32rem .75rem .36rem;margin-bottom:.36rem;border-radius:10px}
+.opening-head{gap:.3rem .5rem}
+.opening h2{font-size:.74rem}
+.opening .q{font-size:.84rem;line-height:1.28;margin:.12rem 0 0}
+.opening .q .hi-line{font-size:.86em;margin-top:.04rem}
+.narrate-btn{min-height:44px;padding:.18rem .52rem;font-size:.75rem}
+
+/* 3. Tighter Lab Stage, Filmstrip 2D Plate inside 3D Labs, & Compact Challenge Dock */
+.stage3d-card .gl-host{height:min(42vh,320px);min-height:220px}
+.stage3d-card{margin-bottom:.35rem}
+.stage3d-card + .gl-mode-note{margin:-.16rem 0 .32rem;font-size:.7rem}
+.plate-stage img{max-height:140px}
+.lab:has(.stage3d-card:not([hidden])) .plate-stage img{max-height:96px}
+.lab-plate-meta{padding:.22rem .55rem;font-size:.74rem;gap:.12rem .5rem}
+.lab-plate-meta .plate-callout{font-size:.73rem}
+.lab-plate-meta .lab-plate-cap{font-size:.71rem}
+.lab-main .chart-box{padding:.32rem .35rem}
+.lab-main .chart-box svg,.lab-main .chart{max-height:310px}
+.lab-main .chart-box svg.fg-chart{max-height:330px}
+.readout{padding:.36rem .62rem;font-size:.85em;line-height:1.3;margin:.3rem 0 0}
+.lab-dock{margin:.38rem 0 0;padding:.3rem .58rem;border-radius:11px}
+.lab-dock .tabbar{margin:0 0 .35rem;gap:.3rem}
+.lab-dock .tabbar .tab{min-height:44px;padding:.2rem .58rem;font-size:.78rem}
+.predict,.mcq{padding:.36rem .58rem;margin:.2rem 0;font-size:.84em;line-height:1.28}
+.predict-opts{gap:.24rem;margin:.25rem 0}
+.opt{min-height:44px;padding:.26rem .5rem;font-size:.85em;line-height:1.22}
+.goal-pill{margin:.1rem 0 .28rem;padding:0 .58rem;border-radius:9px}
+.goal-pill summary{min-height:36px;font-size:.82rem}
+
+/* 4. Companion Inquiry Cards (T06, T07, T08, T09, T11, T12) — Slash vertical bloat by 50-70% */
+.weather-diary,.monsoon-inquiry,.detective-kit,.harappa-tour,.history-timeline,.saptanga-builder,.civic-card,.india-atlas{
+  padding:.48rem .7rem;
+  margin:.18rem 0 .38rem;
+  font-size:.86em;
+  line-height:1.3;
+}
+.civic-kicker{margin:0;font-size:.68rem!important}
+.civic-title{margin:.05rem 0 .18rem;font-size:1em}
+.civic-limit{padding:.26rem .52rem;font-size:.76em;line-height:1.26;margin:.22rem 0;border-radius:6px}
+.civic-storage{font-size:.72em;opacity:.78;margin:.18rem 0 0}
+.civic-discussion{font-size:.78em;margin:.2rem 0;line-height:1.26;color:var(--mut)}
+.civic-choices{gap:.28rem;margin:.3rem 0}
+.civic-choice{min-height:44px;padding:.22rem .5rem;font-size:.82em;line-height:1.2}
+.budget-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem .75rem;margin:.3rem 0}
+.budget-row-heading{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600}
+.budget-row .range{min-height:30px;margin:0}
+.budget-surprise{display:flex;align-items:center;gap:.45rem;min-height:36px;font-size:.82rem;margin:.2rem 0}
+@media (min-width:860px){
+  .inquiry-explorer:has(.inquiry-visual){
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:.85rem;
+    align-items:start;
+  }
+  .inquiry-explorer:has(.inquiry-visual)>:not(.inquiry-visual):not([data-inquiry-evidence]):not([data-inquiry-question]):not([data-inquiry-feedback]){
+    grid-column:1 / -1;
+  }
+  .inquiry-explorer:has(.inquiry-visual) .inquiry-visual{grid-column:1;grid-row:span 3}
+  .inquiry-explorer:has(.inquiry-visual) [data-inquiry-evidence],
+  .inquiry-explorer:has(.inquiry-visual) [data-inquiry-question],
+  .inquiry-explorer:has(.inquiry-visual) [data-inquiry-feedback]{grid-column:2}
+}
+.inquiry-visual svg{max-height:230px;width:100%;height:auto;display:block;margin:0 auto}
+.table-wrap{max-height:185px}
+.subsec{margin:.35rem 0}
+details.subsec{padding:.1rem .7rem}
+details.subsec>summary{min-height:42px;font-size:.88rem}
+
+/* 5. Collapsible NEP & CBSE Board Practice (CBQ) Drawers — 564px -> ~62px across ALL 16 chapters */
+.nep-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.42rem 0}
+.nep-fold,.cbq-fold{padding:0;overflow:hidden;border-radius:12px}
+.nep-fold-sum,.cbq-fold-sum{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  min-height:54px;
+  padding:.42rem .75rem;
+  list-style:none;
+  cursor:pointer;
+}
+.nep-fold-sum::-webkit-details-marker,.cbq-fold-sum::-webkit-details-marker{display:none}
+.nep-fold-sum::after,.cbq-fold-sum::after{content:'▾';flex:none;color:var(--mut);font-size:1em;margin-left:.2rem;transition:transform .15s ease}
+.nep-fold[open] .nep-fold-sum::after,.cbq-fold[open] .cbq-fold-sum::after{transform:rotate(180deg)}
+.nep-sum-txt{min-width:0}
+.nep-fold-sum h2,.cbq-fold-sum h2{font-size:.9rem;margin:0;line-height:1.2}
+.nep-fold-sum .nep-kicker{font-size:.66rem;display:block}
+.nep-fold-sum .nep-skill-pill{font-size:.7rem;padding:.14rem .46rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.cbq-count-pill{
+  flex:none;
+  padding:.14rem .52rem;
+  border-radius:999px;
+  background:var(--surface-soft);
+  border:1px solid var(--pri);
+  color:var(--pri);
+  font-size:.74rem;
+  font-weight:700;
+}
+.nep-fold-body,.cbq-fold-body{padding:.25rem .75rem .65rem;border-top:1px dashed var(--line)}
+.cbq-lead{margin:.1rem 0 .28rem;font-size:.78rem}
+
+/* 6. Collapsible Model Limits bar */
+details.limits-fold{margin:.32rem 0;padding:0 .7rem;border-radius:9px;font-size:.82em}
+details.limits-fold summary{min-height:44px;font-size:.82rem;list-style:none;justify-content:space-between}
+details.limits-fold summary::-webkit-details-marker{display:none}
+details.limits-fold summary::after{content:'▾';color:var(--mut)}
+details.limits-fold[open] summary::after{transform:rotate(180deg)}
+details.limits-fold p{margin:.1rem 0 .45rem;font-size:.84em;line-height:1.34}
+.pager{margin:.42rem 0 .3rem;padding-top:.4rem}
+
+/* 7. Collapsible Bridge & Portfolio Drawers */
+.bridge-head{margin-bottom:.5rem}
+.bridge-head h1{font-size:clamp(1.3rem,2vw,1.7rem);margin:.1rem 0}
+.bridge-head .lead{font-size:.88rem;margin:.18rem 0}
+.bridge-card{padding:.65rem .85rem;margin:.4rem 0;border-radius:12px}
+.bridge-map-host svg{max-height:350px;width:100%;height:auto;margin:0 auto;display:block}
+details.bridge-fold{padding:0;overflow:hidden}
+.bridge-fold-sum{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  min-height:50px;
+  padding:.35rem .85rem;
+  list-style:none;
+  cursor:pointer;
+}
+.bridge-fold-sum::-webkit-details-marker{display:none}
+.bridge-fold-sum h2{margin:0;font-size:.98rem;flex:1}
+.bridge-fold-sum::after{content:'▾';color:var(--mut)}
+details.bridge-fold[open] .bridge-fold-sum::after{transform:rotate(180deg)}
+.bridge-fold-body{padding:.35rem .85rem .75rem;border-top:1px dashed var(--line)}
+@media (min-width:860px){
+  .cg-bars-grid,.bridge-fold-body.bridge-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .9rem}
+  .cg-bars-grid .cg-row{margin:0}
+}
+.port-kpis{gap:.5rem;margin-bottom:.5rem}
+.kpi-card{padding:.48rem .7rem}
+.kpi-card strong{font-size:1.25em}
+
+@media (max-width:780px){
+  .nep-wrap{grid-template-columns:1fr}
+  .budget-rows{grid-template-columns:1fr}
+  .theme-head-wrap{grid-template-columns:1fr}
+  .theme-banner{min-height:110px;height:115px;max-height:120px}
+  .theme-banner img{min-height:110px;max-height:120px}
+  .journey-row{grid-template-columns:1fr}
+  .hero-art{min-height:200px}
+  .hero-art img{min-height:200px}
+  .hero-gl{height:175px;margin-top:.4rem}
+  .stage3d-card .gl-host{height:min(38vh,250px);min-height:200px}
+  .lab:has(.stage3d-card:not([hidden])) .plate-stage img{max-height:84px}
+}
+@media (prefers-reduced-motion:reduce){.nep-fold-sum::after,.cbq-fold-sum::after{transition:none}}
+
+/* Final visual polish: zero clipping, balanced grids & tighter T08/T09/T11/bottom drawers */
+.inquiry-explorer .civic-detail{display:block}
+.inquiry-explorer .civic-detail p{margin:.2rem 0}
+@media (min-width:1080px){
+  .budget-rows{grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem .6rem}
+  #module>section.subsec>.exit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;align-items:start}
+}
+.theme-drawers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.38rem 0}
+.theme-drawers>details{margin:0;align-self:start}
+.theme-drawers>details[open]{grid-column:1 / -1}
+.nep-wrap{align-items:stretch}
+.nep-fold,.cbq-fold{display:flex;flex-direction:column}
+.nep-fold-sum,.cbq-fold-sum{flex:1}
+.nep-fold-sum .nep-skill-pill{max-width:none;white-space:normal;text-align:right;line-height:1.2}
+@media (max-width:780px){
+  .theme-drawers{grid-template-columns:1fr}
+}
+
+
+
 

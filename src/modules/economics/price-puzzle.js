@@ -384,7 +384,7 @@ export function mount(root, ctx) {
   // ============================ EXIT TICKET + REFLECTION ============================
   const exitBox = h('div', { class: 'exit' });
   const mcqs = EXIT.map((q) => { const el = mcq(q, { done: S.done, onDone: (id, v) => { prog.exit[id] = v; store.saveProgress(); persist(); } }); exitBox.append(h('div', { class: 'exit-q' }, el)); return el; });
-  const ta = h('textarea', { class: 'reflect', rows: 4, 'data-k-aria': 'reflect.aria', placeholder: t('reflect.ph') }); ta.value = prog.reflection || '';
+  const ta = h('textarea', { class: 'reflect', rows: 2, 'data-k-aria': 'reflect.aria', placeholder: t('reflect.ph') }); ta.value = prog.reflection || '';
   ta.addEventListener('input', () => { prog.reflection = ta.value; store.saveProgress(); });
   const exitSec = h('section', { class: 'subsec' }, h('h3', { 'data-k': 'exit.h' }, t('exit.h')), exitBox, h('h3', { 'data-k': 'reflect.h' }, t('reflect.h')), bi(REFLECT, { tag: 'p', cls: 'note' }), ta, h('p', { class: 'note', 'data-k': 'reflect.local' }, t('reflect.local')));
 
