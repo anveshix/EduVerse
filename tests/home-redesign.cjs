@@ -90,6 +90,13 @@ async function projectedPoint(canvas, lat, lon, az = 0.5) {
     await page.click('#topbar [data-lang=en]');
 
     // Reduced motion stops rotation and the live preference can start and stop it without a remount.
+    // The language switch above re-lays out the hero, and the scene's ResizeObserver then resizes and redraws the
+    // canvas a frame or two later. Wait until the canvas size holds across two frames, so the stillness check
+    // compares the globe and not a late resize.
+    await page.waitForFunction(() => new Promise((done) => {
+      const c = document.querySelector('.hero-gl canvas'), size = () => `${c.width}x${c.height}`, first = size();
+      requestAnimationFrame(() => requestAnimationFrame(() => done(size() === first)));
+    }), null, { timeout: 5000 });
     let before = await canvas.screenshot(); await page.waitForTimeout(450); let after = await canvas.screenshot();
     assert.ok(before.equals(after), 'the reduced-motion globe remains still');
     await page.click('#topbar .settings-menu > summary'); await page.click('#topbar [data-pref=reducedMotion]'); await page.keyboard.press('Escape');
